@@ -44,7 +44,51 @@ const cves: CVE[] = [
         severity: "High",
         status: "Patched",
         date: "2025-01-15"
-    }
+    },
+    {
+        id: "CVE-2026-XXXX1",
+        product: "Senior WMS",
+        type: "Pre-Auth RCE Chain (SQLi → OS Command)",
+        cwe: "CWE-798 / CWE-89 / CWE-78",
+        cvss: "9.8",
+        severity: "Critical",
+        status: "CVE Pending",
+        date: "2026-10-31",
+        redacted: true,
+    },
+    {
+        id: "CVE-2026-XXXX2",
+        product: "Senior WMS",
+        type: "Hardcoded Authentication Tokens",
+        cwe: "CWE-798",
+        cvss: "9.8",
+        severity: "Critical",
+        status: "CVE Pending",
+        date: "2026-10-31",
+        redacted: true,
+    },
+    {
+        id: "CVE-2026-XXXX3",
+        product: "Senior WMS",
+        type: "Hardcoded MQTT Master Credential",
+        cwe: "CWE-798",
+        cvss: "8.1",
+        severity: "High",
+        status: "CVE Pending",
+        date: "2026-10-31",
+        redacted: true,
+    },
+    {
+        id: "CVE-2026-XXXX4",
+        product: "Senior WMS",
+        type: "Weak Crypto with Hardcoded Key",
+        cwe: "CWE-327 / CWE-798",
+        cvss: "7.5",
+        severity: "High",
+        status: "CVE Pending",
+        date: "2026-10-31",
+        redacted: true,
+    },
 ];
 
 const getSeverityClass = (severity: string) => {
@@ -136,10 +180,10 @@ const getSeverityClass = (severity: string) => {
     .db-footer { margin-top: 2rem; color: var(--fg-dim); text-align: right; }
     
     .badge { display: inline-block; padding: 0.1rem 0.5rem; font-size: 0.75rem; font-weight: bold; border: 1px solid; text-align: center; width: fit-content; }
-    .cvss-critical { color: #FF0055; border-color: #FF0055; }
-    .cvss-high { color: #FF5500; border-color: #FF5500; }
-    .cvss-medium { color: #FFCC00; border-color: #FFCC00; }
-    .cvss-low { color: #00FF55; border-color: #00FF55; }
+    .cvss-critical { color: var(--accent-red); border-color: var(--accent-red); }
+    .cvss-high { color: var(--accent-orange); border-color: var(--accent-orange); }
+    .cvss-medium { color: var(--accent-yellow); border-color: var(--accent-yellow); }
+    .cvss-low { color: var(--accent-green); border-color: var(--accent-green); }
 
     /* --- ANIMATION STYLES --- */
     .terminal-line {

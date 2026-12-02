@@ -12,6 +12,7 @@ interface CVE {
     status: string;
     date: string;
     link?: string;
+    redacted?: boolean;
 }
 
 const cves: CVE[] = [
@@ -47,7 +48,51 @@ const cves: CVE[] = [
         status: "Patched",
         date: "2025-01-15",
         link: "/research/churchcrm-sqli-cve-2025-67877"
-    }
+    },
+    {
+        id: "CVE-2026-XXXX1",
+        product: "Senior WMS",
+        type: "Pre-Auth RCE Chain (SQLi → OS Command)",
+        cwe: "CWE-798 / CWE-89 / CWE-78",
+        cvss: "9.8",
+        severity: "Critical",
+        status: "CVE Pending",
+        date: "2026-10-31",
+        redacted: true,
+    },
+    {
+        id: "CVE-2026-XXXX2",
+        product: "Senior WMS",
+        type: "Hardcoded Authentication Tokens",
+        cwe: "CWE-798",
+        cvss: "9.8",
+        severity: "Critical",
+        status: "CVE Pending",
+        date: "2026-10-31",
+        redacted: true,
+    },
+    {
+        id: "CVE-2026-XXXX3",
+        product: "Senior WMS",
+        type: "Hardcoded MQTT Master Credential",
+        cwe: "CWE-798",
+        cvss: "8.1",
+        severity: "High",
+        status: "CVE Pending",
+        date: "2026-10-31",
+        redacted: true,
+    },
+    {
+        id: "CVE-2026-XXXX4",
+        product: "Senior WMS",
+        type: "Weak Crypto with Hardcoded Key",
+        cwe: "CWE-327 / CWE-798",
+        cvss: "7.5",
+        severity: "High",
+        status: "CVE Pending",
+        date: "2026-10-31",
+        redacted: true,
+    },
 ];
 
 const certifications = [
@@ -99,10 +144,10 @@ const getSeverityClass = (severity: string) => {
 };
 
 const bountyStats = {
-    totalEarned: "$1,600+",
+    totalEarned: "$2,600+",
     reportsAccepted: 6,
     platforms: ["HackerOne", "Intigriti", "YesWeHack"],
-    classes: ["RCE", "SQLi", "SSTI", "Auth Bypass", "IDOR", "Info Disclosure"],
+    classes: ["RCE", "SQLi", "SSTI", "Auth Bypass", "IDOR", "Hardcoded Creds", "Info Disclosure"],
 };
 
 const stats = {
@@ -153,9 +198,9 @@ const stats = {
                         <span class="cve-id">
                             {cve.link ? <a href={cve.link} style="border:none;font-weight:700">{cve.id}</a> : cve.id}
                         </span>
-                        <a href={`https://nvd.nist.gov/vuln/detail/${cve.id}`} target="_blank" rel="noopener noreferrer" class="nvd-link">[NVD]</a>
+                        {!cve.redacted && <a href={`https://nvd.nist.gov/vuln/detail/${cve.id}`} target="_blank" rel="noopener noreferrer" class="nvd-link">[NVD]</a>}
                     </div>
-                    <span class="product">> {cve.product}</span>
+                    <span class={`product ${cve.redacted ? 'redacted-text' : ''}`}>> {cve.product}</span>
                 </div>
 
                 <div class="col-type">
@@ -171,7 +216,7 @@ const stats = {
                 </div>
 
                 <div class="col-status">
-                    <span class="status-tag">[{cve.status}]</span>
+                    <span class={`status-tag ${cve.redacted ? 'blink-slow' : ''}`}>[{cve.status}]</span>
                     <span class="date">{cve.date}</span>
                 </div>
             </div>
@@ -253,13 +298,18 @@ const stats = {
         border: 1px solid var(--border);
         padding: 1.5rem;
         text-align: center;
-        background: rgba(255, 255, 255, 0.01);
+        background: var(--surface);
+        transition: border-color 0.2s, background-color 0.2s;
+    }
+    .stat-row:hover {
+        border-color: var(--fg-dim);
+        background: var(--surface-hover);
     }
     .stat-value {
         display: block;
         font-size: 2rem;
         font-weight: 700;
-        color: var(--fg);
+        color: var(--accent-cyan);
         margin-bottom: 0.5rem;
     }
     .stat-label {
@@ -295,10 +345,25 @@ const stats = {
     .cve-footer { margin-top: 1.5rem; color: var(--fg-dim); text-align: right; }
 
     .badge { display: inline-block; padding: 0.1rem 0.5rem; font-size: 0.75rem; font-weight: bold; border: 1px solid; text-align: center; width: fit-content; }
-    .cvss-critical { color: #FF0055; border-color: #FF0055; }
-    .cvss-high { color: #FF5500; border-color: #FF5500; }
-    .cvss-medium { color: #FFCC00; border-color: #FFCC00; }
-    .cvss-low { color: #00FF55; border-color: #00FF55; }
+    .cvss-critical { color: var(--accent-red); border-color: var(--accent-red); }
+    .cvss-high { color: var(--accent-orange); border-color: var(--accent-orange); }
+    .cvss-medium { color: var(--accent-yellow); border-color: var(--accent-yellow); }
+    .cvss-low { color: var(--accent-green); border-color: var(--accent-green); }
+
+    /* Redacted / Pending */
+    .redacted-text {
+        background-color: var(--fg-dim);
+        color: var(--fg-dim);
+        user-select: none;
+        filter: blur(3px);
+        transition: filter 0.3s;
+    }
+    .redacted-text:hover { filter: blur(1.5px); }
+    .blink-slow { animation: pulseText 2s infinite; }
+    @keyframes pulseText {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.4; }
+    }
 
     /* Bug Bounty */
     .bounty-section { margin-bottom: 4rem; }
@@ -311,7 +376,12 @@ const stats = {
     .bounty-card {
         border: 1px solid var(--border);
         padding: 1.2rem;
-        background: rgba(255, 255, 255, 0.01);
+        background: var(--surface);
+        transition: border-color 0.2s, background-color 0.2s;
+    }
+    .bounty-card:hover {
+        border-color: var(--fg-dim);
+        background: var(--surface-hover);
     }
     .bounty-label {
         display: block;

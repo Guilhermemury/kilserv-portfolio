@@ -140,7 +140,7 @@ const jsonLd = {
     .abstract {
         font-style: italic;
         color: var(--fg-dim);
-        border-left: 2px solid var(--fg);
+        border-left: 2px solid var(--accent-cyan);
         padding-left: 1rem;
     }
     .tags-row {
@@ -167,7 +167,7 @@ const jsonLd = {
         border: 1px dashed var(--border);
         padding: 1.5rem;
         margin-bottom: 3rem;
-        background: rgba(255, 255, 255, 0.01);
+        background: var(--surface);
     }
     .toc-title {
         color: var(--fg-dim);
@@ -195,7 +195,7 @@ const jsonLd = {
     }
     .toc li a::before {
         content: "> ";
-        color: var(--border);
+        color: var(--accent-cyan);
     }
     .toc-depth-3 {
         padding-left: 1.5rem;
@@ -218,17 +218,18 @@ const jsonLd = {
         max-width: 70ch;
     }
     .markdown-content :global(code) {
-        background: #111;
+        background: rgba(255, 255, 255, 0.05);
         padding: 0.2rem 0.4rem;
         font-size: 0.9em;
-        border: 1px solid #333;
-        color: #ddd;
+        border: 1px solid var(--border);
+        color: var(--accent-cyan);
     }
     .markdown-content :global(pre) {
-        border: 1px solid #333;
+        border: 1px solid var(--border);
         overflow-x: auto;
         margin: 2rem 0;
         border-radius: 0;
+        background: rgba(255, 255, 255, 0.02);
     }
     .markdown-content :global(pre code) {
         background: transparent;
@@ -294,12 +295,15 @@ const jsonLd = {
         border: 1px dashed var(--border);
         padding: 1rem;
         border-bottom: 1px dashed var(--border);
-        transition: border-color 0.2s;
+        transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
         max-width: 100%;
+        background: var(--surface);
     }
     .article-nav a:hover {
         border-color: var(--fg);
-        opacity: 1;
+        background: var(--surface-hover);
+        transform: translateY(-1px);
+        color: var(--fg);
     }
     .nav-label {
         font-size: 0.75rem;

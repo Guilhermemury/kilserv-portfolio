@@ -1,8 +1,122 @@
 <footer>
-    <div class="footer-content">
-        <p>&copy; {new Date().getFullYear()} Kilserv. Research & Security.</p>
+    <div class="footer-grid">
+        <div class="footer-nav">
+            <span class="footer-label">$ ls pages/</span>
+            <div class="footer-links">
+                <a href="/">home</a>
+                <a href="/about">about</a>
+                <a href="/research">research</a>
+                <a href="/achievements">achievements</a>
+                <a href="/contact">contact</a>
+            </div>
+        </div>
+
+        <div class="footer-social">
+            <span class="footer-label">$ cat socials.json</span>
+            <div class="footer-links">
+                <a href="https://github.com/Guilhermemury" target="_blank" rel="noopener noreferrer">github</a>
+                <a href="https://x.com/kilserv" target="_blank" rel="noopener noreferrer">x/twitter</a>
+                <a href="https://www.linkedin.com/in/guilhermemury" target="_blank" rel="noopener noreferrer">linkedin</a>
+                <a href="/rss.xml" target="_blank">rss</a>
+            </div>
+        </div>
+
+        <div class="footer-status">
+            <span class="footer-label">$ uptime</span>
+            <span class="footer-text">&copy; {new Date().getFullYear()} Kilserv</span>
+            <span class="footer-dim">Security Research & Offensive Engineering</span>
+        </div>
+    </div>
+
+    <div class="footer-bar">
+        <span class="footer-dim">kilserv@portfolio:~$ <span class="cursor-blink">_</span></span>
     </div>
 </footer>
+
 <style>
-    footer { border-top: 1px solid var(--border); margin-top: 4rem; padding-top: 2rem; color: var(--fg-dim); font-size: 0.8rem; text-align: center; }
+    footer {
+        border-top: 1px solid var(--border);
+        margin-top: 4rem;
+        padding-top: 2rem;
+        padding-bottom: 1rem;
+        color: var(--fg-dim);
+        font-size: 0.8rem;
+    }
+
+    .footer-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .footer-label {
+        display: block;
+        color: var(--fg-dim);
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.8rem;
+    }
+
+    .footer-links {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+    }
+
+    .footer-links a {
+        color: var(--fg-dim);
+        border-bottom: none;
+        font-size: 0.8rem;
+        transition: color 0.2s;
+        width: fit-content;
+    }
+
+    .footer-links a:hover {
+        color: var(--fg);
+    }
+
+    .footer-links a::before {
+        content: "> ";
+        color: var(--border);
+    }
+
+    .footer-status {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+
+    .footer-text {
+        color: var(--fg);
+        font-weight: 700;
+    }
+
+    .footer-dim {
+        color: var(--fg-dim);
+        font-size: 0.75rem;
+    }
+
+    .footer-bar {
+        border-top: 1px dashed var(--border);
+        padding-top: 1rem;
+        text-align: center;
+    }
+
+    .cursor-blink {
+        animation: cursorBlink 1s step-end infinite;
+    }
+
+    @keyframes cursorBlink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+        .footer-grid {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+    }
 </style>

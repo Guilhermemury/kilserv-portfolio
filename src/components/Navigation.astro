@@ -57,12 +57,12 @@ const currentPath = pathname.slice(1);
         border: none;
     }
     .logo-text:hover::before {
-        color: #FF0055;
+        color: var(--accent-red);
         animation: glitch-shift 0.3s ease-in-out;
         clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
     }
     .logo-text:hover::after {
-        color: #00FFAA;
+        color: var(--accent-cyan);
         animation: glitch-shift-rev 0.3s ease-in-out;
         clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
     }
@@ -92,8 +92,24 @@ const currentPath = pathname.slice(1);
         gap: 1.5rem;
     }
 
+    ul a {
+        border-bottom: none;
+        color: var(--fg-dim);
+        transition: color 0.2s;
+        font-size: 0.9rem;
+    }
+
+    ul a:hover {
+        color: var(--fg);
+    }
+
+    .active {
+        color: var(--fg) !important;
+    }
+
     .active::before {
         content: "> ";
+        color: var(--accent-cyan);
     }
 
     .mobile-menu {

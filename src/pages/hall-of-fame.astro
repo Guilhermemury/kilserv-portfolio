@@ -31,6 +31,30 @@ interface CVEEntry {
 
 const cves: CVEEntry[] = [
     {
+        id: "CVE-2026-XXXX1",
+        product: "Senior WMS",
+        type: "Pre-Auth RCE Chain",
+        year: "2026",
+    },
+    {
+        id: "CVE-2026-XXXX2",
+        product: "Senior WMS",
+        type: "Hardcoded Auth Tokens",
+        year: "2026",
+    },
+    {
+        id: "CVE-2026-XXXX3",
+        product: "Senior WMS",
+        type: "Hardcoded MQTT Credential",
+        year: "2026",
+    },
+    {
+        id: "CVE-2026-XXXX4",
+        product: "Senior WMS",
+        type: "Weak Crypto + Hardcoded Key",
+        year: "2026",
+    },
+    {
         id: "CVE-2026-33288",
         product: "SuiteCRM",
         type: "SQL Injection",
@@ -128,13 +152,18 @@ const stats = {
         border: 1px solid var(--border);
         padding: 1.5rem;
         text-align: center;
-        background: rgba(255, 255, 255, 0.01);
+        background: var(--surface);
+        transition: border-color 0.2s, background-color 0.2s;
+    }
+    .stat-row:hover {
+        border-color: var(--fg-dim);
+        background: var(--surface-hover);
     }
     .stat-value {
         display: block;
         font-size: 2rem;
         font-weight: 700;
-        color: var(--fg);
+        color: var(--accent-cyan);
         margin-bottom: 0.5rem;
     }
     .stat-label {

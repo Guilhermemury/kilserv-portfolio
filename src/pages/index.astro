@@ -26,6 +26,17 @@ import SectionHeader from '../components/SectionHeader.astro';
     <section class="highlight-section terminal-line delay-4">
         <div class="cve-card">
             <div class="cve-meta">
+                <span class="tag critical">CRITICAL — CVE PENDING</span>
+                <span class="date">2026-10-31</span>
+            </div>
+            <h3><a href="/cves">4 Vulnerabilities in Senior WMS (2× Critical 9.8 + 2× High)</a></h3>
+            <p>Pre-auth RCE chain via hardcoded credentials + arbitrary SQL → OS command execution. Vendor confirmed & patched. CVE assignment in progress.</p>
+        </div>
+    </section>
+
+    <section class="highlight-section terminal-line delay-4">
+        <div class="cve-card">
+            <div class="cve-meta">
                 <span class="tag high">HIGH SEVERITY</span>
                 <span class="date">2026-04-18</span>
             </div>
@@ -50,18 +61,29 @@ import SectionHeader from '../components/SectionHeader.astro';
     </div>
 
     <section class="quick-links terminal-line delay-6">
-        <ul>
-            <li><a href="/about">[ ABOUT ]</a> :: Professional profile & methodology.</li>
-            <li><a href="/research">[ RESEARCH ]</a> :: Technical write-ups and PoCs.</li>
-            <li><a href="/achievements">[ ACHIEVEMENTS ]</a> :: CVEs, certifications & recognitions.</li>
-        </ul>
+        <a href="/about" class="nav-card">
+            <span class="nav-card-label">[ ABOUT ]</span>
+            <span class="nav-card-desc">Professional profile & methodology</span>
+        </a>
+        <a href="/research" class="nav-card">
+            <span class="nav-card-label">[ RESEARCH ]</span>
+            <span class="nav-card-desc">Technical write-ups and PoCs</span>
+        </a>
+        <a href="/achievements" class="nav-card">
+            <span class="nav-card-label">[ ACHIEVEMENTS ]</span>
+            <span class="nav-card-desc">CVEs, certifications & bounties</span>
+        </a>
+        <a href="/contact" class="nav-card">
+            <span class="nav-card-label">[ CONTACT ]</span>
+            <span class="nav-card-desc">Encrypted channel for inquiries</span>
+        </a>
     </section>
 
 </MainLayout>
 
 <style>
     .intro-block {
-        border-left: 2px solid var(--fg);
+        border-left: 2px solid var(--accent-cyan);
         padding-left: 1rem;
         margin: 2rem 0 4rem 0;
         color: var(--fg-dim);
@@ -74,7 +96,7 @@ import SectionHeader from '../components/SectionHeader.astro';
         border: 1px solid var(--border);
         padding: 1.5rem;
         transition: border-color 0.3s, box-shadow 0.3s, background 0.3s, transform 0.3s;
-        background: rgba(255, 255, 255, 0.01);
+        background: var(--surface);
         position: relative;
         overflow: hidden;
     }
@@ -94,37 +116,73 @@ import SectionHeader from '../components/SectionHeader.astro';
     .cve-card:hover {
         border-color: var(--fg);
         box-shadow: -4px 4px 0px rgba(255, 255, 255, 0.1);
-        background: rgba(255, 255, 255, 0.03);
+        background: var(--surface-hover);
         transform: translateX(4px);
     }
     .cve-card h3 { margin: 0.5rem 0; font-size: 1.1rem; }
     
-    .tag.high { 
-        background: var(--fg); 
-        color: var(--bg); 
-        padding: 0.1rem 0.4rem; 
-        font-size: 0.7rem; 
-        font-weight: bold; 
+    .tag.high {
+        background: var(--fg);
+        color: var(--bg);
+        padding: 0.1rem 0.4rem;
+        font-size: 0.7rem;
+        font-weight: bold;
         margin-right: 1rem;
     }
-    
+    .tag.critical {
+        background: var(--accent-red);
+        color: #fff;
+        padding: 0.1rem 0.4rem;
+        font-size: 0.7rem;
+        font-weight: bold;
+        margin-right: 1rem;
+        animation: pulseCritical 2s infinite;
+    }
+    @keyframes pulseCritical {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.7; }
+    }
+
     .date { font-size: 0.8rem; color: var(--fg-dim); }
 
-    .quick-links ul { list-style: none; margin-top: 1rem; }
-    .quick-links li { margin-bottom: 1rem; color: var(--fg-dim); display: flex; align-items: center; }
-    
-    .quick-links a { 
-        color: var(--fg); 
-        font-weight: bold; 
-        margin-right: 1rem; 
-        font-family: monospace;
-        display: inline-block;
-        text-decoration: none;
-        transition: color 0.1s, background-color 0.1s;
+    .quick-links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-top: 1rem;
     }
-    
-    .quick-links a:hover {
-        background-color: var(--fg);
-        color: var(--bg);
+
+    .nav-card {
+        border: 1px solid var(--border);
+        padding: 1.2rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        background: var(--surface);
+        transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-card:hover {
+        border-color: var(--fg-dim);
+        background: var(--surface-hover);
+        transform: translateX(4px);
+        color: var(--fg);
+    }
+
+    .nav-card-label {
+        color: var(--fg);
+        font-weight: 700;
+        font-size: 0.9rem;
+        font-family: var(--font-mono);
+    }
+
+    .nav-card-desc {
+        color: var(--fg-dim);
+        font-size: 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+        .quick-links { grid-template-columns: 1fr; }
     }
 </style>
