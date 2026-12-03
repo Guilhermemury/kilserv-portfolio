@@ -17,7 +17,7 @@ All four were confirmed by the vendor and patched in versions **8.12.8.340** and
 | CAN-2026-2039334 | Pre-Auth RCE via Update Subsystem | CWE-306 | 10.0 Critical |
 | CAN-2026-2039781 | Hardcoded Authentication Bypass Tokens | CWE-798 | 9.3 Critical |
 | CAN-2026-2039780 | MQTT Broker Hardcoded Master Credential | CWE-798 | 8.8 High |
-| CAN-2026-2039335 | Weak Cryptography with Hardcoded Key | CWE-327 | 8.5 High |
+| CAN-2026-2039335 | Weak Cryptography with Hardcoded Key | CWE-327 | 8.2 High |
 
 > Literal key material (tokens, passwords, salts) is redacted throughout. Unpatched instances still exist in production; the goal here is to explain the class of flaw, not to ship a copy-paste exploit.
 
@@ -94,7 +94,7 @@ Notably, the plaintext of this credential is reused elsewhere (see finding #4) �
 
 ## 3. Weak Cryptography with Hardcoded Key
 
-**CWE-327 · CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N → 8.5 High**
+**CWE-327 · CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:H → 8.2 High**
 
 `br.com.senior.core.util.Encriptador` is the generic utility used to protect secrets at rest — most importantly database connection passwords. Its static initialiser is a textbook example of broken crypto:
 
