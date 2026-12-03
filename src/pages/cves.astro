@@ -46,44 +46,44 @@ const cves: CVE[] = [
         date: "2025-01-15"
     },
     {
-        id: "CVE-2026-XXXX1",
+        id: "CAN-2026-2039334",
         product: "Senior WMS",
         type: "Pre-Auth RCE Chain (SQLi → OS Command)",
-        cwe: "CWE-798 / CWE-89 / CWE-78",
-        cvss: "9.8",
+        cwe: "CWE-306 / CWE-89 / CWE-78",
+        cvss: "10.0",
         severity: "Critical",
         status: "CVE Pending",
         date: "2026-10-31",
         redacted: true,
     },
     {
-        id: "CVE-2026-XXXX2",
+        id: "CAN-2026-2039781",
         product: "Senior WMS",
-        type: "Hardcoded Authentication Tokens",
+        type: "Hardcoded Authentication Bypass Tokens",
         cwe: "CWE-798",
-        cvss: "9.8",
+        cvss: "9.3",
         severity: "Critical",
         status: "CVE Pending",
         date: "2026-10-31",
         redacted: true,
     },
     {
-        id: "CVE-2026-XXXX3",
+        id: "CAN-2026-2039780",
         product: "Senior WMS",
         type: "Hardcoded MQTT Master Credential",
         cwe: "CWE-798",
-        cvss: "8.1",
+        cvss: "8.8",
         severity: "High",
         status: "CVE Pending",
         date: "2026-10-31",
         redacted: true,
     },
     {
-        id: "CVE-2026-XXXX4",
+        id: "CAN-2026-2039335",
         product: "Senior WMS",
         type: "Weak Crypto with Hardcoded Key",
         cwe: "CWE-327 / CWE-798",
-        cvss: "7.5",
+        cvss: "8.5",
         severity: "High",
         status: "CVE Pending",
         date: "2026-10-31",
@@ -121,7 +121,7 @@ const getSeverityClass = (severity: string) => {
                         <span class="cve-id">{cve.id}</span>
                         {!cve.redacted && <a href={`https://nvd.nist.gov/vuln/detail/${cve.id}`} target="_blank" rel="noopener noreferrer" class="nvd-link">[NVD]</a>}
                     </div>
-                    <span class={`product ${cve.redacted ? 'redacted-text' : ''}`}>> {cve.product}</span>
+                    <span class="product">> {cve.product}</span>
                 </div>
 
                 <div class="col-type">
