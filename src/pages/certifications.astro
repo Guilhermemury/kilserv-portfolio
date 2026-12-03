@@ -1,6 +1,5 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-import SectionHeader from '../components/SectionHeader.astro';
 
 const certifications = [
     {
@@ -49,93 +48,81 @@ const certifications = [
 ---
 
 <MainLayout title="Certifications">
-    <div class="terminal-line delay-1">
-        <SectionHeader command="ls -l certifications/" path="certs" />
-    </div>
 
-    <div class="cert-table">
-        <div class="cert-header terminal-line delay-2">
-            <span class="col-year">YEAR</span>
-            <span class="col-org">ORG</span>
-            <span class="col-name">CERTIFICATION</span>
-            <span class="col-id">VERIFICATION</span>
-        </div>
-        
-        <div class="divider terminal-line delay-2">==============================================================================================================</div>
+    <section class="page-hero reveal">
+        <span class="label">Credentials</span>
+        <h1>Certifications</h1>
+        <p class="page-sub">{certifications.length} professional security certifications.</p>
+    </section>
 
-        {certifications.map((cert, index) => (
-            <div class="cert-row terminal-line" style={`animation-delay: ${0.3 + (index * 0.15)}s`}>
-                <span class="col-year">[{cert.year}]</span>
-                <span class="col-org">{cert.org}</span>
-                <div class="col-name-group">
+    <section class="cert-list reveal reveal-delay-1">
+        {certifications.map(cert => (
+            <div class="cert-item">
+                <span class="cert-year">{cert.year}</span>
+                <div class="cert-info">
                     <span class="cert-name">{cert.name}</span>
-                    <span class="cert-note">// {cert.note}</span>
+                    <span class="cert-meta">{cert.org} &middot; <span class="cert-id">{cert.id}</span></span>
+                    <span class="cert-note">{cert.note}</span>
                 </div>
-                <span class="col-id">{cert.id}</span>
             </div>
         ))}
-        
-        <div class="cert-footer terminal-line" style={`animation-delay: ${0.3 + (certifications.length * 0.15)}s`}>
-            <span class="cursor">total {certifications.length}</span>
-        </div>
-    </div>
+    </section>
+
 </MainLayout>
 
 <style>
-    .cert-table {
-        font-size: 0.9rem;
-        margin-top: 1rem;
-    }
-    .cert-header, .cert-row {
-        display: grid;
-        grid-template-columns: 80px 150px 1fr 150px;
-        gap: 1.5rem;
-        padding: 0.5rem 0;
+    .page-hero { padding: 4rem 0 3rem; }
+    .page-hero h1 { margin-top: 1rem; margin-bottom: 0.75rem; }
+    .page-sub { color: var(--fg-dim); font-size: 1rem; }
+
+    .cert-list { margin-top: 1rem; }
+
+    .cert-item {
+        display: flex;
+        gap: 2rem;
+        padding: 1.25rem 0;
+        border-bottom: 1px solid var(--border-light);
         align-items: baseline;
+        transition: background 0.2s;
     }
-    .cert-header { 
-        color: var(--fg-dim); 
-        font-weight: bold; 
+    .cert-item:hover {
+        background: var(--surface-hover);
+        margin: 0 -1rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
     }
-    .divider { 
-        color: var(--border); 
-        overflow: hidden; 
-        white-space: nowrap; 
-        margin-bottom: 0.5rem; 
+
+    .cert-year {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 0.9rem;
+        color: var(--fg-muted);
+        min-width: 3.5rem;
     }
-    
-    .cert-name { 
-        display: block; 
-        font-weight: 700; 
-        color: var(--fg); 
+
+    .cert-info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
     }
-    .cert-note { 
-        display: block; 
-        font-size: 0.8rem; 
-        color: var(--fg-dim); 
-        margin-top: 0.2rem; 
+    .cert-name {
+        font-weight: 600;
+        font-size: 0.95rem;
     }
-    .col-id { 
-        font-family: monospace; 
-        color: var(--fg-dim); 
-        text-align: right; 
+    .cert-meta {
+        font-size: 0.8rem;
+        color: var(--fg-dim);
     }
-    
-    .cert-footer { 
-        margin-top: 2rem; 
-        color: var(--fg-dim); 
+    .cert-id {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+    }
+    .cert-note {
+        font-size: 0.8rem;
+        color: var(--fg-muted);
     }
 
     @media (max-width: 768px) {
-        .cert-header { display: none; }
-        .divider { display: none; }
-        .cert-row {
-            display: flex;
-            flex-direction: column;
-            gap: 0.2rem;
-            border-bottom: 1px dashed var(--border);
-            padding: 1.5rem 0;
-        }
-        .col-id { text-align: left; }
+        .cert-item { flex-direction: column; gap: 0.3rem; }
     }
 </style>

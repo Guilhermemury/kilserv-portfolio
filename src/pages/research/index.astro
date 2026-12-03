@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import MainLayout from '../../layouts/MainLayout.astro';
-import SectionHeader from '../../components/SectionHeader.astro';
 
 const posts = (await getCollection('research')).sort(
     (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
@@ -14,98 +13,114 @@ function getReadingTime(body: string | undefined): number {
 ---
 
 <MainLayout title="Research Archive">
-    <div class="terminal-line delay-1">
-        <SectionHeader command="ls -la research/" path="research" />
-    </div>
 
-    <div class="terminal-list">
-        <div class="header terminal-line delay-2">
-            <span>PERMS</span>
-            <span>SIZE</span>
-            <span>DATE</span>
-            <span>NAME</span>
-        </div>
+    <section class="page-hero reveal">
+        <span class="label">Research</span>
+        <h1>Technical<br/>write-ups.</h1>
+        <p class="page-sub">Vulnerability research, exploit development, and security analysis.</p>
+    </section>
 
-        <div class="divider terminal-line delay-2">==============================================================================================================</div>
-
+    <section class="posts-list reveal reveal-delay-1">
         {posts.map((post, index) => (
-            <div class="row terminal-line" style={`animation-delay: ${0.3 + (index * 0.1)}s`}>
-                <span class="perms">[-rw-r--r--]</span>
-                <span class="size">~{getReadingTime(post.body)}m</span>
-                <span class="date">{post.data.pubDate.toISOString().split('T')[0]}</span>
-                <a href={`/research/${post.slug}`}>{post.slug}.md</a>
-            </div>
+            <a href={`/research/${post.slug}`} class="post-item" style={`animation-delay: ${0.15 + index * 0.05}s`}>
+                <div class="post-meta">
+                    <span class="post-date">{post.data.pubDate.toISOString().split('T')[0]}</span>
+                    <span class="post-reading">~{getReadingTime(post.body)} min read</span>
+                </div>
+                <h3 class="post-title">{post.data.title}</h3>
+                {post.data.description && <p class="post-desc">{post.data.description}</p>}
+                {post.data.tags && post.data.tags.length > 0 && (
+                    <div class="post-tags">
+                        {post.data.tags.slice(0, 4).map(tag => <span class="tag">{tag}</span>)}
+                    </div>
+                )}
+            </a>
         ))}
+    </section>
 
-        <div class="row footer terminal-line" style={`animation-delay: ${0.3 + (posts.length * 0.1)}s`}>
-            <span class="cursor">total {posts.length}</span>
-        </div>
+    <div class="bottom-links reveal reveal-delay-2">
+        <a href="/tags">Browse by tag &rarr;</a>
+        <a href="/rss.xml" target="_blank">RSS Feed &nearr;</a>
     </div>
 
-    <div class="bottom-links terminal-line" style={`animation-delay: ${0.3 + (posts.length * 0.1) + 0.2}s`}>
-        <a href="/tags">[Browse by Tag]</a>
-        <a href="/rss.xml" target="_blank">[RSS Feed]</a>
-    </div>
 </MainLayout>
 
 <style>
-    .terminal-list {
-        font-family: var(--font-mono);
-        margin-top: 2rem;
-        font-size: 0.9rem;
+    .page-hero { padding: 4rem 0 3rem; }
+    .page-hero h1 { margin-top: 1rem; margin-bottom: 0.75rem; }
+    .page-sub { color: var(--fg-dim); font-size: 1rem; }
+
+    .posts-list { margin-top: 1rem; }
+
+    .post-item {
+        display: block;
+        padding: 2rem 0;
+        border-bottom: 1px solid var(--border-light);
+        transition: all 0.2s;
     }
-    .header, .row {
-        display: grid;
-        grid-template-columns: 120px 60px 120px 1fr;
-        gap: 1rem;
-        padding: 0.4rem 0.5rem;
+    .post-item:hover {
+        padding-left: 1.5rem;
+        margin-left: -1.5rem;
+        background: var(--surface-hover);
+        padding-right: 1.5rem;
     }
-    .row {
-        transition: background-color 0.1s;
-        border-bottom: 1px dashed transparent;
+    .post-item:hover .post-title {
+        color: var(--accent);
     }
-    .row:hover {
-        background-color: var(--surface-hover);
-        border-bottom-color: var(--border);
-    }
-    .header {
-        color: var(--fg-dim);
-        font-weight: bold;
-    }
-    .perms, .size, .date {
-        color: var(--fg-dim);
-    }
-    .divider {
-        color: var(--border);
+
+    .post-meta {
+        display: flex;
+        gap: 1.5rem;
         margin-bottom: 0.5rem;
     }
-    .footer {
-        margin-top: 1rem;
-        color: var(--fg-dim);
-    }
-    .bottom-links {
-        margin-top: 2rem;
-        display: flex;
-        justify-content: flex-end;
-        gap: 1.5rem;
+    .post-date {
         font-size: 0.8rem;
-    }
-    .bottom-links a {
         color: var(--fg-dim);
-        border-bottom: 1px dotted var(--fg-dim);
+        font-weight: 500;
     }
-    .bottom-links a:hover {
+    .post-reading {
+        font-size: 0.8rem;
+        color: var(--fg-muted);
+    }
+
+    .post-title {
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        margin-bottom: 0.5rem;
+        transition: color 0.2s;
         color: var(--fg);
     }
 
-    @media (max-width: 600px) {
-        .header, .perms, .size { display: none; }
-        .row {
-            display: flex;
-            flex-direction: column;
-            border-bottom: 1px dashed var(--border);
-            padding: 1rem 0;
-        }
-        .date { margin-bottom: 0.5rem; }
+    .post-desc {
+        font-size: 0.9rem;
+        color: var(--fg-dim);
+        line-height: 1.5;
+        max-width: 600px;
     }
+
+    .post-tags {
+        display: flex;
+        gap: 0.4rem;
+        margin-top: 0.75rem;
+    }
+    .tag {
+        font-size: 0.7rem;
+        padding: 0.2rem 0.6rem;
+        background: var(--bg-alt);
+        border-radius: 100px;
+        color: var(--fg-dim);
+        font-weight: 500;
+    }
+
+    .bottom-links {
+        display: flex;
+        gap: 2rem;
+        padding: 2rem 0;
+        font-size: 0.9rem;
+    }
+    .bottom-links a {
+        color: var(--fg-dim);
+        font-weight: 500;
+    }
+    .bottom-links a:hover { color: var(--accent); }
 </style>

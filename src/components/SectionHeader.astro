@@ -1,33 +1,34 @@
 ---
 interface Props {
-  command: string;
-  path?: string;
+  title: string;
+  label?: string;
 }
-const { command, path = "~" } = Astro.props;
+const { title, label } = Astro.props;
 ---
 
-<div class="cli-header">
-  <span class="prompt">kilserv@{path} $</span>
-  <h2 class="command">{command}</h2>
+<div class="section-header">
+  {label && <span class="section-label">{label}</span>}
+  <h2>{title}</h2>
 </div>
 
 <style>
-  .cli-header {
+  .section-header {
     margin-top: 4rem;
-    margin-bottom: 1.5rem;
-    font-family: var(--font-mono);
-    border-bottom: 1px dashed var(--border);
-    padding-bottom: 0.5rem;
+    margin-bottom: 2rem;
   }
-  .prompt {
-    color: var(--accent-cyan);
-    font-size: 0.85rem;
-    margin-right: 0.5rem;
+  .section-label {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--fg-dim);
+    margin-bottom: 0.75rem;
   }
-  .command {
-    display: inline;
-    font-size: 1.2rem;
+  h2 {
+    font-family: var(--font-display);
     color: var(--fg);
-    font-weight: 700;
+    line-height: 1.15;
   }
 </style>

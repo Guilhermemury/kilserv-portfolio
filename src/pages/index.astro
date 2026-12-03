@@ -1,188 +1,300 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-import SectionHeader from '../components/SectionHeader.astro'; 
 ---
 
 <MainLayout title="Home">
-    <section class="hero">
-        <pre aria-label="KILSERV ASCII Art" class="terminal-line delay-1">
- _  __ ___  _        ____   _____  ____  __     __
-| |/ /|_ _|| |      / ___| | ____||  _ \ \ \   / /
-| ' /  | | | |      \___ \ |  _|  | |_) | \ \ / / 
-| . \  | | | |___    ___) || |___ |  _ &lt;   \ V /  
-|_|\_\|___||_____| |____/ |_____||_| \_\   \_/   
-        </pre>
-        
-        <div class="intro-block terminal-line delay-2">
-            <p>> <strong>Guilherme (Kilserv)</strong> is a Security Researcher & Red Team Operator.</p>
-            <p>> Specializing in offensive engineering, manual code review, and high-impact vulnerability disclosure.</p>
+
+    <!-- Hero -->
+    <section class="hero reveal">
+        <div class="hero-label">Security Researcher & Red Team Operator</div>
+        <h1 class="hero-title">
+            Finding the<br/>
+            <em>unreachable</em><br/>
+            vulnerabilities.
+        </h1>
+        <p class="hero-sub">
+            Manual code review, offensive engineering, and high-impact vulnerability
+            disclosure across enterprise software. Multiple CVEs. Multiple bounties.
+        </p>
+        <div class="hero-actions">
+            <a href="/research" class="pill accent">View Research &rarr;</a>
+            <a href="/achievements" class="pill">See Achievements</a>
         </div>
     </section>
 
-    <div class="terminal-line delay-3">
-        <SectionHeader command="grep 'HIGH' advisories.log" path="~" />
-    </div>
+    <!-- Stats ribbon -->
+    <section class="stats reveal reveal-delay-2">
+        <div class="stat">
+            <span class="stat-number">7</span>
+            <span class="stat-label">CVEs Published</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+            <span class="stat-number">$2,600+</span>
+            <span class="stat-label">Bug Bounties</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+            <span class="stat-number">6</span>
+            <span class="stat-label">Certifications</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+            <span class="stat-number">3</span>
+            <span class="stat-label">Platforms</span>
+        </div>
+    </section>
 
-    <section class="highlight-section terminal-line delay-4">
-        <div class="cve-card">
-            <div class="cve-meta">
-                <span class="tag critical">CRITICAL — CVE PENDING</span>
-                <span class="date">2026-10-31</span>
+    <!-- Featured Advisory -->
+    <section class="featured reveal reveal-delay-3">
+        <span class="label">Latest Advisory</span>
+
+        <div class="advisory-grid">
+            <a href="/cves" class="advisory-card primary">
+                <div class="advisory-badge">Critical &middot; 9.8</div>
+                <h3>4 Vulnerabilities in Senior WMS</h3>
+                <p>Pre-auth RCE chain via hardcoded credentials + arbitrary SQL to OS command execution. Vendor confirmed & patched.</p>
+                <span class="advisory-meta">CVE Pending &middot; Oct 2026</span>
+            </a>
+
+            <a href="/research/breaking-suitecrm-authentication-layer-double-cve" class="advisory-card">
+                <div class="advisory-badge high">High &middot; 8.8</div>
+                <h3>Double Kill in SuiteCRM</h3>
+                <p>Authentication bypass via LDAP injection chained with SQL injection resulting in unauthenticated RCE.</p>
+                <span class="advisory-meta">CVE-2026-33288 & CVE-2026-33289</span>
+            </a>
+
+            <a href="/research/churchcrm-sqli-cve-2025-67877" class="advisory-card">
+                <div class="advisory-badge high">High &middot; 7.4</div>
+                <h3>Unauthenticated SQLi in ChurchCRM</h3>
+                <p>Discovered via manual code review. Full database compromise.</p>
+                <span class="advisory-meta">CVE-2025-67877</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Quick nav -->
+    <section class="quicknav reveal reveal-delay-4">
+        <a href="/about" class="quicknav-item">
+            <span class="quicknav-num">01</span>
+            <div>
+                <h3>About</h3>
+                <p>Profile, methodology & certifications</p>
             </div>
-            <h3><a href="/cves">4 Vulnerabilities in Senior WMS (2× Critical 9.8 + 2× High)</a></h3>
-            <p>Pre-auth RCE chain via hardcoded credentials + arbitrary SQL → OS command execution. Vendor confirmed & patched. CVE assignment in progress.</p>
-        </div>
-    </section>
-
-    <section class="highlight-section terminal-line delay-4">
-        <div class="cve-card">
-            <div class="cve-meta">
-                <span class="tag high">HIGH SEVERITY</span>
-                <span class="date">2026-04-18</span>
+            <span class="quicknav-arrow">&rarr;</span>
+        </a>
+        <a href="/research" class="quicknav-item">
+            <span class="quicknav-num">02</span>
+            <div>
+                <h3>Research</h3>
+                <p>Technical write-ups and PoCs</p>
             </div>
-            <h3><a href="/research/breaking-suitecrm-authentication-layer-double-cve">CVE-2026-33288 & CVE-2026-33289: Double Kill in SuiteCRM</a></h3>
-            <p>Authentication bypass via LDAPi chained with SQLi resulting in Unauthenticated RCE.</p>
-        </div>
-    </section>
-
-    <section class="highlight-section terminal-line delay-4">
-        <div class="cve-card">
-            <div class="cve-meta">
-                <span class="tag high">HIGH SEVERITY</span>
-                <span class="date">2025-01-15</span>
+            <span class="quicknav-arrow">&rarr;</span>
+        </a>
+        <a href="/achievements" class="quicknav-item">
+            <span class="quicknav-num">03</span>
+            <div>
+                <h3>Work</h3>
+                <p>CVEs, bounties & recognitions</p>
             </div>
-            <h3><a href="/research/churchcrm-sqli-cve-2025-67877">CVE-2025-67877: Unauthenticated SQL Injection in ChurchCRM</a></h3>
-            <p>Discovered via manual code review. Resulted in full database compromise.</p>
-        </div>
-    </section>
-
-    <div class="terminal-line delay-5">
-        <SectionHeader command="index --map" path="~" />
-    </div>
-
-    <section class="quick-links terminal-line delay-6">
-        <a href="/about" class="nav-card">
-            <span class="nav-card-label">[ ABOUT ]</span>
-            <span class="nav-card-desc">Professional profile & methodology</span>
-        </a>
-        <a href="/research" class="nav-card">
-            <span class="nav-card-label">[ RESEARCH ]</span>
-            <span class="nav-card-desc">Technical write-ups and PoCs</span>
-        </a>
-        <a href="/achievements" class="nav-card">
-            <span class="nav-card-label">[ ACHIEVEMENTS ]</span>
-            <span class="nav-card-desc">CVEs, certifications & bounties</span>
-        </a>
-        <a href="/contact" class="nav-card">
-            <span class="nav-card-label">[ CONTACT ]</span>
-            <span class="nav-card-desc">Encrypted channel for inquiries</span>
+            <span class="quicknav-arrow">&rarr;</span>
         </a>
     </section>
 
 </MainLayout>
 
 <style>
-    .intro-block {
-        border-left: 2px solid var(--accent-cyan);
-        padding-left: 1rem;
-        margin: 2rem 0 4rem 0;
+    /* Hero */
+    .hero {
+        padding: 6rem 0 4rem;
+    }
+    .hero-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
         color: var(--fg-dim);
+        margin-bottom: 1.5rem;
     }
-    .intro-block strong { color: var(--fg); }
-
-    .highlight-section { margin-bottom: 4rem; }
-    
-    .cve-card {
-        border: 1px solid var(--border);
-        padding: 1.5rem;
-        transition: border-color 0.3s, box-shadow 0.3s, background 0.3s, transform 0.3s;
-        background: var(--surface);
-        position: relative;
-        overflow: hidden;
+    .hero-title {
+        font-family: var(--font-display);
+        font-size: clamp(3rem, 7vw, 5.5rem);
+        font-weight: 900;
+        line-height: 1.05;
+        color: var(--fg);
+        margin-bottom: 2rem;
     }
-    .cve-card::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 100%;
-        height: 2px;
-        background: linear-gradient(90deg, transparent, var(--fg), transparent);
-        transition: left 0.4s ease;
+    .hero-title em {
+        font-style: italic;
+        color: var(--accent);
     }
-    .cve-card:hover::before {
-        left: 100%;
+    .hero-sub {
+        font-size: 1.1rem;
+        color: var(--fg-dim);
+        max-width: 540px;
+        line-height: 1.6;
+        margin-bottom: 2.5rem;
     }
-    .cve-card:hover {
-        border-color: var(--fg);
-        box-shadow: -4px 4px 0px rgba(255, 255, 255, 0.1);
-        background: var(--surface-hover);
-        transform: translateX(4px);
-    }
-    .cve-card h3 { margin: 0.5rem 0; font-size: 1.1rem; }
-    
-    .tag.high {
-        background: var(--fg);
-        color: var(--bg);
-        padding: 0.1rem 0.4rem;
-        font-size: 0.7rem;
-        font-weight: bold;
-        margin-right: 1rem;
-    }
-    .tag.critical {
-        background: var(--accent-red);
-        color: #fff;
-        padding: 0.1rem 0.4rem;
-        font-size: 0.7rem;
-        font-weight: bold;
-        margin-right: 1rem;
-        animation: pulseCritical 2s infinite;
-    }
-    @keyframes pulseCritical {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.7; }
-    }
-
-    .date { font-size: 0.8rem; color: var(--fg-dim); }
-
-    .quick-links {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
+    .hero-actions {
+        display: flex;
         gap: 1rem;
-        margin-top: 1rem;
+        flex-wrap: wrap;
     }
 
-    .nav-card {
-        border: 1px solid var(--border);
-        padding: 1.2rem 1.5rem;
+    /* Stats */
+    .stats {
+        display: flex;
+        align-items: center;
+        gap: 2.5rem;
+        padding: 2.5rem 0;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 5rem;
+        flex-wrap: wrap;
+    }
+    .stat {
         display: flex;
         flex-direction: column;
-        gap: 0.4rem;
-        background: var(--surface);
-        transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
-        border-bottom: 1px solid var(--border);
+        gap: 0.3rem;
     }
-
-    .nav-card:hover {
-        border-color: var(--fg-dim);
-        background: var(--surface-hover);
-        transform: translateX(4px);
-        color: var(--fg);
-    }
-
-    .nav-card-label {
-        color: var(--fg);
+    .stat-number {
+        font-family: var(--font-display);
+        font-size: 2rem;
         font-weight: 700;
-        font-size: 0.9rem;
+        color: var(--fg);
+        line-height: 1;
+    }
+    .stat-label {
+        font-size: 0.75rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--fg-dim);
+    }
+    .stat-divider {
+        width: 1px;
+        height: 2.5rem;
+        background: var(--border);
+    }
+
+    /* Featured */
+    .featured {
+        margin-bottom: 5rem;
+    }
+    .featured .label {
+        display: block;
+        margin-bottom: 1.5rem;
+    }
+    .advisory-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr 1fr;
+        gap: 1.5rem;
+    }
+    .advisory-card {
+        display: flex;
+        flex-direction: column;
+        padding: 2rem;
+        border: 1px solid var(--border);
+        border-radius: 2px;
+        background: var(--surface);
+        transition: all 0.3s;
+    }
+    .advisory-card:hover {
+        border-color: var(--fg-dim);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    }
+    .advisory-card.primary {
+        border-color: var(--accent);
+        border-width: 2px;
+    }
+    .advisory-card.primary:hover {
+        border-color: var(--accent);
+    }
+    .advisory-badge {
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--accent);
+        margin-bottom: 1rem;
+    }
+    .advisory-badge.high {
+        color: var(--fg-dim);
+    }
+    .advisory-card h3 {
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        margin-bottom: 0.75rem;
+        line-height: 1.3;
+    }
+    .advisory-card p {
+        font-size: 0.85rem;
+        color: var(--fg-dim);
+        line-height: 1.5;
+        flex: 1;
+    }
+    .advisory-meta {
+        font-size: 0.75rem;
+        color: var(--fg-muted);
+        margin-top: 1.5rem;
         font-family: var(--font-mono);
     }
 
-    .nav-card-desc {
+    /* Quicknav */
+    .quicknav {
+        display: flex;
+        flex-direction: column;
+    }
+    .quicknav-item {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        padding: 2rem 0;
+        border-bottom: 1px solid var(--border);
+        transition: all 0.3s;
+    }
+    .quicknav-item:first-child {
+        border-top: 1px solid var(--border);
+    }
+    .quicknav-item:hover {
+        padding-left: 1rem;
+    }
+    .quicknav-item:hover .quicknav-arrow {
+        transform: translateX(4px);
+        color: var(--accent);
+    }
+    .quicknav-num {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--fg-muted);
+        min-width: 2.5rem;
+    }
+    .quicknav-item h3 {
+        font-family: var(--font-display);
+        font-size: 1.3rem;
+        margin-bottom: 0.25rem;
+    }
+    .quicknav-item p {
+        font-size: 0.85rem;
         color: var(--fg-dim);
-        font-size: 0.8rem;
+    }
+    .quicknav-arrow {
+        margin-left: auto;
+        font-size: 1.2rem;
+        color: var(--fg-dim);
+        transition: all 0.3s;
     }
 
-    @media (max-width: 600px) {
-        .quick-links { grid-template-columns: 1fr; }
+    @media (max-width: 768px) {
+        .hero { padding: 3rem 0 2rem; }
+        .stats { gap: 1.5rem; }
+        .stat-divider { display: none; }
+        .advisory-grid {
+            grid-template-columns: 1fr;
+        }
+        .quicknav-item { gap: 1rem; }
+        .quicknav-num { font-size: 1rem; min-width: 2rem; }
     }
 </style>

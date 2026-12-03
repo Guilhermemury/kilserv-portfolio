@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import MainLayout from '../../layouts/MainLayout.astro';
-import SectionHeader from '../../components/SectionHeader.astro';
 
 export async function getStaticPaths() {
     const posts = (await getCollection('research')).sort(
@@ -54,18 +53,17 @@ const jsonLd = {
     </Fragment>
 
     <article>
-        <div class="terminal-line delay-1">
-            <SectionHeader command={`cat ${entry.slug}.md`} path="research" />
-        </div>
-
-        <header class="article-meta terminal-line delay-2">
+        <header class="article-header reveal">
+            <a href="/research" class="back-link">&larr; Research</a>
             <h1>{entry.data.title}</h1>
             <div class="meta-row">
-                <span class="date">> Date: {entry.data.pubDate.toISOString().split('T')[0]}</span>
-                {entry.data.severity && <span class="sev">> Severity: {entry.data.severity}</span>}
-                <span class="reading-time">> Read: ~{readingTime} min</span>
+                <span>{entry.data.pubDate.toISOString().split('T')[0]}</span>
+                {entry.data.severity && <span class="severity-pill">{entry.data.severity}</span>}
+                <span>~{readingTime} min read</span>
             </div>
-            <p class="abstract">{entry.data.description}</p>
+            {entry.data.description && (
+                <p class="abstract">{entry.data.description}</p>
+            )}
             {entry.data.tags && entry.data.tags.length > 0 && (
                 <div class="tags-row">
                     {entry.data.tags.map(tag => (
@@ -76,29 +74,29 @@ const jsonLd = {
         </header>
 
         {tocHeadings.length > 2 && (
-            <nav class="toc terminal-line delay-3" aria-label="Table of Contents">
-                <details open>
-                    <summary class="toc-title">$ cat .toc</summary>
-                    <ul>
-                        {tocHeadings.map((h) => (
-                            <li class={`toc-depth-${h.depth}`}>
-                                <a href={`#${h.slug}`}>{h.text}</a>
-                            </li>
-                        ))}
-                    </ul>
-                </details>
+            <nav class="toc reveal reveal-delay-1" aria-label="Table of Contents">
+                <span class="toc-label">Contents</span>
+                <ul>
+                    {tocHeadings.map((h) => (
+                        <li class={`toc-depth-${h.depth}`}>
+                            <a href={`#${h.slug}`}>{h.text}</a>
+                        </li>
+                    ))}
+                </ul>
             </nav>
         )}
 
-        <div class="markdown-content terminal-line delay-3">
+        <div class="markdown-content reveal reveal-delay-1">
             <Content />
         </div>
 
-        <nav class="article-nav terminal-line delay-4" aria-label="Article navigation">
+        <div class="divider"></div>
+
+        <nav class="article-nav reveal" aria-label="Article navigation">
             <div class="nav-prev">
                 {prev && (
                     <a href={`/research/${prev.slug}`}>
-                        <span class="nav-label">&lt; prev</span>
+                        <span class="nav-label">&larr; Previous</span>
                         <span class="nav-title">{prev.data.title}</span>
                     </a>
                 )}
@@ -106,78 +104,108 @@ const jsonLd = {
             <div class="nav-next">
                 {next && (
                     <a href={`/research/${next.slug}`}>
-                        <span class="nav-label">next &gt;</span>
+                        <span class="nav-label">Next &rarr;</span>
                         <span class="nav-title">{next.data.title}</span>
                     </a>
                 )}
             </div>
         </nav>
-
-        <div class="eof terminal-line delay-4">
-            <span class="cursor">[EOF]</span> <a href="/research" class="back-link">cd ..</a>
-        </div>
     </article>
 </MainLayout>
 
 <style>
-    .article-meta {
-        margin-bottom: 3rem;
+    article { padding-bottom: 2rem; }
+
+    .article-header {
+        padding: 3rem 0 2.5rem;
         border-bottom: 1px solid var(--border);
-        padding-bottom: 2rem;
+        margin-bottom: 3rem;
     }
-    .article-meta h1 {
+    .back-link {
+        font-size: 0.8rem;
+        color: var(--fg-dim);
+        font-weight: 500;
+        display: inline-block;
+        margin-bottom: 1.5rem;
+    }
+    .back-link:hover { color: var(--accent); }
+    .article-header h1 {
+        font-family: var(--font-display);
+        font-size: 2.5rem;
+        line-height: 1.15;
         margin-bottom: 1rem;
-        color: var(--fg);
+        max-width: 700px;
     }
+
     .meta-row {
         display: flex;
-        gap: 2rem;
+        gap: 1.5rem;
+        align-items: center;
+        font-size: 0.8rem;
         color: var(--fg-dim);
-        font-size: 0.9rem;
         margin-bottom: 1.5rem;
         flex-wrap: wrap;
     }
+    .severity-pill {
+        background: var(--accent);
+        color: white;
+        padding: 0.15rem 0.6rem;
+        border-radius: 2px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
     .abstract {
-        font-style: italic;
+        font-size: 1.05rem;
         color: var(--fg-dim);
-        border-left: 2px solid var(--accent-cyan);
+        line-height: 1.6;
+        max-width: 600px;
+        border-left: 2px solid var(--accent);
         padding-left: 1rem;
     }
+
     .tags-row {
         display: flex;
-        gap: 0.5rem;
+        gap: 0.4rem;
         flex-wrap: wrap;
-        margin-top: 1rem;
+        margin-top: 1.25rem;
     }
     .tag {
-        font-size: 0.75rem;
+        font-size: 0.7rem;
+        padding: 0.2rem 0.6rem;
+        background: var(--bg-alt);
+        border-radius: 100px;
         color: var(--fg-dim);
-        border: 1px solid var(--border);
-        padding: 0.15rem 0.5rem;
+        font-weight: 500;
         transition: all 0.2s;
     }
     .tag:hover {
-        color: var(--fg);
-        border-color: var(--fg);
-        opacity: 1;
+        background: var(--fg);
+        color: var(--bg);
     }
 
     /* Table of Contents */
     .toc {
-        border: 1px dashed var(--border);
-        padding: 1.5rem;
+        padding: 1.5rem 2rem;
         margin-bottom: 3rem;
         background: var(--surface);
+        border: 1px solid var(--border-light);
+        border-radius: 2px;
     }
-    .toc-title {
+    .toc-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
         color: var(--fg-dim);
-        font-size: 0.85rem;
-        cursor: pointer;
-        font-family: var(--font-mono);
+        display: block;
+        margin-bottom: 0.75rem;
     }
     .toc ul {
         list-style: none;
-        margin: 1rem 0 0 0;
+        margin: 0;
         padding: 0;
     }
     .toc li {
@@ -186,65 +214,70 @@ const jsonLd = {
     }
     .toc li a {
         color: var(--fg-dim);
-        border-bottom: none;
         transition: color 0.2s;
     }
-    .toc li a:hover {
-        color: var(--fg);
-        opacity: 1;
-    }
-    .toc li a::before {
-        content: "> ";
-        color: var(--accent-cyan);
-    }
-    .toc-depth-3 {
-        padding-left: 1.5rem;
-    }
+    .toc li a:hover { color: var(--accent); }
+    .toc-depth-3 { padding-left: 1.25rem; }
 
     /* Markdown Styles */
     .markdown-content :global(h2) {
-        margin-top: 2.5rem;
-        border-bottom: 1px dashed var(--border);
+        font-family: var(--font-display);
+        font-size: 1.6rem;
+        margin-top: 3rem;
+        margin-bottom: 1rem;
         padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--border-light);
         color: var(--fg);
     }
     .markdown-content :global(h3) {
+        font-family: var(--font-display);
+        font-size: 1.2rem;
         margin-top: 2rem;
+        margin-bottom: 0.75rem;
         color: var(--fg);
     }
     .markdown-content :global(p) {
         margin-bottom: 1.5rem;
-        line-height: 1.7;
+        line-height: 1.8;
         max-width: 70ch;
+        color: var(--fg-dim);
+    }
+    .markdown-content :global(strong) {
+        color: var(--fg);
+        font-weight: 600;
     }
     .markdown-content :global(code) {
-        background: rgba(255, 255, 255, 0.05);
-        padding: 0.2rem 0.4rem;
-        font-size: 0.9em;
-        border: 1px solid var(--border);
-        color: var(--accent-cyan);
+        background: var(--bg-alt);
+        padding: 0.15rem 0.4rem;
+        font-size: 0.88em;
+        border-radius: 2px;
+        font-family: var(--font-mono);
+        color: var(--accent);
     }
     .markdown-content :global(pre) {
-        border: 1px solid var(--border);
+        border: 1px solid var(--border-light);
         overflow-x: auto;
         margin: 2rem 0;
-        border-radius: 0;
-        background: rgba(255, 255, 255, 0.02);
+        border-radius: 2px;
+        background: var(--surface);
     }
     .markdown-content :global(pre code) {
         background: transparent;
         border: none;
         padding: 0;
         font-size: 0.85em;
-        color: inherit;
+        color: var(--fg);
+        border-radius: 0;
     }
-    .markdown-content :global(ul) {
-        list-style: square;
+    .markdown-content :global(ul),
+    .markdown-content :global(ol) {
         margin-left: 1.5rem;
         margin-bottom: 1.5rem;
+        color: var(--fg-dim);
     }
     .markdown-content :global(li) {
         margin-bottom: 0.5rem;
+        line-height: 1.7;
     }
     .markdown-content :global(table) {
         width: 100%;
@@ -254,22 +287,36 @@ const jsonLd = {
     }
     .markdown-content :global(th),
     .markdown-content :global(td) {
-        border: 1px solid var(--border);
+        border: 1px solid var(--border-light);
         padding: 0.6rem 1rem;
         text-align: left;
     }
     .markdown-content :global(th) {
-        background: rgba(255, 255, 255, 0.03);
-        font-weight: 700;
+        background: var(--bg-alt);
+        font-weight: 600;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
     }
     .markdown-content :global(blockquote) {
-        border-left: 2px solid var(--fg-dim);
+        border-left: 2px solid var(--accent);
         padding-left: 1rem;
         color: var(--fg-dim);
         margin: 1.5rem 0;
+        font-style: italic;
     }
-    .markdown-content :global(strong) {
+    .markdown-content :global(img) {
+        max-width: 100%;
+        border-radius: 2px;
+        margin: 1.5rem 0;
+    }
+    .markdown-content :global(a) {
         color: var(--fg);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+    .markdown-content :global(a:hover) {
+        color: var(--accent);
     }
 
     /* Article Navigation */
@@ -277,67 +324,44 @@ const jsonLd = {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 1.5rem;
-        margin-top: 4rem;
-        padding-top: 2rem;
-        border-top: 1px solid var(--border);
+        padding: 2rem 0;
     }
-    .nav-prev, .nav-next {
-        display: flex;
-    }
-    .nav-next {
-        justify-content: flex-end;
-        text-align: right;
-    }
+    .nav-prev, .nav-next { display: flex; }
+    .nav-next { justify-content: flex-end; text-align: right; }
     .article-nav a {
         display: flex;
         flex-direction: column;
         gap: 0.3rem;
-        border: 1px dashed var(--border);
-        padding: 1rem;
-        border-bottom: 1px dashed var(--border);
-        transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+        padding: 1.25rem 1.5rem;
+        border: 1px solid var(--border-light);
+        border-radius: 2px;
+        transition: all 0.2s;
         max-width: 100%;
         background: var(--surface);
     }
     .article-nav a:hover {
         border-color: var(--fg);
         background: var(--surface-hover);
-        transform: translateY(-1px);
-        color: var(--fg);
     }
     .nav-label {
-        font-size: 0.75rem;
+        font-size: 0.7rem;
         color: var(--fg-dim);
         text-transform: uppercase;
-        letter-spacing: 0.05em;
+        letter-spacing: 0.08em;
+        font-weight: 600;
     }
     .nav-title {
-        font-size: 0.85rem;
+        font-size: 0.9rem;
+        font-weight: 500;
         color: var(--fg);
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
     }
 
-    .eof {
-        text-align: center;
-        margin-top: 4rem;
-        color: var(--fg-dim);
-        font-size: 0.9rem;
-    }
-    .back-link {
-        margin-left: 1rem;
-        color: var(--fg);
-        font-weight: bold;
-    }
-
     @media (max-width: 768px) {
-        .article-nav {
-            grid-template-columns: 1fr;
-        }
-        .nav-next {
-            justify-content: flex-start;
-            text-align: left;
-        }
+        .article-header h1 { font-size: 1.8rem; }
+        .article-nav { grid-template-columns: 1fr; }
+        .nav-next { justify-content: flex-start; text-align: left; }
     }
 </style>

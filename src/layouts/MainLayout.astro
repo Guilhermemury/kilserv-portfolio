@@ -43,48 +43,28 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" as="style" />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
 
     <ClientRouter />
     <slot name="head" />
 </head>
 <body>
-    <div class="scanlines"></div>
-    <style is:global>
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        @keyframes fadeOut {
-            from { opacity: 1; }
-            to { opacity: 0; }
-        }
-        ::view-transition-old(root) {
-            animation: fadeOut 0.15s ease-out;
-        }
-        ::view-transition-new(root) {
-            animation: fadeIn 0.15s ease-in;
-        }
-    </style>
-
     <div class="layout-wrapper">
         <header>
             <Navigation />
         </header>
-        
+
         <main>
             <slot />
         </main>
-        
+
         <Footer />
     </div>
 
-    <button class="back-to-top" id="back-to-top" aria-label="Back to top">^</button>
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top">&uarr;</button>
 
     <script>
         function initEnhancements() {
-            // Copy button on code blocks
             document.querySelectorAll('pre').forEach(pre => {
                 if (pre.querySelector('.copy-btn')) return;
                 if (pre.closest('.hero')) return;
@@ -93,22 +73,21 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
                 const btn = document.createElement('button');
                 btn.className = 'copy-btn';
-                btn.textContent = 'copy';
+                btn.textContent = 'Copy';
                 btn.addEventListener('click', async () => {
                     try {
                         await navigator.clipboard.writeText(code.textContent || '');
-                        btn.textContent = 'done';
-                        setTimeout(() => btn.textContent = 'copy', 1500);
+                        btn.textContent = 'Copied';
+                        setTimeout(() => btn.textContent = 'Copy', 1500);
                     } catch {
-                        btn.textContent = 'fail';
-                        setTimeout(() => btn.textContent = 'copy', 1500);
+                        btn.textContent = 'Failed';
+                        setTimeout(() => btn.textContent = 'Copy', 1500);
                     }
                 });
                 pre.style.position = 'relative';
                 pre.appendChild(btn);
             });
 
-            // Back to top
             const topBtn = document.getElementById('back-to-top');
             if (topBtn) {
                 const toggle = () => {
@@ -134,116 +113,99 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         flex-direction: column;
         min-height: 100vh;
     }
-    main { 
-        flex: 1; 
-        padding-top: 2rem; 
-        position: relative;
-        z-index: 1;
+    main {
+        flex: 1;
+        padding-top: 1rem;
     }
 </style>
 
 <style is:global>
-    /* --- 1. CRT SCANLINE EFFECT --- */
-    .scanlines {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        background: linear-gradient(
-            to bottom,
-            rgba(255,255,255,0),
-            rgba(255,255,255,0) 50%,
-            rgba(0,0,0,0.1) 50%,
-            rgba(0,0,0,0.1)
-        );
-        background-size: 100% 4px;
-        pointer-events: none;
-        z-index: 9999;
-        opacity: 0.3;
+    ::view-transition-old(root) {
+        animation: fadeOut 0.2s ease-out;
+    }
+    ::view-transition-new(root) {
+        animation: fadeIn 0.2s ease-in;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    @keyframes fadeOut {
+        from { opacity: 1; }
+        to { opacity: 0; }
     }
 
-    /* --- 2. GLOBAL STAGGERED RENDER ANIMATION --- */
-    .terminal-line {
+    /* Entrance animations */
+    .reveal {
         opacity: 0;
-        animation: renderLine 0.15s forwards;
+        transform: translateY(20px);
+        animation: revealUp 0.6s ease forwards;
     }
-    
-    /* Utilitários para aplicar atraso nas animações em qualquer página */
-    .delay-1 { animation-delay: 0.1s; }
-    .delay-2 { animation-delay: 0.2s; }
-    .delay-3 { animation-delay: 0.3s; }
-    .delay-4 { animation-delay: 0.4s; }
-    .delay-5 { animation-delay: 0.5s; }
-    .delay-6 { animation-delay: 0.6s; }
+    .reveal-delay-1 { animation-delay: 0.1s; }
+    .reveal-delay-2 { animation-delay: 0.2s; }
+    .reveal-delay-3 { animation-delay: 0.3s; }
+    .reveal-delay-4 { animation-delay: 0.4s; }
+    .reveal-delay-5 { animation-delay: 0.5s; }
 
-    @keyframes renderLine {
-        from { opacity: 0; transform: translateY(2px); }
+    @keyframes revealUp {
         to { opacity: 1; transform: translateY(0); }
     }
 
-    /* --- 3. COPY BUTTON ON CODE BLOCKS --- */
+    /* Copy button */
     .copy-btn {
         position: absolute;
-        top: 0.5rem;
-        right: 0.5rem;
-        background: transparent;
-        border: 1px solid var(--border);
-        color: var(--fg-dim);
-        font-family: var(--font-mono);
+        top: 0.75rem;
+        right: 0.75rem;
+        background: rgba(255,255,255,0.1);
+        border: 1px solid rgba(255,255,255,0.2);
+        color: rgba(255,255,255,0.6);
+        font-family: var(--font-body);
         font-size: 0.7rem;
-        padding: 0.2rem 0.5rem;
+        padding: 0.3rem 0.6rem;
         cursor: pointer;
+        border-radius: 2px;
         opacity: 0;
-        transition: opacity 0.2s, color 0.2s, border-color 0.2s;
-        z-index: 2;
+        transition: opacity 0.2s, color 0.2s, background 0.2s;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
     }
     pre:hover .copy-btn {
         opacity: 1;
     }
     .copy-btn:hover {
-        color: var(--fg);
-        border-color: var(--fg);
+        color: white;
+        background: rgba(255,255,255,0.2);
     }
 
-    /* --- 4. BACK TO TOP --- */
+    /* Back to top */
     .back-to-top {
         position: fixed;
         bottom: 2rem;
         right: 2rem;
-        width: 36px;
-        height: 36px;
-        background: var(--bg);
+        width: 40px;
+        height: 40px;
+        background: var(--surface);
         border: 1px solid var(--border);
-        color: var(--fg-dim);
-        font-family: var(--font-mono);
+        color: var(--fg);
         font-size: 1rem;
         cursor: pointer;
         opacity: 0;
         pointer-events: none;
-        transition: opacity 0.3s, color 0.2s, border-color 0.2s;
+        transition: all 0.3s;
         z-index: 100;
         display: flex;
         align-items: center;
         justify-content: center;
+        border-radius: 50%;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
     }
     .back-to-top.visible {
         opacity: 1;
         pointer-events: auto;
     }
     .back-to-top:hover {
-        color: var(--fg);
+        background: var(--fg);
+        color: var(--bg);
         border-color: var(--fg);
-    }
-
-    /* --- 5. GLOBAL CURSOR & BLINK --- */
-    .cursor::after {
-        content: '█';
-        margin-left: 5px;
-        animation: blink 1s step-end infinite;
-    }
-    @keyframes blink {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0; }
     }
 </style>

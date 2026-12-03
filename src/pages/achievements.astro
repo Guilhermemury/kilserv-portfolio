@@ -1,6 +1,5 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-import SectionHeader from '../components/SectionHeader.astro';
 
 interface CVE {
     id: string;
@@ -16,132 +15,23 @@ interface CVE {
 }
 
 const cves: CVE[] = [
-    {
-        id: "CVE-2026-33288",
-        product: "SuiteCRM",
-        type: "SQL Injection",
-        cwe: "CWE-89",
-        cvss: "8.8",
-        severity: "High",
-        status: "Patched",
-        date: "2026-03-19",
-        link: "/research/breaking-suitecrm-authentication-layer-double-cve"
-    },
-    {
-        id: "CVE-2026-33289",
-        product: "SuiteCRM",
-        type: "LDAP Injection",
-        cwe: "CWE-90",
-        cvss: "8.8",
-        severity: "High",
-        status: "Patched",
-        date: "2026-03-19",
-        link: "/research/breaking-suitecrm-authentication-layer-double-cve"
-    },
-    {
-        id: "CVE-2025-67877",
-        product: "ChurchCRM",
-        type: "SQL Injection (SQLi)",
-        cwe: "CWE-89",
-        cvss: 7.4,
-        severity: "High",
-        status: "Patched",
-        date: "2025-01-15",
-        link: "/research/churchcrm-sqli-cve-2025-67877"
-    },
-    {
-        id: "CVE-2026-XXXX1",
-        product: "Senior WMS",
-        type: "Pre-Auth RCE Chain (SQLi → OS Command)",
-        cwe: "CWE-798 / CWE-89 / CWE-78",
-        cvss: "9.8",
-        severity: "Critical",
-        status: "CVE Pending",
-        date: "2026-10-31",
-        redacted: true,
-    },
-    {
-        id: "CVE-2026-XXXX2",
-        product: "Senior WMS",
-        type: "Hardcoded Authentication Tokens",
-        cwe: "CWE-798",
-        cvss: "9.8",
-        severity: "Critical",
-        status: "CVE Pending",
-        date: "2026-10-31",
-        redacted: true,
-    },
-    {
-        id: "CVE-2026-XXXX3",
-        product: "Senior WMS",
-        type: "Hardcoded MQTT Master Credential",
-        cwe: "CWE-798",
-        cvss: "8.1",
-        severity: "High",
-        status: "CVE Pending",
-        date: "2026-10-31",
-        redacted: true,
-    },
-    {
-        id: "CVE-2026-XXXX4",
-        product: "Senior WMS",
-        type: "Weak Crypto with Hardcoded Key",
-        cwe: "CWE-327 / CWE-798",
-        cvss: "7.5",
-        severity: "High",
-        status: "CVE Pending",
-        date: "2026-10-31",
-        redacted: true,
-    },
+    { id: "CVE-2026-33288", product: "SuiteCRM", type: "SQL Injection", cwe: "CWE-89", cvss: "8.8", severity: "High", status: "Patched", date: "2026-03-19", link: "/research/breaking-suitecrm-authentication-layer-double-cve" },
+    { id: "CVE-2026-33289", product: "SuiteCRM", type: "LDAP Injection", cwe: "CWE-90", cvss: "8.8", severity: "High", status: "Patched", date: "2026-03-19", link: "/research/breaking-suitecrm-authentication-layer-double-cve" },
+    { id: "CVE-2025-67877", product: "ChurchCRM", type: "SQL Injection (SQLi)", cwe: "CWE-89", cvss: 7.4, severity: "High", status: "Patched", date: "2025-01-15", link: "/research/churchcrm-sqli-cve-2025-67877" },
+    { id: "CVE-2026-XXXX1", product: "Senior WMS", type: "Pre-Auth RCE Chain (SQLi → OS Command)", cwe: "CWE-798 / CWE-89 / CWE-78", cvss: "9.8", severity: "Critical", status: "CVE Pending", date: "2026-10-31", redacted: true },
+    { id: "CVE-2026-XXXX2", product: "Senior WMS", type: "Hardcoded Authentication Tokens", cwe: "CWE-798", cvss: "9.8", severity: "Critical", status: "CVE Pending", date: "2026-10-31", redacted: true },
+    { id: "CVE-2026-XXXX3", product: "Senior WMS", type: "Hardcoded MQTT Master Credential", cwe: "CWE-798", cvss: "8.1", severity: "High", status: "CVE Pending", date: "2026-10-31", redacted: true },
+    { id: "CVE-2026-XXXX4", product: "Senior WMS", type: "Weak Crypto with Hardcoded Key", cwe: "CWE-327 / CWE-798", cvss: "7.5", severity: "High", status: "CVE Pending", date: "2026-10-31", redacted: true },
 ];
 
 const certifications = [
-    {
-        name: "Certified Penetration Testing Professional (CPENT)",
-        org: "EC-Council",
-        id: "ECC5087349162",
-        year: "2026",
-    },
-    {
-        name: "Web Application Penetration Tester eXtreme (eWPTX)",
-        org: "INE Security",
-        id: "—",
-        year: "2026",
-    },
-    {
-        name: "DESEC Certified Penetration Tester (DCPT)",
-        org: "DESEC",
-        id: "VIXA-AIXVC-LBTK",
-        year: "2026",
-    },
-    {
-        name: "Certified AppSec Pentester (CAPen)",
-        org: "TheSecOpsGroup",
-        id: "10818602",
-        year: "2025",
-    },
-    {
-        name: "eLearnSecurity Junior Penetration Tester (eJPT)",
-        org: "INE Security",
-        id: "165909031",
-        year: "2025",
-    },
-    {
-        name: "Certified Red Team Analyst (CRTA)",
-        org: "Cyberwarfare",
-        id: "CRTA-68b632b83bd10918d103db19",
-        year: "2025",
-    }
+    { name: "Certified Penetration Testing Professional (CPENT)", org: "EC-Council", id: "ECC5087349162", year: "2026" },
+    { name: "Web Application Penetration Tester eXtreme (eWPTX)", org: "INE Security", id: "—", year: "2026" },
+    { name: "DESEC Certified Penetration Tester (DCPT)", org: "DESEC", id: "VIXA-AIXVC-LBTK", year: "2026" },
+    { name: "Certified AppSec Pentester (CAPen)", org: "TheSecOpsGroup", id: "10818602", year: "2025" },
+    { name: "eLearnSecurity Junior Penetration Tester (eJPT)", org: "INE Security", id: "165909031", year: "2025" },
+    { name: "Certified Red Team Analyst (CRTA)", org: "Cyberwarfare", id: "CRTA-68b632b83bd10918d103db19", year: "2025" },
 ];
-
-const getSeverityClass = (severity: string) => {
-    switch(severity) {
-        case 'Critical': return 'cvss-critical';
-        case 'High': return 'cvss-high';
-        case 'Medium': return 'cvss-medium';
-        default: return 'cvss-low';
-    }
-};
 
 const bountyStats = {
     totalEarned: "$2,600+",
@@ -160,284 +50,224 @@ const stats = {
 
 <MainLayout title="Achievements" description="CVE disclosures, certifications, and security acknowledgements.">
 
+    <section class="page-hero reveal">
+        <span class="label">Work & Achievements</span>
+        <h1>Disclosed.<br/>Certified.<br/>Recognized.</h1>
+    </section>
+
     <!-- Stats -->
-    <section class="stats-section terminal-line delay-1">
-        <div class="stat-row">
-            <span class="stat-value">{stats.cves}</span>
-            <span class="stat-label">CVEs Published</span>
-        </div>
-        <div class="stat-row">
-            <span class="stat-value">{stats.bounties}</span>
-            <span class="stat-label">Bug Bounty Earned</span>
-        </div>
-        <div class="stat-row">
-            <span class="stat-value">{stats.certs}</span>
-            <span class="stat-label">Certifications</span>
+    <section class="stats-bar reveal reveal-delay-1">
+        <div class="stat"><span class="stat-num">{stats.cves}</span><span class="stat-lbl">CVEs</span></div>
+        <div class="stat"><span class="stat-num">{stats.bounties}</span><span class="stat-lbl">Bounties</span></div>
+        <div class="stat"><span class="stat-num">{stats.certs}</span><span class="stat-lbl">Certs</span></div>
+        <div class="stat"><span class="stat-num">{stats.products}</span><span class="stat-lbl">Products</span></div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- CVEs -->
+    <section class="reveal reveal-delay-2">
+        <span class="label">Vulnerability Disclosures</span>
+        <h2>CVE Database</h2>
+
+        <div class="cve-list">
+            {cves.map(cve => (
+                <div class={`cve-item ${cve.redacted ? 'redacted' : ''}`}>
+                    <div class="cve-left">
+                        <div class="cve-id-row">
+                            <span class="cve-id">{cve.link && !cve.redacted ? <a href={cve.link}>{cve.id}</a> : cve.id}</span>
+                            <span class={`severity-badge ${cve.severity.toLowerCase()}`}>{cve.severity}</span>
+                        </div>
+                        <span class={`cve-product ${cve.redacted ? 'blur' : ''}`}>{cve.product}</span>
+                    </div>
+                    <div class="cve-center">
+                        <span class="cve-type">{cve.type}</span>
+                        <span class="cve-cwe">{cve.cwe}</span>
+                    </div>
+                    <div class="cve-right">
+                        <span class="cve-cvss">CVSS {cve.cvss}</span>
+                        <span class="cve-status">{cve.status}</span>
+                    </div>
+                </div>
+            ))}
         </div>
     </section>
 
-    <!-- CVEs -->
-    <div class="terminal-line delay-2">
-        <SectionHeader command="cat cve_database.json | jq" path="achievements" />
-    </div>
+    <div class="divider"></div>
 
-    <div class="cve-table">
-        <div class="cve-header terminal-line delay-2">
-            <span>ID / NVD REF</span>
-            <span>VULNERABILITY / CWE</span>
-            <span>SEVERITY / CVSS</span>
-            <span>STATUS</span>
-        </div>
+    <!-- Bounties -->
+    <section class="reveal reveal-delay-3">
+        <span class="label">Bug Bounty</span>
+        <h2>Bounty activity</h2>
 
-        <div class="divider terminal-line delay-2">==============================================================================================================</div>
-
-        {cves.map((cve, index) => (
-            <div class="cve-row terminal-line" style={`animation-delay: ${0.3 + index * 0.12}s`}>
-                <div class="col-main">
-                    <div class="id-wrapper">
-                        <span class="cve-id">
-                            {cve.link ? <a href={cve.link} style="border:none;font-weight:700">{cve.id}</a> : cve.id}
-                        </span>
-                        {!cve.redacted && <a href={`https://nvd.nist.gov/vuln/detail/${cve.id}`} target="_blank" rel="noopener noreferrer" class="nvd-link">[NVD]</a>}
-                    </div>
-                    <span class={`product ${cve.redacted ? 'redacted-text' : ''}`}>> {cve.product}</span>
-                </div>
-
-                <div class="col-type">
-                    <span class="vuln-type">{cve.type}</span>
-                    <span class="cwe-id">[{cve.cwe}]</span>
-                </div>
-
-                <div class="col-score">
-                    <div class={`badge ${getSeverityClass(cve.severity)}`}>
-                        {cve.severity.toUpperCase()}
-                    </div>
-                    <span class="cvss-score">CVSS: {cve.cvss}</span>
-                </div>
-
-                <div class="col-status">
-                    <span class={`status-tag ${cve.redacted ? 'blink-slow' : ''}`}>[{cve.status}]</span>
-                    <span class="date">{cve.date}</span>
-                </div>
-            </div>
-        ))}
-
-        <div class="cve-footer terminal-line" style={`animation-delay: ${0.3 + cves.length * 0.12 + 0.1}s`}>
-            <span>entries: {cves.length}</span>
-        </div>
-    </div>
-
-    <!-- Bug Bounty -->
-    <div class="terminal-line" style={`animation-delay: ${0.3 + cves.length * 0.12 + 0.2}s`}>
-        <SectionHeader command="cat bounty_activity.log" path="achievements" />
-    </div>
-
-    <div class="bounty-section terminal-line" style={`animation-delay: ${0.3 + cves.length * 0.12 + 0.3}s`}>
         <div class="bounty-grid">
             <div class="bounty-card">
-                <span class="bounty-label">PLATFORMS</span>
-                <div class="bounty-tags">
-                    {bountyStats.platforms.map(p => <span class="platform-tag">{p}</span>)}
+                <span class="label">Platforms</span>
+                <div class="tag-group">
+                    {bountyStats.platforms.map(p => <span class="tag">{p}</span>)}
                 </div>
             </div>
             <div class="bounty-card">
-                <span class="bounty-label">ACCEPTED REPORTS</span>
-                <span class="bounty-value">{bountyStats.reportsAccepted}</span>
+                <span class="label">Accepted Reports</span>
+                <span class="bounty-num">{bountyStats.reportsAccepted}</span>
             </div>
-            <div class="bounty-card">
-                <span class="bounty-label">VULN CLASSES</span>
-                <div class="bounty-tags">
-                    {bountyStats.classes.map(c => <span class="class-tag">{c}</span>)}
+            <div class="bounty-card wide">
+                <span class="label">Vulnerability Classes</span>
+                <div class="tag-group">
+                    {bountyStats.classes.map(c => <span class="tag muted">{c}</span>)}
                 </div>
             </div>
         </div>
-        <p class="bounty-note">// Details under NDA. Vulnerability classes and impact verified by program triagers.</p>
-    </div>
+        <p class="bounty-note">Details under NDA. Vulnerability classes and impact verified by program triagers.</p>
+    </section>
 
-    <!-- Certifications -->
-    <div class="terminal-line" style={`animation-delay: ${0.3 + cves.length * 0.12 + 0.5}s`}>
-        <SectionHeader command="ls -l certifications/" path="achievements" />
-    </div>
+    <div class="divider"></div>
 
-    <div class="cert-table">
-        <div class="cert-header terminal-line" style={`animation-delay: ${0.3 + cves.length * 0.12 + 0.4}s`}>
-            <span class="col-year">YEAR</span>
-            <span class="col-org">ORG</span>
-            <span class="col-name">CERTIFICATION</span>
-            <span class="col-id">VERIFICATION</span>
-        </div>
+    <!-- Certs -->
+    <section class="reveal reveal-delay-4">
+        <span class="label">Certifications</span>
+        <h2>Professional credentials</h2>
 
-        <div class="divider terminal-line" style={`animation-delay: ${0.3 + cves.length * 0.12 + 0.4}s`}>──────────────────────────────────────────────────────────────────────────────────────────────────────────</div>
-
-        {certifications.map((cert, index) => (
-            <div class="cert-row terminal-line" style={`animation-delay: ${0.3 + cves.length * 0.12 + 0.5 + index * 0.1}s`}>
-                <span class="col-year">[{cert.year}]</span>
-                <span class="col-org">{cert.org}</span>
-                <div class="col-name-group">
-                    <span class="cert-name">{cert.name}</span>
+        <div class="cert-list">
+            {certifications.map(cert => (
+                <div class="cert-item">
+                    <span class="cert-year">{cert.year}</span>
+                    <div class="cert-info">
+                        <span class="cert-name">{cert.name}</span>
+                        <span class="cert-org">{cert.org} &middot; {cert.id}</span>
+                    </div>
                 </div>
-                <span class="col-id">{cert.id}</span>
-            </div>
-        ))}
-
-        <div class="cert-footer terminal-line" style={`animation-delay: ${0.3 + cves.length * 0.12 + 0.5 + certifications.length * 0.1}s`}>
-            <span>total {certifications.length}</span>
+            ))}
         </div>
-    </div>
+    </section>
+
 </MainLayout>
 
 <style>
-    /* Stats */
-    .stats-section {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.5rem;
-        margin-bottom: 3rem;
+    .page-hero { padding: 4rem 0 3rem; }
+    .page-hero h1 { margin-top: 1rem; }
+
+    /* Stats bar */
+    .stats-bar {
+        display: flex;
+        gap: 3rem;
+        flex-wrap: wrap;
     }
-    .stat-row {
-        border: 1px solid var(--border);
-        padding: 1.5rem;
-        text-align: center;
-        background: var(--surface);
-        transition: border-color 0.2s, background-color 0.2s;
-    }
-    .stat-row:hover {
-        border-color: var(--fg-dim);
-        background: var(--surface-hover);
-    }
-    .stat-value {
-        display: block;
-        font-size: 2rem;
+    .stats-bar .stat { display: flex; flex-direction: column; gap: 0.2rem; }
+    .stat-num {
+        font-family: var(--font-display);
+        font-size: 2.5rem;
         font-weight: 700;
-        color: var(--accent-cyan);
-        margin-bottom: 0.5rem;
+        line-height: 1;
     }
-    .stat-label {
-        display: block;
+    .stat-lbl {
         font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
         color: var(--fg-dim);
+    }
+
+    /* CVE list */
+    .cve-list { margin-top: 1.5rem; }
+    .cve-item {
+        display: grid;
+        grid-template-columns: 1.5fr 2fr 0.8fr;
+        gap: 2rem;
+        padding: 1.25rem 0;
+        border-bottom: 1px solid var(--border-light);
+        align-items: start;
+        transition: background 0.2s;
+    }
+    .cve-item:hover {
+        background: var(--surface-hover);
+        margin: 0 -1rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    .cve-id-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.25rem; }
+    .cve-id { font-weight: 700; font-size: 0.95rem; }
+    .cve-id a { border-bottom: 1px solid var(--border); }
+    .cve-id a:hover { color: var(--accent); border-color: var(--accent); }
+    .severity-badge {
+        font-size: 0.65rem;
+        font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.05em;
+        padding: 0.15rem 0.5rem;
+        border-radius: 2px;
     }
+    .severity-badge.critical { background: var(--accent); color: white; }
+    .severity-badge.high { background: var(--fg); color: var(--bg); }
+    .severity-badge.medium { background: var(--fg-dim); color: white; }
+    .cve-product { font-size: 0.8rem; color: var(--fg-dim); }
+    .cve-product.blur { filter: blur(4px); user-select: none; }
+    .cve-type { font-size: 0.85rem; color: var(--fg); display: block; margin-bottom: 0.2rem; }
+    .cve-cwe { font-size: 0.75rem; color: var(--fg-muted); font-family: var(--font-mono); }
+    .cve-right { text-align: right; }
+    .cve-cvss { font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 0.2rem; }
+    .cve-status { font-size: 0.75rem; color: var(--fg-dim); }
 
-    /* CVE Table */
-    .cve-table { font-size: 0.9rem; margin-top: 1rem; margin-bottom: 4rem; }
-    .cve-header, .cve-row { display: grid; grid-template-columns: 1.5fr 2fr 1fr 0.8fr; gap: 1rem; padding: 1rem 0; align-items: start; }
-    .cve-header { color: var(--fg-dim); font-weight: bold; font-size: 0.8rem; letter-spacing: 0.05em; }
-    .divider { color: var(--border); overflow: hidden; white-space: nowrap; margin-bottom: 0.5rem; }
-    .cve-row { border-bottom: 1px dashed var(--border); transition: background-color 0.1s; }
-    .cve-row:hover { background-color: rgba(255, 255, 255, 0.03); }
-
-    .col-main, .col-type, .col-score, .col-status { display: flex; flex-direction: column; gap: 0.3rem; }
-    .id-wrapper { display: flex; align-items: baseline; gap: 0.8rem; }
-    .cve-id { font-weight: 700; color: var(--fg); font-size: 1rem; }
-    .nvd-link {
-        font-size: 0.75rem; color: var(--fg-dim); text-decoration: none;
-        border-bottom: 1px dotted var(--fg-dim); transition: color 0.2s, border-color 0.2s;
-    }
-    .nvd-link:hover { color: var(--fg); border-color: var(--fg); }
-    .product { color: var(--fg-dim); font-size: 0.85rem; }
-    .vuln-type { color: var(--fg); }
-    .cwe-id { color: var(--fg-dim); font-size: 0.8rem; font-family: monospace; }
-    .cvss-score { font-size: 0.8rem; font-weight: bold; color: var(--fg-dim); }
-    .status-tag { color: var(--fg); font-family: monospace; }
-    .date { color: var(--fg-dim); font-size: 0.8rem; }
-    .cve-footer { margin-top: 1.5rem; color: var(--fg-dim); text-align: right; }
-
-    .badge { display: inline-block; padding: 0.1rem 0.5rem; font-size: 0.75rem; font-weight: bold; border: 1px solid; text-align: center; width: fit-content; }
-    .cvss-critical { color: var(--accent-red); border-color: var(--accent-red); }
-    .cvss-high { color: var(--accent-orange); border-color: var(--accent-orange); }
-    .cvss-medium { color: var(--accent-yellow); border-color: var(--accent-yellow); }
-    .cvss-low { color: var(--accent-green); border-color: var(--accent-green); }
-
-    /* Redacted / Pending */
-    .redacted-text {
-        background-color: var(--fg-dim);
-        color: var(--fg-dim);
-        user-select: none;
-        filter: blur(3px);
-        transition: filter 0.3s;
-    }
-    .redacted-text:hover { filter: blur(1.5px); }
-    .blink-slow { animation: pulseText 2s infinite; }
-    @keyframes pulseText {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.4; }
-    }
-
-    /* Bug Bounty */
-    .bounty-section { margin-bottom: 4rem; }
+    /* Bounty */
     .bounty-grid {
         display: grid;
         grid-template-columns: 1fr 0.6fr 1.4fr;
         gap: 1.5rem;
-        margin-top: 1rem;
+        margin-top: 1.5rem;
     }
     .bounty-card {
-        border: 1px solid var(--border);
-        padding: 1.2rem;
+        padding: 1.5rem;
+        border: 1px solid var(--border-light);
+        border-radius: 2px;
         background: var(--surface);
-        transition: border-color 0.2s, background-color 0.2s;
     }
-    .bounty-card:hover {
-        border-color: var(--fg-dim);
-        background: var(--surface-hover);
-    }
-    .bounty-label {
-        display: block;
-        font-size: 0.7rem;
-        color: var(--fg-dim);
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        margin-bottom: 0.8rem;
-    }
-    .bounty-value {
-        font-size: 1.8rem;
+    .bounty-num {
+        font-family: var(--font-display);
+        font-size: 2.5rem;
         font-weight: 700;
-        color: var(--fg);
+        display: block;
+        margin-top: 0.5rem;
     }
-    .bounty-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .platform-tag, .class-tag {
+    .tag-group { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+    .tag {
         font-size: 0.75rem;
-        padding: 0.15rem 0.5rem;
-        border: 1px solid var(--border);
-        color: var(--fg);
-        font-family: monospace;
+        padding: 0.3rem 0.7rem;
+        background: var(--bg-alt);
+        border-radius: 100px;
+        font-weight: 500;
     }
-    .class-tag { color: var(--fg-dim); }
+    .tag.muted { color: var(--fg-dim); }
     .bounty-note {
-        margin-top: 1rem;
         font-size: 0.8rem;
-        color: var(--fg-dim);
+        color: var(--fg-muted);
         font-style: italic;
+        margin-top: 1rem;
     }
 
+    /* Certs */
+    .cert-list { margin-top: 1.5rem; }
+    .cert-item {
+        display: flex;
+        gap: 2rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--border-light);
+        align-items: baseline;
+    }
+    .cert-year {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 0.9rem;
+        color: var(--fg-muted);
+        min-width: 3.5rem;
+    }
+    .cert-info { display: flex; flex-direction: column; gap: 0.2rem; }
+    .cert-name { font-weight: 600; font-size: 0.9rem; }
+    .cert-org { font-size: 0.8rem; color: var(--fg-dim); }
+
     @media (max-width: 768px) {
+        .cve-item { grid-template-columns: 1fr; gap: 0.5rem; }
+        .cve-right { text-align: left; }
         .bounty-grid { grid-template-columns: 1fr; }
-    }
-
-    /* Cert Table */
-    .cert-table { font-size: 0.9rem; margin-top: 1rem; }
-    .cert-header, .cert-row { display: grid; grid-template-columns: 80px 150px 1fr 150px; gap: 1.5rem; padding: 0.5rem 0; align-items: baseline; }
-    .cert-header { color: var(--fg-dim); font-weight: bold; }
-    .cert-name { display: block; font-weight: 700; color: var(--fg); }
-    .col-id { font-family: monospace; color: var(--fg-dim); text-align: right; }
-    .cert-footer { margin-top: 1.5rem; color: var(--fg-dim); }
-
-    /* Animation */
-    .terminal-line { opacity: 0; animation: renderLine 0.15s forwards; }
-    @keyframes renderLine {
-        from { opacity: 0; transform: translateY(2px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 768px) {
-        .stats-section { grid-template-columns: 1fr; }
-        .cve-header { display: none; }
-        .cve-row { display: flex; flex-direction: column; gap: 1rem; padding: 1.5rem 0; }
-        .col-score { flex-direction: row; align-items: center; gap: 1rem; }
-        .cert-header { display: none; }
-        .cert-row { display: flex; flex-direction: column; gap: 0.2rem; border-bottom: 1px dashed var(--border); padding: 1.5rem 0; }
-        .col-id { text-align: left; }
+        .cert-item { flex-direction: column; gap: 0.3rem; }
     }
 </style>
