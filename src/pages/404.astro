@@ -4,10 +4,9 @@ import MainLayout from '../layouts/MainLayout.astro';
 
 <MainLayout title="404" description="Page not found.">
     <div class="not-found">
-        <span class="error-code">404</span>
-        <h1>Page not found.</h1>
-        <p>The page you're looking for doesn't exist or has been moved.</p>
-        <a href="/" class="back-link">Back to home &rarr;</a>
+        <span class="code display" data-text="404">404</span>
+        <p class="msg">Page not found.</p>
+        <a href="/" class="pill">Back to home</a>
     </div>
 </MainLayout>
 
@@ -17,40 +16,39 @@ import MainLayout from '../layouts/MainLayout.astro';
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        min-height: 60vh;
+        min-height: 80vh;
         text-align: center;
-        gap: 0.75rem;
+        gap: 1rem;
+        position: relative;
+        z-index: 2;
     }
-    .error-code {
+    .code {
         font-family: var(--font-display);
-        font-size: 6rem;
-        font-weight: 700;
-        line-height: 1;
-        color: var(--fg-muted);
+        font-weight: 800;
+        font-size: clamp(5rem, 15vw, 14rem);
+        line-height: 0.9;
+        color: transparent;
+        -webkit-text-stroke: 1px var(--tint);
+        text-shadow: 0 0 20px rgba(255, 59, 48, 0.2);
+        position: relative;
+        animation: glitch-base 3.7s infinite;
     }
-    .not-found h1 {
-        font-family: var(--font-display);
-        font-size: 1.5rem;
-        margin-bottom: 0.25rem;
+    .code::before, .code::after {
+        content: attr(data-text);
+        position: absolute; inset: 0;
+        pointer-events: none;
+        clip-path: inset(0 0 100% 0);
     }
-    .not-found p {
-        color: var(--fg-dim);
-        font-size: 0.95rem;
+    .code::before {
+        color: var(--tint);
+        animation: glitch-a 3.7s infinite;
     }
-    .back-link {
-        display: inline-block;
-        margin-top: 1.5rem;
-        font-weight: 600;
-        font-size: 0.85rem;
-        padding: 0.6rem 1.5rem;
-        background: var(--accent);
-        color: white;
-        border-radius: var(--radius-sm);
-        transition: all 0.3s;
+    .code::after {
+        color: var(--bg);
+        animation: glitch-b 3.7s infinite 0.1s;
     }
-    .back-link:hover {
-        background: #E0203A;
-        color: white;
-        box-shadow: 0 0 20px var(--accent-glow);
+    .msg {
+        font-size: 0.9rem;
+        color: var(--fog);
     }
 </style>

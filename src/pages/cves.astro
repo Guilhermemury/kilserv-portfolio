@@ -26,114 +26,131 @@ const cves: CVE[] = [
 
 <MainLayout title="CVE Database">
 
-    <section class="page-hero reveal">
-        <span class="label">Vulnerability Disclosures</span>
-        <h1>CVE Database</h1>
-        <p class="page-sub">{cves.length} disclosed vulnerabilities across {[...new Set(cves.map(c => c.product))].length} products.</p>
+    <section class="s s--hero">
+        <div class="wrap">
+            <p class="eyebrow" data-reveal>Vulnerability Disclosures</p>
+            <h1 class="page-display" data-reveal>CVE Database</h1>
+            <p class="sub" data-reveal>{cves.length} disclosed vulnerabilities across {[...new Set(cves.map(c => c.product))].length} products.</p>
+        </div>
     </section>
 
-    <section class="cve-table reveal reveal-delay-1">
-        <div class="table-header">
-            <span>CVE ID</span>
-            <span>Vulnerability</span>
-            <span>Score</span>
-            <span>Status</span>
-        </div>
-
-        {cves.map(cve => (
-            <div class={`table-row ${cve.redacted ? 'pending' : ''}`}>
-                <div class="cell-id">
-                    <span class="cve-id">{cve.id}</span>
-                    {!cve.redacted && (
-                        <a href={`https://nvd.nist.gov/vuln/detail/${cve.id}`} target="_blank" rel="noopener noreferrer" class="nvd-link">NVD &nearr;</a>
-                    )}
+    <section class="s s--table">
+        <div class="wrap">
+            <div class="ledger" data-reveal>
+                <div class="ledger__head">
+                    <span>CVE ID</span>
+                    <span>Vulnerability</span>
+                    <span>CVSS</span>
+                    <span>Status</span>
                 </div>
-                <div class="cell-vuln">
-                    <span class={`vuln-product ${cve.redacted ? 'blur' : ''}`}>{cve.product}</span>
-                    <span class="vuln-type">{cve.type}</span>
-                    <span class="vuln-cwe">{cve.cwe}</span>
-                </div>
-                <div class="cell-score">
-                    <span class={`score-badge ${cve.severity.toLowerCase()}`}>{cve.cvss}</span>
-                    <span class="score-label">{cve.severity}</span>
-                </div>
-                <div class="cell-status">
-                    <span class={`status ${cve.redacted ? 'pending-status' : ''}`}>{cve.status}</span>
-                    <span class="status-date">{cve.date}</span>
-                </div>
+                {cves.map(cve => (
+                    <div class={`ledger__row ${cve.redacted ? 'is-pending' : ''}`}>
+                        <div class="ledger__id">
+                            <span class="id-text outlined">{cve.id}</span>
+                            {!cve.redacted && (
+                                <a href={`https://nvd.nist.gov/vuln/detail/${cve.id}`} target="_blank" rel="noopener noreferrer" class="nvd">NVD</a>
+                            )}
+                        </div>
+                        <div class="ledger__vuln">
+                            <span class={cve.redacted ? 'blur' : ''}>{cve.product}</span>
+                            <span class="vuln-type">{cve.type}</span>
+                            <span class="vuln-cwe">{cve.cwe}</span>
+                        </div>
+                        <div class="ledger__score">
+                            <span class="score-num">{cve.cvss}</span>
+                            <span class="score-sev">{cve.severity}</span>
+                        </div>
+                        <div class="ledger__status">
+                            <span class={cve.redacted ? 'pending-text' : ''}>{cve.status}</span>
+                            <span class="status-date">{cve.date}</span>
+                        </div>
+                    </div>
+                ))}
             </div>
-        ))}
+        </div>
     </section>
 
 </MainLayout>
 
 <style>
-    .page-hero { padding: 4rem 0 3rem; }
-    .page-hero h1 { margin-top: 1rem; margin-bottom: 0.75rem; }
-    .page-sub { color: var(--fg-dim); font-size: 1rem; }
+    .s {
+        display: flex; align-items: center;
+        padding-block: clamp(4rem, 10vh, 8rem);
+        position: relative; z-index: 2;
+    }
+    .s--hero { min-height: 40vh; align-items: flex-end; }
+    .s--table { align-items: flex-start; }
 
-    .cve-table { margin-top: 1rem; }
+    .wrap { width: var(--col); margin-inline: auto; }
 
-    .table-header {
-        display: grid;
-        grid-template-columns: 1.2fr 2.5fr 0.8fr 0.8fr;
-        gap: 1.5rem;
-        padding: 1rem 1rem;
-        border-bottom: 1px solid var(--border-light);
-        font-size: 0.7rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: var(--fg-muted);
-        background: var(--surface);
-        border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    .page-display {
+        font-family: var(--font-body);
+        font-variation-settings: 'wdth' 125, 'wght' 800;
+        font-size: clamp(2rem, 5vw, 4rem);
+        line-height: 1.08; letter-spacing: -0.02em;
+        margin-bottom: 0.5rem;
+    }
+    .sub { color: var(--fog); font-size: 0.9rem; }
+
+    .ledger { border-top: 1px solid var(--hair); }
+    .ledger__head {
+        display: grid; grid-template-columns: 1.3fr 2.5fr 0.7fr 0.8fr;
+        gap: 1rem; padding: 0.8rem 0;
+        font-family: var(--font-mono); font-size: 0.6rem;
+        letter-spacing: 0.15em; text-transform: uppercase;
+        color: var(--fog); border-bottom: 1px solid var(--hair);
+    }
+    .ledger__row {
+        display: grid; grid-template-columns: 1.3fr 2.5fr 0.7fr 0.8fr;
+        gap: 1rem; padding: 1.1rem 0;
+        border-bottom: 1px solid var(--hair);
+        transition: background 0.2s, color 0.2s;
+    }
+    .ledger__row:hover {
+        background: var(--bone); color: #000;
+        margin: 0 calc(var(--pad) * -1);
+        padding-left: var(--pad); padding-right: var(--pad);
+    }
+    .ledger__row:hover .outlined {
+        -webkit-text-stroke-color: #000; text-shadow: none;
+    }
+    .ledger__row:hover .vuln-cwe,
+    .ledger__row:hover .score-sev,
+    .ledger__row:hover .status-date,
+    .ledger__row:hover .nvd { color: #555; }
+    .ledger__row:hover .ledger__vuln span { color: #333; }
+
+    .ledger__id { display: flex; flex-direction: column; gap: 0.25rem; }
+    .id-text {
+        font-family: var(--font-body);
+        font-variation-settings: 'wdth' 125, 'wght' 700;
+        font-size: 0.9rem;
+    }
+    .nvd {
+        font-family: var(--font-mono); font-size: 0.6rem;
+        color: var(--fog); letter-spacing: 0.08em;
+    }
+    .nvd:hover { text-decoration: underline; }
+
+    .ledger__vuln { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.82rem; }
+    .ledger__vuln span { color: var(--fog); }
+    .vuln-type { color: var(--bone) !important; font-size: 0.85rem; }
+    .vuln-cwe { font-family: var(--font-mono); font-size: 0.65rem; opacity: 0.5; }
+    .blur { filter: blur(4px); user-select: none; }
+
+    .ledger__score { display: flex; flex-direction: column; gap: 0.15rem; }
+    .score-num { font-weight: 700; font-size: 1rem; }
+    .score-sev {
+        font-family: var(--font-mono); font-size: 0.6rem;
+        letter-spacing: 0.08em; text-transform: uppercase; color: var(--fog);
     }
 
-    .table-row {
-        display: grid;
-        grid-template-columns: 1.2fr 2.5fr 0.8fr 0.8fr;
-        gap: 1.5rem;
-        padding: 1.25rem 1rem;
-        border-bottom: 1px solid var(--border);
-        transition: background 0.2s;
-        border-radius: var(--radius-sm);
-    }
-    .table-row:hover {
-        background: var(--surface-hover);
-    }
+    .ledger__status { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.82rem; }
+    .pending-text { color: var(--tint); }
+    .status-date { font-size: 0.72rem; color: var(--fog); }
 
-    .cell-id { display: flex; flex-direction: column; gap: 0.3rem; }
-    .cve-id { font-weight: 700; font-size: 0.9rem; }
-    .nvd-link { font-size: 0.75rem; color: var(--fg-muted); width: fit-content; }
-    .nvd-link:hover { color: var(--accent); }
-
-    .cell-vuln { display: flex; flex-direction: column; gap: 0.2rem; }
-    .vuln-product { font-size: 0.8rem; color: var(--fg-dim); }
-    .vuln-product.blur { filter: blur(4px); user-select: none; }
-    .vuln-type { font-size: 0.85rem; font-weight: 500; }
-    .vuln-cwe { font-size: 0.75rem; color: var(--fg-muted); font-family: var(--font-mono); }
-
-    .cell-score { display: flex; flex-direction: column; gap: 0.3rem; align-items: flex-start; }
-    .score-badge {
-        font-size: 1.1rem;
-        font-weight: 700;
-        font-family: var(--font-display);
-    }
-    .score-badge.critical { color: var(--accent); }
-    .score-badge.high { color: var(--fg); }
-    .score-badge.medium { color: var(--fg-dim); }
-    .score-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--fg-muted); }
-
-    .cell-status { display: flex; flex-direction: column; gap: 0.2rem; }
-    .status { font-size: 0.85rem; font-weight: 500; }
-    .pending-status { color: var(--accent); }
-    .status-date { font-size: 0.75rem; color: var(--fg-muted); }
-
-    @media (max-width: 768px) {
-        .table-header { display: none; }
-        .table-row {
-            grid-template-columns: 1fr 1fr;
-            gap: 0.75rem;
-        }
+    @media (max-width: 760px) {
+        .ledger__head { display: none; }
+        .ledger__row { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
     }
 </style>

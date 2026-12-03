@@ -12,14 +12,14 @@ interface Props {
 const { title, description = "Security Researcher & Red Team Operator — CVE disclosures, offensive research, and technical write-ups." } = Astro.props;
 const pageTitle = `${title} | KILSERV`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
 ---
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
 
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="canonical" href={canonicalURL.href} />
@@ -36,42 +36,45 @@ const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@kilserv" />
     <meta name="twitter:creator" content="@kilserv" />
-    <meta name="twitter:title" content={pageTitle} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={new URL('/og-image.png', Astro.site).href} />
 
     <link rel="alternate" type="application/rss+xml" title="KILSERV — Security Research" href={new URL('/rss.xml', Astro.site).href} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Big+Shoulders:wght@800&display=swap" rel="stylesheet" />
 
     <ClientRouter />
     <slot name="head" />
 </head>
 <body>
-    <div class="layout-wrapper">
-        <header>
-            <Navigation />
-        </header>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
 
-        <main class={isHome ? 'home-main' : ''}>
-            <slot />
-        </main>
+    <header class="site-nav">
+        <Navigation />
+    </header>
 
-        <Footer />
-    </div>
+    <main>
+        <slot />
+    </main>
 
-    <button class="back-to-top" id="back-to-top" aria-label="Back to top">&uarr;</button>
+    <Footer />
 
     <script>
-        function initEnhancements() {
+        function initReveal() {
+            const els = document.querySelectorAll('[data-reveal]');
+            if (!els.length) return;
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); obs.unobserve(e.target); } });
+            }, { threshold: 0.15 });
+            els.forEach(el => obs.observe(el));
+        }
+
+        function initCopyButtons() {
             document.querySelectorAll('pre').forEach(pre => {
-                if (pre.querySelector('.copy-btn')) return;
-                if (pre.closest('.terminal-visual')) return;
+                if (pre.querySelector('.copy-btn') || pre.closest('.terminal-visual')) return;
                 const code = pre.querySelector('code') || pre;
                 if (!code.textContent || code.textContent.trim().length < 10) return;
-
                 const btn = document.createElement('button');
                 btn.className = 'copy-btn';
                 btn.textContent = 'Copy';
@@ -80,46 +83,32 @@ const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
                         await navigator.clipboard.writeText(code.textContent || '');
                         btn.textContent = 'Copied';
                         setTimeout(() => btn.textContent = 'Copy', 1500);
-                    } catch {
-                        btn.textContent = 'Failed';
-                        setTimeout(() => btn.textContent = 'Copy', 1500);
-                    }
+                    } catch { btn.textContent = 'Failed'; setTimeout(() => btn.textContent = 'Copy', 1500); }
                 });
                 pre.style.position = 'relative';
                 pre.appendChild(btn);
             });
-
-            const topBtn = document.getElementById('back-to-top');
-            if (topBtn) {
-                const toggle = () => {
-                    topBtn.classList.toggle('visible', window.scrollY > 400);
-                };
-                window.addEventListener('scroll', toggle, { passive: true });
-                topBtn.addEventListener('click', () => {
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                });
-                toggle();
-            }
         }
 
-        initEnhancements();
-        document.addEventListener('astro:page-load', initEnhancements);
+        initReveal();
+        initCopyButtons();
+        document.addEventListener('astro:page-load', () => { initReveal(); initCopyButtons(); });
     </script>
 </body>
 </html>
 
 <style>
-    .layout-wrapper {
-        display: flex;
-        flex-direction: column;
-        min-height: 100vh;
+    .site-nav {
+        position: fixed; top: 0; left: 0; right: 0;
+        z-index: 10;
+        mix-blend-mode: difference;
+        padding: clamp(1rem, 2.5vw, 1.75rem) var(--pad);
     }
+
     main {
-        flex: 1;
-        padding-top: 1rem;
-    }
-    main.home-main {
-        padding-top: 0;
+        position: relative;
+        z-index: 2;
+        min-height: 100vh;
     }
 </style>
 
@@ -129,68 +118,21 @@ const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
 
-    .reveal {
-        opacity: 0;
-        transform: translateY(24px);
-        animation: revealUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    .reveal-delay-1 { animation-delay: 0.1s; }
-    .reveal-delay-2 { animation-delay: 0.2s; }
-    .reveal-delay-3 { animation-delay: 0.3s; }
-    .reveal-delay-4 { animation-delay: 0.4s; }
-    @keyframes revealUp {
-        to { opacity: 1; transform: translateY(0); }
-    }
-
     .copy-btn {
         position: absolute;
-        top: 0.75rem;
-        right: 0.75rem;
-        background: var(--surface-hover);
-        border: 1px solid var(--border-light);
-        color: var(--fg-muted);
-        font-family: var(--font-body);
-        font-size: 0.65rem;
-        padding: 0.25rem 0.6rem;
+        top: 0.6rem; right: 0.6rem;
+        background: rgba(255,255,255,0.06);
+        border: 1px solid var(--hair);
+        color: var(--fog);
+        font-family: var(--font-mono);
+        font-size: 0.6rem;
+        padding: 0.2rem 0.5rem;
         cursor: pointer;
-        border-radius: 6px;
-        opacity: 0;
-        transition: opacity 0.2s, color 0.2s, background 0.2s;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
-        letter-spacing: 0.06em;
-        font-weight: 600;
+        opacity: 0;
+        transition: opacity 0.2s;
     }
     pre:hover .copy-btn { opacity: 1; }
-    .copy-btn:hover {
-        color: var(--fg);
-        background: var(--border-light);
-    }
-
-    .back-to-top {
-        position: fixed;
-        bottom: 2rem;
-        right: 2rem;
-        width: 40px;
-        height: 40px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        color: var(--fg);
-        font-size: 1rem;
-        cursor: pointer;
-        opacity: 0;
-        pointer-events: none;
-        transition: all 0.3s;
-        z-index: 100;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 50%;
-        box-shadow: 0 4px 16px rgba(0,0,0,0.3);
-    }
-    .back-to-top.visible { opacity: 1; pointer-events: auto; }
-    .back-to-top:hover {
-        background: var(--accent);
-        color: white;
-        border-color: var(--accent);
-    }
+    .copy-btn:hover { color: var(--bone); }
 </style>

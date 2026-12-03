@@ -25,16 +25,16 @@ const cves: CVE[] = [
 ];
 
 const certifications = [
-    { name: "Certified Penetration Testing Professional (CPENT)", org: "EC-Council", id: "ECC5087349162", year: "2026" },
-    { name: "Web Application Penetration Tester eXtreme (eWPTX)", org: "INE Security", id: "—", year: "2026" },
-    { name: "DESEC Certified Penetration Tester (DCPT)", org: "DESEC", id: "VIXA-AIXVC-LBTK", year: "2026" },
-    { name: "Certified AppSec Pentester (CAPen)", org: "TheSecOpsGroup", id: "10818602", year: "2025" },
-    { name: "eLearnSecurity Junior Penetration Tester (eJPT)", org: "INE Security", id: "165909031", year: "2025" },
-    { name: "Certified Red Team Analyst (CRTA)", org: "Cyberwarfare", id: "CRTA-68b632b83bd10918d103db19", year: "2025" },
+    { name: "CPENT", full: "Certified Penetration Testing Professional", org: "EC-Council", id: "ECC5087349162", year: "2026" },
+    { name: "eWPTX", full: "Web Application Penetration Tester eXtreme", org: "INE Security", id: "—", year: "2026" },
+    { name: "DCPT", full: "DESEC Certified Penetration Tester", org: "DESEC", id: "VIXA-AIXVC-LBTK", year: "2026" },
+    { name: "CAPen", full: "Certified AppSec Pentester", org: "TheSecOpsGroup", id: "10818602", year: "2025" },
+    { name: "eJPT", full: "eLearnSecurity Junior Penetration Tester", org: "INE Security", id: "165909031", year: "2025" },
+    { name: "CRTA", full: "Certified Red Team Analyst", org: "Cyberwarfare", id: "CRTA-68b632b83bd10918d103db19", year: "2025" },
 ];
 
 const bountyStats = {
-    totalEarned: "$2,600+",
+    totalEarned: "$2.6k+",
     reportsAccepted: 6,
     platforms: ["HackerOne", "Intigriti", "YesWeHack"],
     classes: ["RCE", "SQLi", "SSTI", "Auth Bypass", "IDOR", "Hardcoded Creds", "Info Disclosure"],
@@ -44,265 +44,222 @@ const stats = {
     cves: cves.length,
     products: [...new Set(cves.map(c => c.product))].length,
     certs: certifications.length,
-    bounties: bountyStats.totalEarned,
 };
 ---
 
 <MainLayout title="Achievements" description="CVE disclosures, certifications, and security acknowledgements.">
 
-    <section class="page-hero reveal">
-        <span class="label">Work & Achievements</span>
-        <h1>Disclosed.<br/>Certified.<br/>Recognized.</h1>
+    <section class="s s--hero">
+        <div class="wrap">
+            <p class="eyebrow" data-reveal>Work & Achievements</p>
+            <h1 class="page-display" data-reveal>Disclosed.<br/>Certified.<br/>Recognized.</h1>
+        </div>
     </section>
 
     <!-- Stats -->
-    <section class="stats-grid reveal reveal-delay-1">
-        <div class="stat-card">
-            <span class="stat-num">{stats.cves}</span>
-            <span class="stat-lbl">CVEs Published</span>
-        </div>
-        <div class="stat-card">
-            <span class="stat-num">{stats.bounties}</span>
-            <span class="stat-lbl">Bug Bounties</span>
-        </div>
-        <div class="stat-card">
-            <span class="stat-num">{stats.certs}</span>
-            <span class="stat-lbl">Certifications</span>
-        </div>
-        <div class="stat-card">
-            <span class="stat-num">{stats.products}</span>
-            <span class="stat-lbl">Products Affected</span>
+    <section class="s s--stats">
+        <div class="wrap">
+            <div class="stat-row" data-reveal>
+                <div class="stat">
+                    <span class="stat__num outlined">{stats.cves}</span>
+                    <span class="stat__label">CVEs Published</span>
+                </div>
+                <div class="stat">
+                    <span class="stat__num outlined">{bountyStats.totalEarned}</span>
+                    <span class="stat__label">Bug Bounties</span>
+                </div>
+                <div class="stat">
+                    <span class="stat__num outlined">{stats.certs}</span>
+                    <span class="stat__label">Certifications</span>
+                </div>
+                <div class="stat">
+                    <span class="stat__num outlined">{stats.products}</span>
+                    <span class="stat__label">Products Affected</span>
+                </div>
+            </div>
         </div>
     </section>
-
-    <div class="divider"></div>
 
     <!-- CVEs -->
-    <section class="reveal reveal-delay-2">
-        <span class="label">Vulnerability Disclosures</span>
-        <h2>CVE Database</h2>
-
-        <div class="cve-list">
-            {cves.map(cve => (
-                <div class={`cve-item ${cve.redacted ? 'redacted' : ''}`}>
-                    <div class="cve-left">
-                        <div class="cve-id-row">
-                            <span class="cve-id">{cve.link && !cve.redacted ? <a href={cve.link}>{cve.id}</a> : cve.id}</span>
-                            <span class={`severity-badge ${cve.severity.toLowerCase()}`}>{cve.severity}</span>
-                        </div>
-                        <span class={`cve-product ${cve.redacted ? 'blur' : ''}`}>{cve.product}</span>
-                    </div>
-                    <div class="cve-center">
-                        <span class="cve-type">{cve.type}</span>
-                        <span class="cve-cwe">{cve.cwe}</span>
-                    </div>
-                    <div class="cve-right">
-                        <span class="cve-cvss">CVSS {cve.cvss}</span>
-                        <span class="cve-status">{cve.status}</span>
-                    </div>
+    <section class="s s--cve">
+        <div class="wrap">
+            <p class="eyebrow" data-reveal>Vulnerability Disclosures</p>
+            <div class="ledger" data-reveal>
+                <div class="ledger__head">
+                    <span>CVE ID</span>
+                    <span>Vulnerability</span>
+                    <span>Score</span>
+                    <span>Status</span>
                 </div>
-            ))}
+                {cves.map(cve => (
+                    <div class={`ledger__row ${cve.redacted ? 'is-pending' : ''}`}>
+                        <span class="ledger__id">
+                            {cve.link && !cve.redacted
+                                ? <a href={cve.link}>{cve.id}</a>
+                                : cve.id}
+                        </span>
+                        <span class="ledger__vuln">
+                            <span class={cve.redacted ? 'blur' : ''}>{cve.product}</span> &middot; {cve.type}
+                            <span class="ledger__cwe">{cve.cwe}</span>
+                        </span>
+                        <span class="ledger__score">{cve.cvss}</span>
+                        <span class="ledger__status">{cve.status}</span>
+                    </div>
+                ))}
+            </div>
         </div>
     </section>
-
-    <div class="divider"></div>
 
     <!-- Bounties -->
-    <section class="reveal reveal-delay-3">
-        <span class="label">Bug Bounty</span>
-        <h2>Bounty activity</h2>
-
-        <div class="bounty-grid">
-            <div class="bounty-card">
-                <span class="label">Platforms</span>
-                <div class="tag-group">
-                    {bountyStats.platforms.map(p => <span class="tag">{p}</span>)}
+    <section class="s s--bounty">
+        <div class="wrap">
+            <p class="eyebrow" data-reveal>Bug Bounty</p>
+            <div class="bounty-info" data-reveal>
+                <div class="bounty-row">
+                    <span class="bounty-label">Platforms</span>
+                    <span class="bounty-val">{bountyStats.platforms.join(' · ')}</span>
+                </div>
+                <div class="bounty-row">
+                    <span class="bounty-label">Accepted Reports</span>
+                    <span class="bounty-val">{bountyStats.reportsAccepted}</span>
+                </div>
+                <div class="bounty-row">
+                    <span class="bounty-label">Vuln Classes</span>
+                    <span class="bounty-val">{bountyStats.classes.join(' · ')}</span>
                 </div>
             </div>
-            <div class="bounty-card">
-                <span class="label">Accepted Reports</span>
-                <span class="bounty-num">{bountyStats.reportsAccepted}</span>
-            </div>
-            <div class="bounty-card wide">
-                <span class="label">Vulnerability Classes</span>
-                <div class="tag-group">
-                    {bountyStats.classes.map(c => <span class="tag muted">{c}</span>)}
-                </div>
-            </div>
+            <p class="note" data-reveal>Details under NDA. Vulnerability classes and impact verified by program triagers.</p>
         </div>
-        <p class="bounty-note">Details under NDA. Vulnerability classes and impact verified by program triagers.</p>
     </section>
 
-    <div class="divider"></div>
-
     <!-- Certs -->
-    <section class="reveal reveal-delay-4">
-        <span class="label">Certifications</span>
-        <h2>Professional credentials</h2>
-
-        <div class="cert-list">
-            {certifications.map(cert => (
-                <div class="cert-item">
-                    <span class="cert-year">{cert.year}</span>
-                    <div class="cert-info">
-                        <span class="cert-name">{cert.name}</span>
-                        <span class="cert-org">{cert.org} &middot; <span class="cert-id-mono">{cert.id}</span></span>
+    <section class="s s--cert">
+        <div class="wrap">
+            <p class="eyebrow" data-reveal>Certifications</p>
+            <div class="cert-list" data-reveal>
+                {certifications.map(cert => (
+                    <div class="cert">
+                        <span class="cert__abbr outlined">{cert.name}</span>
+                        <div class="cert__info">
+                            <span class="cert__full">{cert.full}</span>
+                            <span class="cert__meta">{cert.org} &middot; {cert.year} &middot; <span class="mono">{cert.id}</span></span>
+                        </div>
                     </div>
-                </div>
-            ))}
+                ))}
+            </div>
         </div>
     </section>
 
 </MainLayout>
 
 <style>
-    .page-hero { padding: 4rem 0 3rem; }
-    .page-hero h1 { margin-top: 1rem; }
+    .s {
+        min-height: 60vh;
+        display: flex; align-items: center;
+        padding-block: clamp(4rem, 10vh, 8rem);
+        position: relative; z-index: 2;
+    }
+    .s--hero { min-height: 50vh; align-items: flex-end; }
+    .s--stats { min-height: auto; }
+    .s--bounty { min-height: auto; }
 
-    /* Stats grid */
-    .stats-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 1rem;
-    }
-    .stat-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 1.5rem;
-        display: flex;
-        flex-direction: column;
-        gap: 0.3rem;
-        transition: all 0.3s;
-    }
-    .stat-card:hover {
-        border-color: var(--border-light);
-        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-    }
-    .stat-num {
-        font-family: var(--font-display);
-        font-size: 2.2rem;
-        font-weight: 700;
-        line-height: 1;
-    }
-    .stat-lbl {
-        font-size: 0.7rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--fg-dim);
+    .wrap { width: var(--col); margin-inline: auto; }
+
+    .page-display {
+        font-family: var(--font-body);
+        font-variation-settings: 'wdth' 125, 'wght' 800;
+        font-size: clamp(2rem, 5vw, 4rem);
+        line-height: 1.08; letter-spacing: -0.02em;
     }
 
-    /* CVE list */
-    .cve-list { margin-top: 1.5rem; }
-    .cve-item {
-        display: grid;
-        grid-template-columns: 1.5fr 2fr 0.8fr;
-        gap: 2rem;
-        padding: 1.25rem;
-        border-bottom: 1px solid var(--border);
-        align-items: start;
-        border-radius: var(--radius-sm);
-        transition: background 0.2s;
+    /* Stats */
+    .stat-row { display: flex; gap: clamp(2rem, 5vw, 5rem); flex-wrap: wrap; }
+    .stat { display: flex; flex-direction: column; gap: 0.3rem; }
+    .stat__num {
+        font-family: var(--font-display); font-weight: 800;
+        font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1;
     }
-    .cve-item:hover {
-        background: var(--surface);
+    .stat__label {
+        font-family: var(--font-mono); font-size: 0.6rem;
+        letter-spacing: 0.18em; text-transform: uppercase; color: var(--fog);
     }
-    .cve-id-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.25rem; }
-    .cve-id { font-weight: 700; font-size: 0.95rem; }
-    .cve-id a { border-bottom: 1px solid var(--border-light); }
-    .cve-id a:hover { color: var(--accent); border-color: var(--accent); }
-    .severity-badge {
-        font-size: 0.6rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        padding: 0.15rem 0.5rem;
-        border-radius: 6px;
+
+    /* Ledger */
+    .ledger { border-top: 1px solid var(--hair); }
+    .ledger__head {
+        display: grid; grid-template-columns: 1.2fr 2.5fr 0.6fr 0.8fr;
+        gap: 1rem; padding: 0.8rem 0;
+        font-family: var(--font-mono); font-size: 0.6rem;
+        letter-spacing: 0.15em; text-transform: uppercase;
+        color: var(--fog); border-bottom: 1px solid var(--hair);
     }
-    .severity-badge.critical { background: var(--accent-dim); color: var(--accent); }
-    .severity-badge.high { background: var(--surface-hover); color: var(--fg-dim); }
-    .severity-badge.medium { background: var(--surface-hover); color: var(--fg-muted); }
-    .cve-product { font-size: 0.8rem; color: var(--fg-dim); }
-    .cve-product.blur { filter: blur(4px); user-select: none; }
-    .cve-type { font-size: 0.85rem; color: var(--fg); display: block; margin-bottom: 0.2rem; }
-    .cve-cwe { font-size: 0.72rem; color: var(--fg-muted); font-family: var(--font-mono); }
-    .cve-right { text-align: right; }
-    .cve-cvss { font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 0.2rem; }
-    .cve-status { font-size: 0.72rem; color: var(--fg-dim); }
+    .ledger__row {
+        display: grid; grid-template-columns: 1.2fr 2.5fr 0.6fr 0.8fr;
+        gap: 1rem; padding: 1rem 0;
+        border-bottom: 1px solid var(--hair);
+        font-size: 0.85rem;
+        transition: background 0.2s, color 0.2s;
+    }
+    .ledger__row:hover {
+        background: var(--bone); color: #000;
+        margin: 0 calc(var(--pad) * -1);
+        padding-left: var(--pad); padding-right: var(--pad);
+    }
+    .ledger__id { font-weight: 700; font-size: 0.88rem; }
+    .ledger__id a:hover { text-decoration: underline; }
+    .ledger__vuln { font-size: 0.82rem; color: var(--fog); }
+    .ledger__row:hover .ledger__vuln { color: #333; }
+    .ledger__cwe {
+        display: block; font-family: var(--font-mono);
+        font-size: 0.65rem; margin-top: 0.15rem; opacity: 0.6;
+    }
+    .blur { filter: blur(4px); user-select: none; }
+    .ledger__score { font-weight: 700; }
+    .ledger__status { font-size: 0.78rem; }
+    .is-pending .ledger__status { color: var(--tint); }
+    .ledger__row:hover .is-pending .ledger__status,
+    .ledger__row.is-pending:hover .ledger__status { color: #c00; }
 
     /* Bounty */
-    .bounty-grid {
-        display: grid;
-        grid-template-columns: 1fr 0.6fr 1.4fr;
-        gap: 1rem;
-        margin-top: 1.5rem;
+    .bounty-info { border-top: 1px solid var(--hair); }
+    .bounty-row {
+        display: flex; justify-content: space-between; align-items: baseline;
+        padding: 0.9rem 0; border-bottom: 1px solid var(--hair);
     }
-    .bounty-card {
-        padding: 1.5rem;
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        background: var(--surface);
+    .bounty-label {
+        font-family: var(--font-mono); font-size: 0.6rem;
+        letter-spacing: 0.18em; text-transform: uppercase; color: var(--fog);
     }
-    .bounty-num {
-        font-family: var(--font-display);
-        font-size: 2.5rem;
-        font-weight: 700;
-        display: block;
-        margin-top: 0.5rem;
-    }
-    .tag-group { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
-    .tag {
-        font-size: 0.72rem;
-        padding: 0.25rem 0.65rem;
-        background: var(--bg-alt);
-        border: 1px solid var(--border);
-        border-radius: 100px;
-        font-weight: 500;
-        color: var(--fg-dim);
-    }
-    .tag.muted { color: var(--fg-muted); }
-    .bounty-note {
-        font-size: 0.78rem;
-        color: var(--fg-muted);
-        font-style: italic;
-        margin-top: 1rem;
+    .bounty-val { font-size: 0.85rem; text-align: right; max-width: 60%; }
+    .note {
+        font-size: 0.72rem; color: var(--fog); margin-top: 1rem;
+        font-family: var(--font-mono); letter-spacing: 0.03em;
     }
 
     /* Certs */
-    .cert-list { margin-top: 1.5rem; }
-    .cert-item {
-        display: flex;
-        gap: 2rem;
-        padding: 1rem 1.25rem;
-        border-bottom: 1px solid var(--border);
+    .cert-list { border-top: 1px solid var(--hair); }
+    .cert {
+        display: flex; gap: clamp(1.5rem, 3vw, 3rem);
+        padding: clamp(1.2rem, 2.5vh, 2rem) 0;
+        border-bottom: 1px solid var(--hair);
         align-items: baseline;
-        border-radius: var(--radius-sm);
-        transition: background 0.2s;
     }
-    .cert-item:hover {
-        background: var(--surface);
+    .cert__abbr {
+        font-family: var(--font-body);
+        font-variation-settings: 'wdth' 125, 'wght' 700;
+        font-size: clamp(0.9rem, 1vw + 0.3rem, 1.2rem);
+        flex-shrink: 0; min-width: 5rem;
     }
-    .cert-year {
-        font-family: var(--font-mono);
-        font-weight: 700;
-        font-size: 0.8rem;
-        color: var(--fg-muted);
-        min-width: 3.5rem;
+    .cert__full { font-size: 0.88rem; display: block; }
+    .cert__meta {
+        font-size: 0.72rem; color: var(--fog); display: block; margin-top: 0.15rem;
     }
-    .cert-info { display: flex; flex-direction: column; gap: 0.2rem; }
-    .cert-name { font-weight: 600; font-size: 0.9rem; }
-    .cert-org { font-size: 0.78rem; color: var(--fg-dim); }
-    .cert-id-mono { font-family: var(--font-mono); font-size: 0.72rem; }
+    .mono { font-family: var(--font-mono); font-size: 0.65rem; }
 
-    @media (max-width: 768px) {
-        .stats-grid { grid-template-columns: 1fr 1fr; }
-        .cve-item { grid-template-columns: 1fr; gap: 0.5rem; }
-        .cve-right { text-align: left; }
-        .bounty-grid { grid-template-columns: 1fr; }
-        .cert-item { flex-direction: column; gap: 0.3rem; }
-    }
-    @media (max-width: 480px) {
-        .stats-grid { grid-template-columns: 1fr; }
+    @media (max-width: 760px) {
+        .ledger__head { display: none; }
+        .ledger__row { grid-template-columns: 1fr 1fr; }
+        .cert { flex-direction: column; gap: 0.3rem; }
+        .stat-row { gap: 1.5rem; }
     }
 </style>

@@ -18,121 +18,105 @@ const sortedTags = [...tagMap.entries()].sort((a, b) => b[1].length - a[1].lengt
 
 <MainLayout title="Tags" description="Browse research articles by topic and vulnerability class.">
 
-    <section class="page-hero reveal">
-        <span class="label">Browse</span>
-        <h1>Tags</h1>
-        <p class="page-sub">Research articles organized by topic and vulnerability class.</p>
+    <section class="s s--hero">
+        <div class="wrap">
+            <p class="eyebrow" data-reveal>Browse</p>
+            <h1 class="page-display" data-reveal>Tags</h1>
+            <p class="sub" data-reveal>Research articles organized by topic and vulnerability class.</p>
+        </div>
     </section>
 
-    <section class="tag-cloud reveal reveal-delay-1">
-        {sortedTags.map(([tag, tagPosts]) => (
-            <a href={`#${tag.toLowerCase().replace(/\s+/g, '-')}`} class="tag-chip">
-                {tag} <span class="tag-count">{tagPosts.length}</span>
-            </a>
-        ))}
+    <section class="s s--cloud">
+        <div class="wrap">
+            <div class="tag-cloud" data-reveal>
+                {sortedTags.map(([tag, tagPosts]) => (
+                    <a href={`#${tag.toLowerCase().replace(/\s+/g, '-')}`} class="pill">
+                        {tag} <span class="cnt">{tagPosts.length}</span>
+                    </a>
+                ))}
+            </div>
+        </div>
     </section>
 
-    <div class="divider"></div>
-
-    <div class="tag-sections reveal reveal-delay-2">
-        {sortedTags.map(([tag, tagPosts]) => (
-            <section class="tag-section" id={tag.toLowerCase().replace(/\s+/g, '-')}>
-                <h2>{tag}</h2>
-                <div class="tag-posts">
-                    {tagPosts
-                        .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-                        .map(post => (
-                            <a href={`/research/${post.slug}`} class="tag-post">
-                                <span class="post-date">{post.data.pubDate.toISOString().split('T')[0]}</span>
-                                <span class="post-title">{post.data.title}</span>
-                            </a>
-                        ))
-                    }
+    <section class="s s--sections">
+        <div class="wrap" data-reveal>
+            {sortedTags.map(([tag, tagPosts]) => (
+                <div class="tag-section" id={tag.toLowerCase().replace(/\s+/g, '-')}>
+                    <h2 class="tag-heading">{tag}</h2>
+                    <div class="tag-posts">
+                        {tagPosts
+                            .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+                            .map(post => (
+                                <a href={`/research/${post.slug}`} class="tag-post">
+                                    <span class="tp-date">{post.data.pubDate.toISOString().split('T')[0]}</span>
+                                    <span class="tp-title">{post.data.title}</span>
+                                </a>
+                            ))
+                        }
+                    </div>
                 </div>
-            </section>
-        ))}
-    </div>
+            ))}
+        </div>
+    </section>
 
 </MainLayout>
 
 <style>
-    .page-hero { padding: 4rem 0 3rem; }
-    .page-hero h1 { margin-top: 1rem; margin-bottom: 0.75rem; }
-    .page-sub { color: var(--fg-dim); font-size: 1rem; }
+    .s {
+        display: flex; align-items: center;
+        padding-block: clamp(3rem, 8vh, 6rem);
+        position: relative; z-index: 2;
+    }
+    .s--hero { min-height: 40vh; align-items: flex-end; }
+    .s--cloud { min-height: auto; }
+    .s--sections { align-items: flex-start; }
 
-    .tag-cloud {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
+    .wrap { width: var(--col); margin-inline: auto; }
+
+    .page-display {
+        font-family: var(--font-body);
+        font-variation-settings: 'wdth' 125, 'wght' 800;
+        font-size: clamp(2rem, 5vw, 4rem);
+        line-height: 1.08; letter-spacing: -0.02em;
+        margin-bottom: 0.5rem;
     }
-    .tag-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        padding: 0.35rem 0.8rem;
-        background: var(--bg-alt);
-        border-radius: 100px;
-        font-size: 0.85rem;
-        font-weight: 500;
-        color: var(--fg);
-        transition: all 0.2s;
-    }
-    .tag-chip:hover {
-        background: var(--fg);
-        color: var(--bg);
-    }
-    .tag-chip:hover .tag-count { color: var(--bg); opacity: 0.7; }
-    .tag-count {
-        font-size: 0.7rem;
-        color: var(--fg-muted);
+    .sub { color: var(--fog); font-size: 0.9rem; }
+
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .cnt {
+        font-size: 0.6rem; opacity: 0.5; margin-left: 0.2rem;
     }
 
-    .tag-sections { margin-top: 1rem; }
-
-    .tag-section {
-        margin-bottom: 2.5rem;
-    }
-    .tag-section h2 {
-        font-family: var(--font-display);
-        font-size: 1.1rem;
-        margin-bottom: 0.75rem;
-        color: var(--fg);
+    .tag-section { margin-bottom: 2.5rem; }
+    .tag-heading {
+        font-family: var(--font-body);
+        font-variation-settings: 'wdth' 110, 'wght' 700;
+        font-size: 1rem; margin-bottom: 0.5rem;
     }
 
-    .tag-posts {
-        display: flex;
-        flex-direction: column;
-    }
+    .tag-posts { border-top: 1px solid var(--hair); }
     .tag-post {
-        display: flex;
-        gap: 1.5rem;
-        padding: 0.5rem 0;
-        border-bottom: 1px solid var(--border-light);
-        font-size: 0.9rem;
-        transition: all 0.2s;
+        display: flex; gap: 1.5rem;
+        padding: 0.6rem 0;
+        border-bottom: 1px solid var(--hair);
+        font-size: 0.88rem;
+        transition: background 0.2s, color 0.2s;
     }
     .tag-post:hover {
-        padding-left: 1rem;
-        margin-left: -1rem;
-        background: var(--surface-hover);
-        padding-right: 1rem;
+        background: var(--bone); color: #000;
+        margin: 0 calc(var(--pad) * -1);
+        padding-left: var(--pad); padding-right: var(--pad);
     }
-    .tag-post:hover .post-title { color: var(--accent); }
 
-    .post-date {
-        color: var(--fg-muted);
-        font-size: 0.8rem;
-        flex-shrink: 0;
-        min-width: 6rem;
+    .tp-date {
+        font-family: var(--font-mono); font-size: 0.7rem;
+        color: var(--fog); min-width: 6rem; flex-shrink: 0;
     }
-    .post-title {
-        color: var(--fg);
-        font-weight: 500;
-        transition: color 0.2s;
-    }
+    .tag-post:hover .tp-date { color: #888; }
+    .tp-title { font-weight: 500; }
 
     @media (max-width: 600px) {
-        .tag-post { flex-direction: column; gap: 0.2rem; }
-        .post-date { min-width: unset; }
+        .tag-post { flex-direction: column; gap: 0.15rem; }
+        .tp-date { min-width: unset; }
     }
 </style>

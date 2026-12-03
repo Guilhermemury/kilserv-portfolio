@@ -1,18 +1,6 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 
-interface Recognition {
-    platform: string;
-    org: string;
-    type: string;
-    year: string;
-    link?: string;
-}
-
-const recognitions: Recognition[] = [
-    // Add your bug bounty recognitions here
-];
-
 interface CVEEntry {
     id: string;
     product: string;
@@ -22,203 +10,126 @@ interface CVEEntry {
 }
 
 const cves: CVEEntry[] = [
-    {
-        id: "CVE-2026-XXXX1",
-        product: "Senior WMS",
-        type: "Pre-Auth RCE Chain",
-        year: "2026",
-    },
-    {
-        id: "CVE-2026-XXXX2",
-        product: "Senior WMS",
-        type: "Hardcoded Auth Tokens",
-        year: "2026",
-    },
-    {
-        id: "CVE-2026-XXXX3",
-        product: "Senior WMS",
-        type: "Hardcoded MQTT Credential",
-        year: "2026",
-    },
-    {
-        id: "CVE-2026-XXXX4",
-        product: "Senior WMS",
-        type: "Weak Crypto + Hardcoded Key",
-        year: "2026",
-    },
-    {
-        id: "CVE-2026-33288",
-        product: "SuiteCRM",
-        type: "SQL Injection",
-        year: "2026",
-        link: "/research/breaking-suitecrm-authentication-layer-double-cve"
-    },
-    {
-        id: "CVE-2026-33289",
-        product: "SuiteCRM",
-        type: "LDAP Injection",
-        year: "2026",
-        link: "/research/breaking-suitecrm-authentication-layer-double-cve"
-    },
-    {
-        id: "CVE-2025-67877",
-        product: "ChurchCRM",
-        type: "SQL Injection",
-        year: "2025",
-        link: "/research/churchcrm-sqli-cve-2025-67877"
-    },
+    { id: "CVE-2026-XXXX1", product: "Senior WMS", type: "Pre-Auth RCE Chain", year: "2026" },
+    { id: "CVE-2026-XXXX2", product: "Senior WMS", type: "Hardcoded Auth Tokens", year: "2026" },
+    { id: "CVE-2026-XXXX3", product: "Senior WMS", type: "Hardcoded MQTT Credential", year: "2026" },
+    { id: "CVE-2026-XXXX4", product: "Senior WMS", type: "Weak Crypto + Hardcoded Key", year: "2026" },
+    { id: "CVE-2026-33288", product: "SuiteCRM", type: "SQL Injection", year: "2026", link: "/research/breaking-suitecrm-authentication-layer-double-cve" },
+    { id: "CVE-2026-33289", product: "SuiteCRM", type: "LDAP Injection", year: "2026", link: "/research/breaking-suitecrm-authentication-layer-double-cve" },
+    { id: "CVE-2025-67877", product: "ChurchCRM", type: "SQL Injection", year: "2025", link: "/research/churchcrm-sqli-cve-2025-67877" },
 ];
 
 const stats = {
     cves: cves.length,
     products: [...new Set(cves.map(c => c.product))].length,
-    recognitions: recognitions.length,
 };
 ---
 
 <MainLayout title="Hall of Fame" description="Bug bounty recognitions, CVE disclosures, and security acknowledgements.">
 
-    <section class="page-hero reveal">
-        <span class="label">Recognition</span>
-        <h1>Hall of Fame</h1>
-        <p class="page-sub">Disclosed vulnerabilities and security acknowledgements.</p>
-    </section>
-
-    <section class="stats-bar reveal reveal-delay-1">
-        <div class="stat-card">
-            <span class="stat-num">{stats.cves}</span>
-            <span class="stat-lbl">CVEs</span>
-        </div>
-        <div class="stat-card">
-            <span class="stat-num">{stats.products}</span>
-            <span class="stat-lbl">Products</span>
-        </div>
-        <div class="stat-card">
-            <span class="stat-num">{stats.recognitions > 0 ? stats.recognitions : '—'}</span>
-            <span class="stat-lbl">Recognitions</span>
+    <section class="s s--hero">
+        <div class="wrap">
+            <p class="eyebrow" data-reveal>Recognition</p>
+            <h1 class="page-display" data-reveal>Hall of Fame</h1>
+            <p class="sub" data-reveal>Disclosed vulnerabilities and security acknowledgements.</p>
         </div>
     </section>
 
-    <div class="divider"></div>
-
-    <section class="reveal reveal-delay-2">
-        <span class="label">Vulnerability Disclosures</span>
-        <h2>Published CVEs</h2>
-
-        <div class="cve-list">
-            {cves.map(cve => (
-                <div class="cve-row">
-                    <span class="cve-year">{cve.year}</span>
-                    <div class="cve-info">
-                        <span class="cve-id">
-                            {cve.link ? <a href={cve.link}>{cve.id}</a> : cve.id}
-                        </span>
-                        <span class="cve-detail">{cve.product} &middot; {cve.type}</span>
-                    </div>
+    <section class="s s--stats">
+        <div class="wrap">
+            <div class="stat-row" data-reveal>
+                <div class="stat">
+                    <span class="stat__num outlined">{stats.cves}</span>
+                    <span class="stat__label">CVEs</span>
                 </div>
-            ))}
+                <div class="stat">
+                    <span class="stat__num outlined">{stats.products}</span>
+                    <span class="stat__label">Products</span>
+                </div>
+            </div>
         </div>
     </section>
 
-    {recognitions.length > 0 && (
-        <>
-            <div class="divider"></div>
-
-            <section class="reveal">
-                <span class="label">Bug Bounty</span>
-                <h2>Acknowledgements</h2>
-
-                <div class="rec-list">
-                    {recognitions.map(rec => (
-                        <div class="rec-row">
-                            <span class="rec-year">{rec.year}</span>
-                            <div class="rec-info">
-                                <span class="rec-platform">{rec.platform}</span>
-                                <span class="rec-detail">{rec.org} &middot; {rec.type}</span>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </section>
-        </>
-    )}
+    <section class="s s--list">
+        <div class="wrap">
+            <p class="eyebrow" data-reveal>Published CVEs</p>
+            <div class="cve-ledger" data-reveal>
+                {cves.map(cve => (
+                    <a href={cve.link || '#'} class={`cve-row ${!cve.link ? 'no-link' : ''}`}>
+                        <span class="cve-row__year">{cve.year}</span>
+                        <span class="cve-row__id outlined">{cve.id}</span>
+                        <span class="cve-row__detail">{cve.product} &middot; {cve.type}</span>
+                    </a>
+                ))}
+            </div>
+        </div>
+    </section>
 
 </MainLayout>
 
 <style>
-    .page-hero { padding: 4rem 0 3rem; }
-    .page-hero h1 { margin-top: 1rem; margin-bottom: 0.75rem; }
-    .page-sub { color: var(--fg-dim); font-size: 1rem; }
+    .s {
+        display: flex; align-items: center;
+        padding-block: clamp(4rem, 10vh, 8rem);
+        position: relative; z-index: 2;
+    }
+    .s--hero { min-height: 40vh; align-items: flex-end; }
+    .s--stats { min-height: auto; }
 
-    .stats-bar {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1rem;
+    .wrap { width: var(--col); margin-inline: auto; }
+
+    .page-display {
+        font-family: var(--font-body);
+        font-variation-settings: 'wdth' 125, 'wght' 800;
+        font-size: clamp(2rem, 5vw, 4rem);
+        line-height: 1.08; letter-spacing: -0.02em;
+        margin-bottom: 0.5rem;
     }
-    .stat-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 1.5rem;
-        display: flex;
-        flex-direction: column;
-        gap: 0.3rem;
+    .sub { color: var(--fog); font-size: 0.9rem; }
+
+    .stat-row { display: flex; gap: clamp(2rem, 5vw, 5rem); }
+    .stat { display: flex; flex-direction: column; gap: 0.3rem; }
+    .stat__num {
+        font-family: var(--font-display); font-weight: 800;
+        font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1;
     }
-    .stat-num {
-        font-family: var(--font-display);
-        font-size: 2.2rem;
-        font-weight: 700;
-        line-height: 1;
-    }
-    .stat-lbl {
-        font-size: 0.7rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: var(--fg-muted);
+    .stat__label {
+        font-family: var(--font-mono); font-size: 0.6rem;
+        letter-spacing: 0.18em; text-transform: uppercase; color: var(--fog);
     }
 
-    h2 { margin-top: 0.5rem; }
-
-    .cve-list, .rec-list { margin-top: 1.5rem; }
-
-    .cve-row, .rec-row {
-        display: flex;
-        gap: 2rem;
-        padding: 1rem;
-        border-bottom: 1px solid var(--border);
-        align-items: baseline;
-        transition: background 0.2s;
-        border-radius: var(--radius-sm);
+    .cve-ledger { border-top: 1px solid var(--hair); }
+    .cve-row {
+        display: flex; align-items: baseline;
+        gap: clamp(1rem, 2vw, 2rem);
+        padding: clamp(1rem, 2.5vh, 1.5rem) 0;
+        border-bottom: 1px solid var(--hair);
+        transition: background 0.2s, color 0.2s;
     }
-    .cve-row:hover, .rec-row:hover {
-        background: var(--surface-hover);
+    .cve-row:hover {
+        background: var(--bone); color: #000;
+        margin: 0 calc(var(--pad) * -1);
+        padding-left: var(--pad); padding-right: var(--pad);
     }
-
-    .cve-year, .rec-year {
-        font-family: var(--font-mono);
-        font-weight: 500;
-        font-size: 0.8rem;
-        color: var(--fg-muted);
-        min-width: 3.5rem;
+    .cve-row:hover .outlined {
+        -webkit-text-stroke-color: #000; text-shadow: none;
     }
-
-    .cve-info, .rec-info {
-        display: flex;
-        flex-direction: column;
-        gap: 0.2rem;
+    .cve-row.no-link { cursor: default; }
+    .cve-row__year {
+        font-family: var(--font-mono); font-size: 0.7rem;
+        color: var(--fog); min-width: 3rem;
     }
+    .cve-row__id {
+        font-family: var(--font-body);
+        font-variation-settings: 'wdth' 125, 'wght' 700;
+        font-size: 0.9rem; flex-shrink: 0;
+    }
+    .cve-row__detail { font-size: 0.82rem; color: var(--fog); }
+    .cve-row:hover .cve-row__detail { color: #555; }
+    .cve-row:hover .cve-row__year { color: #777; }
 
-    .cve-id { font-weight: 700; font-size: 0.95rem; }
-    .cve-id a { border-bottom: 1px solid var(--border-light); }
-    .cve-id a:hover { color: var(--accent); border-color: var(--accent); }
-    .cve-detail { font-size: 0.8rem; color: var(--fg-dim); }
-
-    .rec-platform { font-weight: 600; font-size: 0.95rem; }
-    .rec-detail { font-size: 0.8rem; color: var(--fg-dim); }
-
-    @media (max-width: 768px) {
-        .stats-bar { grid-template-columns: 1fr; }
-        .cve-row, .rec-row { flex-direction: column; gap: 0.3rem; }
+    @media (max-width: 760px) {
+        .cve-row { flex-wrap: wrap; }
+        .cve-row__detail { width: 100%; padding-left: calc(3rem + clamp(1rem, 2vw, 2rem)); }
     }
 </style>

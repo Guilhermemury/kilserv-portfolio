@@ -2,285 +2,220 @@
 import MainLayout from '../layouts/MainLayout.astro';
 ---
 
-<MainLayout title="About" description="Guilherme Mury (Kilserv) — Security Researcher & Red Team Operator based in Brazil.">
+<MainLayout title="About" description="Guilherme Mury (Kilserv) — Security Researcher based in Brazil.">
 
-    <section class="about-hero reveal">
-        <span class="label">About</span>
-        <h1>Security research<br/>with precision.</h1>
-    </section>
-
-    <section class="about-intro reveal reveal-delay-1">
-        <div class="intro-text">
-            <p class="lead">
-                Security Researcher and Ethical Hacker specializing in
-                <strong>Web Application Security</strong> and <strong>Infrastructure Analysis</strong>.
-            </p>
-            <p>
-                My work focuses on identifying logic flaws that automated scanners miss.
-                I approach every target with a hybrid methodology: mapping business logic
-                first, then dissecting the technical implementation.
-            </p>
-            <p>
-                Multiple CVE disclosures across enterprise software. CPENT, eWPTX, DCPT,
-                CAPen, and CRTA certified. Based in Brazil, operating globally.
-            </p>
-        </div>
-
-        <div class="intro-meta">
-            <div class="meta-card">
-                <span class="label">Location</span>
-                <span class="meta-val">Brazil</span>
-            </div>
-            <div class="meta-card">
-                <span class="label">Focus</span>
-                <span class="meta-val">Offensive Security</span>
-            </div>
-            <div class="meta-card">
-                <span class="label">Experience</span>
-                <span class="meta-val">Web, API, Cloud, Legacy</span>
-            </div>
+    <section class="s s--hero">
+        <div class="wrap">
+            <p class="eyebrow" data-reveal>About</p>
+            <h1 class="page-display" data-reveal>Security research<br/>with precision.</h1>
         </div>
     </section>
 
-    <div class="divider"></div>
-
-    <!-- Methodology -->
-    <section class="methodology reveal reveal-delay-2">
-        <span class="label">Methodology</span>
-        <h2>How I work</h2>
-
-        <div class="method-grid">
-            <div class="method-card">
-                <span class="method-num">01</span>
-                <h3>Reconnaissance</h3>
-                <p>Passive OSINT & active mapping. Understanding the attack surface before sending a single payload.</p>
+    <section class="s s--intro">
+        <div class="wrap wrap--split" data-reveal>
+            <div class="intro-text">
+                <p class="lede">Security Researcher and Ethical Hacker specializing in <strong>Web Application Security</strong> and <strong>Infrastructure Analysis</strong>.</p>
+                <p>My work focuses on identifying logic flaws that automated scanners miss. I approach every target with a hybrid methodology: mapping business logic first, then dissecting the technical implementation.</p>
+                <p>Multiple CVE disclosures across enterprise software. CPENT, eWPTX, DCPT, CAPen, and CRTA certified. Based in Brazil, operating globally.</p>
             </div>
-            <div class="method-card">
-                <span class="method-num">02</span>
-                <h3>Analysis</h3>
-                <p>Source code review (whitebox) and reverse engineering of client-side logic.</p>
-            </div>
-            <div class="method-card">
-                <span class="method-num">03</span>
-                <h3>Exploitation</h3>
-                <p>Developing custom proof-of-concept chains. No blind firing of pre-made exploits.</p>
-            </div>
-            <div class="method-card">
-                <span class="method-num">04</span>
-                <h3>Reporting</h3>
-                <p>Delivering actionable intelligence. Assessing business impact, not just CVSS scores.</p>
-            </div>
-        </div>
-    </section>
-
-    <div class="divider"></div>
-
-    <!-- Skills -->
-    <section class="skills reveal reveal-delay-3">
-        <span class="label">Technical Stack</span>
-        <h2>Tools & expertise</h2>
-
-        <div class="skills-grid">
-            <div class="skill-group">
-                <h3>Languages</h3>
-                <div class="skill-tags">
-                    <span>Python</span><span>Go</span><span>TypeScript</span>
-                    <span>PHP</span><span>Bash</span><span>Java</span>
+            <div class="intro-meta">
+                <div class="meta-row">
+                    <span class="meta-label">Location</span>
+                    <span class="meta-val">Brazil</span>
                 </div>
-            </div>
-            <div class="skill-group">
-                <h3>Testing</h3>
-                <div class="skill-tags">
-                    <span>Burp Suite Pro</span><span>Caido</span><span>Custom Scripts</span>
+                <div class="meta-row">
+                    <span class="meta-label">Focus</span>
+                    <span class="meta-val">Offensive Security</span>
                 </div>
-            </div>
-            <div class="skill-group">
-                <h3>Targets</h3>
-                <div class="skill-tags">
-                    <span>REST API</span><span>GraphQL</span><span>AWS</span><span>Legacy Enterprise</span>
-                </div>
-            </div>
-            <div class="skill-group">
-                <h3>Certifications</h3>
-                <div class="skill-tags">
-                    <span>CPENT</span><span>eWPTX</span><span>DCPT</span>
-                    <span>CAPen</span><span>eJPT</span><span>CRTA</span>
+                <div class="meta-row">
+                    <span class="meta-label">Experience</span>
+                    <span class="meta-val">Web, API, Cloud, Legacy</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <div class="divider"></div>
+    <section class="s s--method">
+        <div class="wrap">
+            <p class="eyebrow" data-reveal>Methodology</p>
+            <div class="method-list" data-reveal>
+                <div class="method">
+                    <span class="method__num outlined">01</span>
+                    <div class="method__body">
+                        <h3>Reconnaissance</h3>
+                        <p>Passive OSINT & active mapping. Understanding the attack surface before sending a single payload.</p>
+                    </div>
+                </div>
+                <div class="method">
+                    <span class="method__num outlined">02</span>
+                    <div class="method__body">
+                        <h3>Analysis</h3>
+                        <p>Source code review (whitebox) and reverse engineering of client-side logic.</p>
+                    </div>
+                </div>
+                <div class="method">
+                    <span class="method__num outlined">03</span>
+                    <div class="method__body">
+                        <h3>Exploitation</h3>
+                        <p>Developing custom proof-of-concept chains. No blind firing of pre-made exploits.</p>
+                    </div>
+                </div>
+                <div class="method">
+                    <span class="method__num outlined">04</span>
+                    <div class="method__body">
+                        <h3>Reporting</h3>
+                        <p>Delivering actionable intelligence. Assessing business impact, not just CVSS scores.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    <!-- Connect -->
-    <section class="connect reveal reveal-delay-4">
-        <span class="label">Connect</span>
-        <div class="social-links">
-            <a href="https://github.com/Guilhermemury" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
-            <a href="https://x.com/kilserv" target="_blank" rel="noopener noreferrer">X / Twitter &nearr;</a>
-            <a href="https://www.linkedin.com/in/guilhermemury" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
-            <a href="/rss.xml" target="_blank">RSS Feed &nearr;</a>
+    <section class="s s--stack">
+        <div class="wrap">
+            <p class="eyebrow" data-reveal>Technical Stack</p>
+            <div class="stack-grid" data-reveal>
+                <div class="stack-group">
+                    <h3>Languages</h3>
+                    <p class="stack-items">Python, Go, TypeScript, PHP, Bash, Java</p>
+                </div>
+                <div class="stack-group">
+                    <h3>Testing</h3>
+                    <p class="stack-items">Burp Suite Pro, Caido, Custom Scripts</p>
+                </div>
+                <div class="stack-group">
+                    <h3>Targets</h3>
+                    <p class="stack-items">REST API, GraphQL, AWS, Legacy Enterprise</p>
+                </div>
+                <div class="stack-group">
+                    <h3>Certifications</h3>
+                    <p class="stack-items">CPENT, eWPTX, DCPT, CAPen, eJPT, CRTA</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="s s--links">
+        <div class="wrap wrap--center" data-reveal>
+            <div class="ext-links">
+                <a href="https://github.com/Guilhermemury" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://x.com/kilserv" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+                <a href="https://www.linkedin.com/in/guilhermemury" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="/rss.xml" target="_blank">RSS</a>
+            </div>
         </div>
     </section>
 
 </MainLayout>
 
 <style>
-    .about-hero {
-        padding: 4rem 0 3rem;
+    .s {
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+        padding-block: clamp(4rem, 12vh, 8rem);
+        position: relative;
+        z-index: 2;
     }
-    .about-hero h1 {
-        margin-top: 1rem;
+    .s--hero { min-height: 50vh; align-items: flex-end; }
+    .s--links { min-height: 40vh; }
+
+    .wrap {
+        width: var(--col);
+        margin-inline: auto;
+    }
+    .wrap--center { text-align: center; }
+
+    .page-display {
+        font-family: var(--font-body);
+        font-variation-settings: 'wdth' 125, 'wght' 800;
+        font-size: clamp(2rem, 5vw, 4rem);
+        line-height: 1.08;
+        letter-spacing: -0.02em;
     }
 
-    .about-intro {
+    .wrap--split {
         display: grid;
-        grid-template-columns: 2fr 1fr;
-        gap: 3rem;
+        grid-template-columns: 1.6fr 1fr;
+        gap: clamp(2rem, 5vw, 5rem);
         align-items: start;
     }
-    .lead {
-        font-size: 1.15rem;
-        line-height: 1.7;
-        margin-bottom: 1.5rem;
-        color: var(--fg);
-    }
-    .lead strong {
-        color: var(--accent);
-    }
-    .intro-text p {
-        color: var(--fg-dim);
-        margin-bottom: 1rem;
-    }
 
-    .intro-meta {
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
+    .lede {
+        font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.4rem);
+        font-weight: 300;
+        line-height: 1.5;
+        margin-bottom: 1.5rem;
     }
-    .meta-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-sm);
-        padding: 1rem 1.25rem;
-        display: flex;
-        flex-direction: column;
-        gap: 0.35rem;
+    .lede strong { color: var(--tint); font-weight: 500; }
+    .intro-text p { color: var(--fog); margin-bottom: 1rem; font-size: 0.9rem; line-height: 1.65; }
+
+    .intro-meta { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--hair); }
+    .meta-row {
+        display: flex; justify-content: space-between; align-items: baseline;
+        padding: 0.9rem 0;
+        border-bottom: 1px solid var(--hair);
     }
-    .meta-val {
-        font-size: 0.95rem;
-        font-weight: 600;
-        color: var(--fg);
+    .meta-label {
+        font-family: var(--font-mono); font-size: 0.6rem;
+        letter-spacing: 0.18em; text-transform: uppercase; color: var(--fog);
     }
+    .meta-val { font-size: 0.85rem; }
 
     /* Methodology */
-    .methodology h2 { margin-top: 0.5rem; }
-    .method-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 1rem;
-        margin-top: 2rem;
+    .method-list { border-top: 1px solid var(--hair); }
+    .method {
+        display: flex; gap: clamp(1.5rem, 3vw, 3rem);
+        padding: clamp(1.5rem, 3vh, 2.5rem) 0;
+        border-bottom: 1px solid var(--hair);
+        align-items: baseline;
     }
-    .method-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 1.5rem;
-        transition: all 0.3s;
+    .method__num {
+        font-family: var(--font-display); font-weight: 800;
+        font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1;
+        flex-shrink: 0;
     }
-    .method-card:hover {
-        border-color: var(--border-light);
-        transform: translateY(-2px);
-        box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    .method__body h3 {
+        font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem;
     }
-    .method-num {
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        font-weight: 700;
-        color: var(--fg-muted);
-        display: block;
-        margin-bottom: 1rem;
-    }
-    .method-card h3 {
-        font-family: var(--font-display);
-        font-size: 1.05rem;
-        margin-bottom: 0.6rem;
-    }
-    .method-card p {
-        font-size: 0.82rem;
-        color: var(--fg-dim);
-        line-height: 1.55;
+    .method__body p {
+        font-size: 0.82rem; color: var(--fog); line-height: 1.55;
     }
 
-    /* Skills */
-    .skills h2 { margin-top: 0.5rem; }
-    .skills-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1.5rem;
-        margin-top: 2rem;
+    /* Stack */
+    .stack-grid {
+        display: grid; grid-template-columns: 1fr 1fr;
+        gap: 0; border-top: 1px solid var(--hair);
     }
-    .skill-group {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 1.5rem;
+    .stack-group {
+        padding: 1.5rem 0;
+        border-bottom: 1px solid var(--hair);
     }
-    .skill-group h3 {
-        font-size: 0.9rem;
-        margin-bottom: 0.75rem;
-        color: var(--fg);
+    .stack-group:nth-child(odd) { padding-right: 2rem; }
+    .stack-group:nth-child(even) { padding-left: 2rem; border-left: 1px solid var(--hair); }
+    .stack-group h3 {
+        font-family: var(--font-mono); font-size: 0.6rem;
+        letter-spacing: 0.18em; text-transform: uppercase;
+        color: var(--fog); margin-bottom: 0.5rem;
     }
-    .skill-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.4rem;
-    }
-    .skill-tags span {
-        font-size: 0.75rem;
-        padding: 0.3rem 0.7rem;
-        background: var(--bg-alt);
-        border: 1px solid var(--border);
-        border-radius: 100px;
-        color: var(--fg-dim);
-        font-weight: 500;
-        transition: all 0.25s;
-    }
-    .skill-tags span:hover {
-        background: var(--accent-dim);
-        border-color: var(--accent);
-        color: var(--accent);
-    }
+    .stack-items { font-size: 0.88rem; color: var(--bone); }
 
-    /* Connect */
-    .connect { margin-bottom: 2rem; }
-    .social-links {
-        display: flex;
-        gap: 1rem;
-        margin-top: 1rem;
-        flex-wrap: wrap;
+    /* Links */
+    .ext-links {
+        display: flex; gap: clamp(1.5rem, 3vw, 3rem);
+        justify-content: center;
+        font-family: var(--font-mono); font-size: 0.72rem;
+        letter-spacing: 0.1em; text-transform: uppercase;
     }
-    .social-links a {
-        font-size: 0.85rem;
-        font-weight: 500;
-        color: var(--fg-dim);
-        padding: 0.5rem 1rem;
-        border: 1px solid var(--border);
-        border-radius: var(--radius-sm);
-        transition: all 0.25s;
+    .ext-links a {
+        color: var(--fog); opacity: 0.6; transition: opacity 0.25s;
     }
-    .social-links a:hover {
-        color: var(--fg);
-        border-color: var(--border-light);
-        background: var(--surface-hover);
-    }
+    .ext-links a:hover { opacity: 1; color: var(--bone); }
 
-    @media (max-width: 768px) {
-        .about-intro { grid-template-columns: 1fr; gap: 2rem; }
-        .method-grid { grid-template-columns: 1fr 1fr; }
-        .skills-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 480px) {
-        .method-grid { grid-template-columns: 1fr; }
+    @media (max-width: 760px) {
+        .wrap--split { grid-template-columns: 1fr; }
+        .stack-grid { grid-template-columns: 1fr; }
+        .stack-group:nth-child(even) { padding-left: 0; border-left: none; }
+        .stack-group:nth-child(odd) { padding-right: 0; }
     }
 </style>

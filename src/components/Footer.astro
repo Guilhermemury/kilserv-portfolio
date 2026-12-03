@@ -3,91 +3,53 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="footer">
-    <div class="footer-inner">
-        <div class="footer-brand">
-            <span class="footer-logo"><span class="mark">//</span> Kilserv</span>
-            <p>Security Researcher &amp; Red Team Operator</p>
-        </div>
-
-        <div class="footer-links">
-            <span class="footer-label">Navigate</span>
-            <a href="/about">About</a>
-            <a href="/research">Research</a>
-            <a href="/achievements">Work</a>
-            <a href="/contact">Contact</a>
-        </div>
-
-        <div class="footer-links">
-            <span class="footer-label">Connect</span>
+    <div class="footer__inner">
+        <div class="footer__links">
             <a href="https://github.com/Guilhermemury" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://x.com/kilserv" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+            <a href="https://x.com/kilserv" target="_blank" rel="noopener noreferrer">X</a>
             <a href="https://www.linkedin.com/in/guilhermemury" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="/rss.xml" target="_blank">RSS Feed</a>
+            <a href="/rss.xml" target="_blank">RSS</a>
         </div>
-    </div>
-
-    <div class="footer-bottom">
-        <span>&copy; {year} Kilserv. All rights reserved.</span>
+        <span class="footer__copy">&copy; {year} Kilserv</span>
     </div>
 </footer>
 
 <style>
     .footer {
-        border-top: 1px solid var(--border);
-        margin-top: 5rem;
-        padding: 3rem 0 2rem;
+        position: relative;
+        z-index: 2;
+        border-top: 1px solid var(--hair);
+        padding: 2rem var(--pad);
     }
-
-    .footer-inner {
-        display: grid;
-        grid-template-columns: 1.5fr 1fr 1fr;
-        gap: 3rem;
-    }
-
-    .footer-brand p {
-        font-size: 0.8rem;
-        color: var(--fg-muted);
-        margin-top: 0.5rem;
-    }
-
-    .footer-logo {
-        font-family: var(--font-display);
-        font-size: 1rem;
-        font-weight: 700;
-    }
-    .footer-logo .mark { color: var(--accent); }
-
-    .footer-label {
-        font-size: 0.65rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        color: var(--fg-muted);
-        display: block;
-        margin-bottom: 0.75rem;
-    }
-
-    .footer-links {
+    .footer__inner {
+        width: var(--col);
+        margin-inline: auto;
         display: flex;
-        flex-direction: column;
-        gap: 0.4rem;
+        justify-content: space-between;
+        align-items: center;
     }
-    .footer-links a {
-        font-size: 0.85rem;
-        color: var(--fg-dim);
-        width: fit-content;
+    .footer__links {
+        display: flex;
+        gap: clamp(1rem, 2.5vw, 2rem);
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
     }
-    .footer-links a:hover { color: var(--fg); }
-
-    .footer-bottom {
-        margin-top: 3rem;
-        padding-top: 1.5rem;
-        border-top: 1px solid var(--border);
-        font-size: 0.75rem;
-        color: var(--fg-muted);
+    .footer__links a {
+        color: var(--fog);
+        opacity: 0.6;
+        transition: opacity 0.25s;
     }
-
-    @media (max-width: 768px) {
-        .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .footer__links a:hover { opacity: 1; color: var(--bone); }
+    .footer__copy {
+        font-family: var(--font-mono);
+        font-size: 0.6rem;
+        color: var(--fog);
+        opacity: 0.4;
+        letter-spacing: 0.08em;
+    }
+    @media (max-width: 600px) {
+        .footer__inner { flex-direction: column; gap: 1rem; }
     }
 </style>

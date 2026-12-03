@@ -7,18 +7,18 @@ const { title, label } = Astro.props;
 ---
 
 <div class="section-header">
-  {label && <span class="label">{label}</span>}
+  {label && <p class="eyebrow">{label}</p>}
   <h2>{title}</h2>
 </div>
 
 <style>
   .section-header {
-    margin-top: 4rem;
-    margin-bottom: 2rem;
+    margin-bottom: clamp(1.5rem, 3vh, 2.5rem);
   }
   h2 {
-    font-family: var(--font-display);
-    color: var(--fg);
-    line-height: 1.15;
+    font-family: var(--font-body);
+    font-variation-settings: 'wdth' 110, 'wght' 700;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    line-height: 1.12;
   }
 </style>

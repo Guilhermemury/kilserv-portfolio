@@ -4,471 +4,380 @@ import MainLayout from '../layouts/MainLayout.astro';
 
 <MainLayout title="Home">
 
-    <!-- Hero Split -->
-    <section class="hero reveal">
-        <div class="hero-left">
-            <div class="hero-badge">
-                <span class="dot"></span> Available for engagements
-            </div>
-            <h1 class="hero-title">
-                Offensive Security<br/>
-                <span class="accent">Researcher</span> &<br/>
-                Red Team Operator.
-            </h1>
-            <p class="hero-sub">
-                Manual code review, exploit development, and high-impact vulnerability
-                disclosure across enterprise software.
-            </p>
-            <div class="hero-actions">
-                <a href="/research" class="pill accent">View Research &rarr;</a>
-                <a href="/achievements" class="pill">See Achievements</a>
-            </div>
+    <canvas id="gl" aria-hidden="true"></canvas>
+
+    <!-- Hero -->
+    <section class="s s--hero">
+        <div class="hero">
+            <p class="eyebrow">Offensive security research</p>
+            <h1 class="display" data-text="KILSERV">KILSERV</h1>
+            <p class="hero__sub">Vulnerability research &middot; Exploitation &middot; Coordinated disclosure</p>
         </div>
+        <p class="hero__hint">scroll</p>
+    </section>
 
-        <div class="hero-right reveal-delay-2">
-            <div class="terminal-visual">
-                <div class="terminal-chrome">
-                    <div class="terminal-dots">
-                        <span></span><span></span><span></span>
-                    </div>
-                    <span class="terminal-title">kilserv@kali ~ /pentest</span>
+    <!-- About -->
+    <section class="s s--about">
+        <div class="wrap wrap--split">
+            <p class="eyebrow" data-reveal>About</p>
+            <p class="lede" data-reveal>Security researcher focused on finding what automated tools can't — logic flaws, auth bypasses, and exploit chains in enterprise software.</p>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="s s--stats">
+        <div class="wrap">
+            <div class="stat-row" data-reveal>
+                <div class="stat">
+                    <span class="stat__num outlined">7</span>
+                    <span class="stat__label">CVEs Published</span>
                 </div>
-                <div class="terminal-body" id="terminal-body">
-                    <pre><code><span class="t-prompt">$</span> <span class="t-cmd">nmap</span> -sV -sC 10.10.14.x
-<span class="t-dim">Starting Nmap 7.94 ( https://nmap.org )</span>
-
-<span class="t-green">PORT     STATE SERVICE  VERSION</span>
-22/tcp   open  ssh      OpenSSH 8.9
-80/tcp   open  http     Apache 2.4.52
-443/tcp  open  https    nginx 1.18
-8080/tcp open  http     Jetty 9.4.x
-
-<span class="t-prompt">$</span> <span class="t-cmd">sqlmap</span> -u "https://target/api/v1/users?id=1"
-<span class="t-dim">[*] testing connection to the target URL</span>
-<span class="t-green">[+] parameter 'id' is vulnerable</span>
-<span class="t-green">[+] back-end DBMS: PostgreSQL</span>
-
-<span class="t-prompt">$</span> <span class="t-cmd">curl</span> -s https://target/admin/config
-<span class="t-accent">{</span>
-  <span class="t-green">"db_password"</span>: <span class="t-accent">"[REDACTED]"</span>,
-  <span class="t-green">"api_key"</span>:     <span class="t-accent">"[REDACTED]"</span>,
-  <span class="t-green">"jwt_secret"</span>:  <span class="t-accent">"[REDACTED]"</span>
-<span class="t-accent">}</span>
-
-<span class="t-prompt">$</span> <span class="t-cursor">_</span></code></pre>
+                <div class="stat">
+                    <span class="stat__num outlined">$2.6k+</span>
+                    <span class="stat__label">Bug Bounties</span>
+                </div>
+                <div class="stat">
+                    <span class="stat__num outlined">6</span>
+                    <span class="stat__label">Certifications</span>
+                </div>
+                <div class="stat">
+                    <span class="stat__num outlined">3</span>
+                    <span class="stat__label">Platforms</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Bento Stats -->
-    <section class="bento reveal reveal-delay-1">
-        <div class="bento-card stat-card">
-            <span class="bento-num">7</span>
-            <span class="bento-label">CVEs Published</span>
-            <span class="bento-sub">SuiteCRM, ChurchCRM, Senior WMS</span>
-        </div>
-        <div class="bento-card stat-card">
-            <span class="bento-num">$2.6k<span class="plus">+</span></span>
-            <span class="bento-label">Bug Bounties</span>
-            <span class="bento-sub">HackerOne, Intigriti, YesWeHack</span>
-        </div>
-        <div class="bento-card stat-card">
-            <span class="bento-num">6</span>
-            <span class="bento-label">Certifications</span>
-            <span class="bento-sub">CPENT, eWPTX, DCPT, CAPen, CRTA</span>
-        </div>
-        <div class="bento-card stat-card">
-            <span class="bento-num">3</span>
-            <span class="bento-label">Products Affected</span>
-            <span class="bento-sub">Enterprise & open-source</span>
-        </div>
-    </section>
-
-    <!-- Featured Advisory -->
-    <section class="featured reveal reveal-delay-2">
-        <div class="section-header">
-            <span class="label">Latest Advisory</span>
-            <a href="/cves" class="see-all">View all CVEs &rarr;</a>
-        </div>
-
-        <div class="advisory-grid">
-            <a href="/cves" class="advisory-card primary">
-                <div class="advisory-top">
-                    <span class="sev-badge critical">Critical</span>
-                    <span class="sev-score">9.8</span>
-                </div>
-                <h3>4 Vulnerabilities in Senior WMS</h3>
-                <p>Pre-auth RCE chain via hardcoded credentials + arbitrary SQL to OS command execution. Vendor confirmed & patched.</p>
-                <span class="advisory-meta">CVE Pending &middot; Oct 2026</span>
-            </a>
-
-            <a href="/research/breaking-suitecrm-authentication-layer-double-cve" class="advisory-card">
-                <div class="advisory-top">
-                    <span class="sev-badge high">High</span>
-                    <span class="sev-score">8.8</span>
-                </div>
-                <h3>Double Kill in SuiteCRM</h3>
-                <p>Auth bypass via LDAP injection chained with SQL injection for unauthenticated RCE.</p>
-                <span class="advisory-meta">CVE-2026-33288 & CVE-2026-33289</span>
-            </a>
-
-            <a href="/research/churchcrm-sqli-cve-2025-67877" class="advisory-card">
-                <div class="advisory-top">
-                    <span class="sev-badge high">High</span>
-                    <span class="sev-score">7.4</span>
-                </div>
-                <h3>Unauthenticated SQLi in ChurchCRM</h3>
-                <p>Discovered via manual code review. Full database compromise.</p>
-                <span class="advisory-meta">CVE-2025-67877</span>
-            </a>
+    <!-- Disclosures -->
+    <section class="s s--cve">
+        <div class="wrap">
+            <p class="eyebrow" data-reveal>Latest advisories</p>
+            <ul class="cvelist" data-reveal>
+                <li>
+                    <a href="/cves">
+                        <span class="cvelist__id outlined">CVE-2026-XXXX</span>
+                        <span class="cvelist__title">Pre-Auth RCE Chain — Senior WMS</span>
+                        <span class="cvelist__meta">Critical &middot; 9.8 &middot; 4 vulns</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/research/breaking-suitecrm-authentication-layer-double-cve">
+                        <span class="cvelist__id outlined">CVE-2026-33288</span>
+                        <span class="cvelist__title">SQLi + LDAP Injection — SuiteCRM</span>
+                        <span class="cvelist__meta">High &middot; 8.8 &middot; Double CVE</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/research/churchcrm-sqli-cve-2025-67877">
+                        <span class="cvelist__id outlined">CVE-2025-67877</span>
+                        <span class="cvelist__title">Unauthenticated SQLi — ChurchCRM</span>
+                        <span class="cvelist__meta">High &middot; 7.4</span>
+                    </a>
+                </li>
+            </ul>
         </div>
     </section>
 
-    <!-- Quick nav -->
-    <section class="quicknav reveal reveal-delay-3">
-        <a href="/about" class="qn-card">
-            <span class="qn-num">01</span>
-            <h3>About</h3>
-            <p>Profile, methodology & certifications</p>
-            <span class="qn-arrow">&rarr;</span>
-        </a>
-        <a href="/research" class="qn-card">
-            <span class="qn-num">02</span>
-            <h3>Research</h3>
-            <p>Technical write-ups and PoCs</p>
-            <span class="qn-arrow">&rarr;</span>
-        </a>
-        <a href="/achievements" class="qn-card">
-            <span class="qn-num">03</span>
-            <h3>Work</h3>
-            <p>CVEs, bounties & recognitions</p>
-            <span class="qn-arrow">&rarr;</span>
-        </a>
+    <!-- Navigate -->
+    <section class="s s--nav-links">
+        <div class="wrap wrap--center">
+            <div class="page-links" data-reveal>
+                <a href="/about" class="page-link">About &amp; methodology</a>
+                <a href="/research" class="page-link">Research archive</a>
+                <a href="/achievements" class="page-link">CVEs, certs &amp; bounties</a>
+                <a href="/contact" class="page-link">Get in touch</a>
+            </div>
+        </div>
     </section>
 
 </MainLayout>
 
 <script>
-    function initTerminal() {
-        const cursor = document.querySelector('.t-cursor');
-        if (!cursor) return;
-        setInterval(() => {
-            (cursor as HTMLElement).style.opacity =
-                (cursor as HTMLElement).style.opacity === '0' ? '1' : '0';
-        }, 530);
+    function initSphere() {
+        const canvas = document.getElementById('gl') as HTMLCanvasElement;
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let w: number, h: number;
+        let raf: number;
+        const COUNT = 600;
+        const points: number[][] = [];
+        let angle = 0;
+
+        // Distribute points on sphere using golden spiral
+        for (let i = 0; i < COUNT; i++) {
+            const y = 1 - (i / (COUNT - 1)) * 2;
+            const r = Math.sqrt(1 - y * y);
+            const phi = i * 2.399963; // golden angle
+            points.push([Math.cos(phi) * r, y, Math.sin(phi) * r]);
+        }
+
+        function resize() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        }
+
+        function draw() {
+            ctx!.clearRect(0, 0, w, h);
+            angle += 0.003;
+
+            const cx = w * 0.62;
+            const cy = h * 0.46;
+            const radius = Math.min(w, h) * 0.32;
+
+            const cosA = Math.cos(angle);
+            const sinA = Math.sin(angle);
+
+            const projected: { x: number; y: number; z: number; size: number }[] = [];
+
+            for (const [px, py, pz] of points) {
+                // Rotate Y axis
+                const rx = px * cosA + pz * sinA;
+                const rz = -px * sinA + pz * cosA;
+                // Rotate X axis slightly
+                const ry2 = py * 0.98 - rz * 0.2;
+                const rz2 = py * 0.2 + rz * 0.98;
+
+                const depth = (rz2 + 1) / 2; // 0 to 1
+                const scale = 0.7 + depth * 0.3;
+                projected.push({
+                    x: cx + rx * radius * scale,
+                    y: cy + ry2 * radius * scale,
+                    z: depth,
+                    size: 0.5 + depth * 1.5,
+                });
+            }
+
+            // Sort by z for depth
+            projected.sort((a, b) => a.z - b.z);
+
+            // Draw connections first
+            for (let i = 0; i < projected.length; i++) {
+                for (let j = i + 1; j < projected.length; j++) {
+                    const dx = projected[i].x - projected[j].x;
+                    const dy = projected[i].y - projected[j].y;
+                    const d = Math.sqrt(dx * dx + dy * dy);
+                    if (d < 28) {
+                        const alpha = (1 - d / 28) * 0.08 * projected[i].z;
+                        ctx!.beginPath();
+                        ctx!.moveTo(projected[i].x, projected[i].y);
+                        ctx!.lineTo(projected[j].x, projected[j].y);
+                        ctx!.strokeStyle = `rgba(255, 59, 48, ${alpha})`;
+                        ctx!.lineWidth = 0.4;
+                        ctx!.stroke();
+                    }
+                }
+            }
+
+            // Draw points
+            for (const p of projected) {
+                const alpha = 0.15 + p.z * 0.6;
+                ctx!.beginPath();
+                ctx!.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx!.fillStyle = `rgba(255, 59, 48, ${alpha})`;
+                ctx!.fill();
+            }
+
+            raf = requestAnimationFrame(draw);
+        }
+
+        resize();
+        draw();
+        window.addEventListener('resize', resize);
+
+        document.addEventListener('astro:before-swap', () => {
+            cancelAnimationFrame(raf);
+        }, { once: true });
     }
-    initTerminal();
-    document.addEventListener('astro:page-load', initTerminal);
+
+    initSphere();
+    document.addEventListener('astro:page-load', initSphere);
 </script>
 
 <style>
-    /* ═══ HERO ═══ */
-    .hero {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 3rem;
-        align-items: center;
-        min-height: calc(100vh - 80px);
-        padding: 4rem 0;
+    #gl {
+        position: fixed; inset: 0;
+        width: 100%; height: 100%;
+        z-index: 0;
+        pointer-events: none;
     }
 
-    .hero-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        font-size: 0.75rem;
-        font-weight: 500;
-        color: var(--green);
-        background: var(--green-dim);
-        padding: 0.35rem 0.9rem;
-        border-radius: 100px;
-        margin-bottom: 2rem;
-    }
-    .hero-badge .dot {
-        width: 6px;
-        height: 6px;
-        background: var(--green);
-        border-radius: 50%;
-        animation: pulse 2s ease-in-out infinite;
-    }
-    @keyframes pulse {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.4; }
-    }
-
-    .hero-title {
-        font-size: clamp(2.4rem, 5vw, 3.8rem);
-        line-height: 1.08;
-        margin-bottom: 1.5rem;
-        letter-spacing: -0.04em;
-    }
-    .hero-title .accent { color: var(--accent); }
-
-    .hero-sub {
-        font-size: 1rem;
-        color: var(--fg-dim);
-        line-height: 1.65;
-        max-width: 460px;
-        margin-bottom: 2rem;
-    }
-
-    .hero-actions {
+    .s {
+        min-height: 100vh;
         display: flex;
-        gap: 0.75rem;
+        align-items: center;
+        padding-block: clamp(6rem, 16vh, 12rem);
+        position: relative;
+        z-index: 2;
+    }
+
+    .wrap {
+        width: var(--col);
+        margin-inline: auto;
+    }
+    .wrap--center { text-align: center; }
+    .wrap--split .lede { max-width: 20ch; margin-left: auto; }
+
+    /* Hero */
+    .s--hero {
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: stretch;
+    }
+    .hero { width: var(--col); margin-inline: auto; }
+
+    .display {
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: clamp(2.8rem, 10vw, 11rem);
+        line-height: 0.92;
+        white-space: nowrap;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        position: relative;
+        animation: glitch-base 3.7s infinite;
+    }
+    .display::before, .display::after {
+        content: attr(data-text);
+        position: absolute; inset: 0;
+        pointer-events: none;
+        clip-path: inset(0 0 100% 0);
+    }
+    .display::before {
+        color: var(--tint);
+        animation: glitch-a 3.7s infinite;
+    }
+    .display::after {
+        color: var(--bg);
+        animation: glitch-b 3.7s infinite 0.1s;
+    }
+
+    .hero__sub {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.2em;
+        color: var(--fog);
+        margin: 1.4rem 0 0;
+    }
+
+    .hero__hint {
+        width: var(--col);
+        margin: clamp(2rem, 6vh, 4rem) auto 0;
+        font-family: var(--font-mono);
+        font-size: 0.6rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--fog);
+        animation: breathe 2.6s ease-in-out infinite;
+    }
+
+    /* About lede */
+    .lede {
+        font-size: clamp(1.3rem, 1rem + 1.7vw, 2.3rem);
+        font-weight: 300;
+        line-height: 1.28;
+        letter-spacing: -0.015em;
+        max-width: 22ch;
+        text-wrap: balance;
+    }
+
+    /* Stats */
+    .s--stats { min-height: auto; padding-block: clamp(4rem, 10vh, 8rem); }
+    .stat-row {
+        display: flex;
+        gap: clamp(2rem, 5vw, 5rem);
         flex-wrap: wrap;
     }
-
-    /* Terminal */
-    .terminal-visual {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        overflow: hidden;
-        box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px var(--accent-glow);
-    }
-
-    .terminal-chrome {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        padding: 0.75rem 1rem;
-        background: var(--bg-alt);
-        border-bottom: 1px solid var(--border);
-    }
-    .terminal-dots {
-        display: flex;
-        gap: 5px;
-    }
-    .terminal-dots span {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background: var(--border-light);
-    }
-    .terminal-dots span:first-child { background: #FF5F57; }
-    .terminal-dots span:nth-child(2) { background: #FEBC2E; }
-    .terminal-dots span:last-child { background: #28C840; }
-    .terminal-title {
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        color: var(--fg-muted);
-    }
-
-    .terminal-body {
-        padding: 1.25rem;
-        max-height: 440px;
-        overflow: hidden;
-    }
-    .terminal-body pre {
-        background: transparent;
-        border: none;
-        padding: 0;
-        margin: 0;
-        font-size: 0.75rem;
-        line-height: 1.65;
-        border-radius: 0;
-    }
-    .terminal-body code {
-        background: transparent;
-        padding: 0;
-        color: var(--fg-dim);
-        font-size: 0.75rem;
-    }
-
-    :global(.t-prompt) { color: var(--accent); font-weight: 700; }
-    :global(.t-cmd) { color: var(--fg); font-weight: 600; }
-    :global(.t-green) { color: var(--green); }
-    :global(.t-accent) { color: var(--accent); }
-    :global(.t-dim) { color: var(--fg-muted); }
-    :global(.t-cursor) { color: var(--accent); font-weight: 700; }
-
-    /* ═══ BENTO GRID ═══ */
-    .bento {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 1rem;
-        margin-bottom: 5rem;
-    }
-
-    .bento-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 1.5rem;
-        transition: all 0.3s;
-    }
-    .bento-card:hover {
-        border-color: var(--border-light);
-        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-    }
-
-    .bento-num {
+    .stat { display: flex; flex-direction: column; gap: 0.3rem; }
+    .stat__num {
         font-family: var(--font-display);
-        font-size: 2.2rem;
-        font-weight: 700;
-        display: block;
-        margin-bottom: 0.4rem;
+        font-weight: 800;
+        font-size: clamp(2.5rem, 6vw, 5rem);
         line-height: 1;
     }
-    .bento-num .plus {
-        color: var(--accent);
-        font-size: 1.4rem;
-    }
-    .bento-label {
-        font-size: 0.75rem;
-        font-weight: 600;
-        color: var(--fg-dim);
-        display: block;
-        margin-bottom: 0.3rem;
-    }
-    .bento-sub {
-        font-size: 0.7rem;
-        color: var(--fg-muted);
-        display: block;
+    .stat__label {
+        font-family: var(--font-mono);
+        font-size: 0.6rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--fog);
     }
 
-    /* ═══ FEATURED ═══ */
-    .featured { margin-bottom: 5rem; }
-    .section-header {
+    /* CVE List */
+    .s--cve { min-height: 80vh; }
+    .cvelist {
+        list-style: none;
+        border-top: 1px solid var(--hair);
+    }
+    .cvelist li {
+        border-bottom: 1px solid var(--hair);
+    }
+    .cvelist a {
         display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 1.5rem;
+        align-items: baseline;
+        gap: clamp(0.75rem, 2vw, 1.5rem);
+        padding: clamp(1.2rem, 3vh, 2rem) 0;
+        transition: background 0.2s, color 0.2s;
     }
-    .see-all {
-        font-size: 0.8rem;
-        color: var(--fg-muted);
-        font-weight: 500;
+    .cvelist a:hover {
+        background: var(--bone);
+        color: #000;
+        margin: 0 calc(var(--pad) * -1);
+        padding-left: var(--pad);
+        padding-right: var(--pad);
     }
-    .see-all:hover { color: var(--accent); }
+    .cvelist a:hover .outlined {
+        -webkit-text-stroke-color: #000;
+        text-shadow: none;
+        color: transparent;
+    }
+    .cvelist__id {
+        font-family: var(--font-body);
+        font-variation-settings: 'wdth' 125, 'wght' 700;
+        font-size: clamp(0.85rem, 0.7rem + 0.5vw, 1.1rem);
+        letter-spacing: -0.01em;
+        flex-shrink: 0;
+    }
+    .cvelist__title {
+        flex: 1;
+        font-size: 0.9rem;
+    }
+    .cvelist__meta {
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        color: var(--fog);
+        letter-spacing: 0.08em;
+        flex-shrink: 0;
+    }
 
-    .advisory-grid {
-        display: grid;
-        grid-template-columns: 1.2fr 1fr 1fr;
-        gap: 1rem;
-    }
-    .advisory-card {
+    /* Page links */
+    .s--nav-links { min-height: 60vh; }
+    .page-links {
         display: flex;
         flex-direction: column;
-        padding: 1.5rem;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        transition: all 0.3s;
+        gap: 0;
     }
-    .advisory-card:hover {
-        border-color: var(--border-light);
-        transform: translateY(-2px);
-        box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-    }
-    .advisory-card.primary {
-        border-color: rgba(255, 45, 70, 0.3);
-    }
-    .advisory-card.primary:hover {
-        box-shadow: 0 8px 32px rgba(255, 45, 70, 0.1);
-    }
-
-    .advisory-top {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        margin-bottom: 1rem;
-    }
-    .sev-badge {
-        font-size: 0.65rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        padding: 0.2rem 0.6rem;
-        border-radius: 6px;
-    }
-    .sev-badge.critical { background: var(--accent-dim); color: var(--accent); }
-    .sev-badge.high { background: var(--surface-hover); color: var(--fg-dim); }
-    .sev-score {
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        font-weight: 700;
-        color: var(--fg-dim);
-    }
-
-    .advisory-card h3 {
-        font-size: 1.05rem;
-        margin-bottom: 0.5rem;
-        line-height: 1.3;
-    }
-    .advisory-card p {
-        font-size: 0.82rem;
-        color: var(--fg-dim);
-        line-height: 1.5;
-        flex: 1;
-    }
-    .advisory-meta {
-        font-size: 0.7rem;
-        color: var(--fg-muted);
-        margin-top: 1rem;
-        font-family: var(--font-mono);
-    }
-
-    /* ═══ QUICKNAV ═══ */
-    .quicknav {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1rem;
-        margin-bottom: 2rem;
-    }
-    .qn-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 1.5rem;
-        transition: all 0.3s;
-        position: relative;
-    }
-    .qn-card:hover {
-        border-color: var(--border-light);
-        transform: translateY(-2px);
-        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-    }
-    .qn-card:hover .qn-arrow {
-        transform: translateX(4px);
-        color: var(--accent);
-    }
-    .qn-num {
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        color: var(--fg-muted);
+    .page-link {
+        font-size: clamp(1.4rem, 3vw, 2.6rem);
+        font-weight: 300;
+        letter-spacing: -0.01em;
+        padding: clamp(0.8rem, 2vh, 1.5rem) 0;
+        border-bottom: 1px solid var(--hair);
         display: block;
-        margin-bottom: 0.75rem;
+        transition: color 0.25s, padding-left 0.3s;
+        color: var(--fog);
     }
-    .qn-card h3 {
-        font-size: 1.1rem;
-        margin-bottom: 0.3rem;
-    }
-    .qn-card p {
-        font-size: 0.8rem;
-        color: var(--fg-dim);
-    }
-    .qn-arrow {
-        position: absolute;
-        top: 1.5rem;
-        right: 1.5rem;
-        font-size: 1.1rem;
-        color: var(--fg-muted);
-        transition: all 0.3s;
+    .page-link:first-child { border-top: 1px solid var(--hair); }
+    .page-link:hover {
+        color: var(--bone);
+        padding-left: 1rem;
     }
 
-    @media (max-width: 1024px) {
-        .hero { grid-template-columns: 1fr; min-height: auto; padding: 3rem 0; }
-        .hero-right { order: -1; }
-    }
-    @media (max-width: 768px) {
-        .bento { grid-template-columns: 1fr 1fr; }
-        .advisory-grid { grid-template-columns: 1fr; }
-        .quicknav { grid-template-columns: 1fr; }
-        .terminal-body { max-height: 320px; }
-    }
-    @media (max-width: 480px) {
-        .bento { grid-template-columns: 1fr; }
+    @media (max-width: 760px) {
+        .wrap--split .lede { margin-left: 0; }
+        .cvelist a { flex-wrap: wrap; }
+        .cvelist__meta { width: 100%; }
+        .stat-row { gap: 1.5rem; }
     }
 </style>

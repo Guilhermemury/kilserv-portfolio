@@ -4,46 +4,45 @@ import MainLayout from '../layouts/MainLayout.astro';
 
 <MainLayout title="Contact">
 
-    <section class="contact-hero reveal">
-        <span class="label">Get in Touch</span>
-        <h1>Let's talk<br/>security.</h1>
-        <p class="contact-sub">Have a security concern, research collaboration, or engagement inquiry? Send a message below.</p>
+    <section class="s s--hero">
+        <div class="wrap">
+            <p class="eyebrow" data-reveal>Get in Touch</p>
+            <h1 class="page-display" data-reveal>Let's talk<br/>security.</h1>
+            <p class="sub" data-reveal>Have a security concern, research collaboration, or engagement inquiry?</p>
+        </div>
     </section>
 
-    <section class="contact-grid reveal reveal-delay-1">
-        <form class="contact-form" id="contact-form">
-            <div class="field">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" placeholder="you@example.com" required />
-            </div>
+    <section class="s s--form">
+        <div class="wrap wrap--split">
+            <form class="contact-form" id="contact-form" data-reveal>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" required />
+                </div>
+                <div class="field">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="6" placeholder="What would you like to discuss?" required></textarea>
+                </div>
+                <button type="submit" class="pill accent" id="submit-btn">Send Message</button>
+                <div id="form-status" class="form-status"></div>
+            </form>
 
-            <div class="field">
-                <label for="message">Message</label>
-                <textarea id="message" name="message" rows="6" placeholder="What would you like to discuss?" required></textarea>
-            </div>
-
-            <button type="submit" class="submit-btn" id="submit-btn">
-                Send Message &rarr;
-            </button>
-
-            <div id="form-status" class="form-status"></div>
-        </form>
-
-        <div class="contact-info">
-            <div class="info-card">
-                <span class="label">Response Time</span>
-                <p>Usually within 48 hours</p>
-            </div>
-            <div class="info-card">
-                <span class="label">Responsible Disclosure</span>
-                <p>For vulnerability reports, please include technical details and PoC if available.</p>
-            </div>
-            <div class="info-card">
-                <span class="label">Elsewhere</span>
-                <div class="info-links">
-                    <a href="https://github.com/Guilhermemury" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
-                    <a href="https://x.com/kilserv" target="_blank" rel="noopener noreferrer">X / Twitter &nearr;</a>
-                    <a href="https://www.linkedin.com/in/guilhermemury" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+            <div class="sidebar" data-reveal>
+                <div class="sidebar__row">
+                    <span class="sidebar__label">Response Time</span>
+                    <span class="sidebar__val">Usually within 48 hours</span>
+                </div>
+                <div class="sidebar__row">
+                    <span class="sidebar__label">Disclosure</span>
+                    <span class="sidebar__val">For vulnerability reports, include technical details and PoC if available.</span>
+                </div>
+                <div class="sidebar__row">
+                    <span class="sidebar__label">Elsewhere</span>
+                    <div class="sidebar__links">
+                        <a href="https://github.com/Guilhermemury" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        <a href="https://x.com/kilserv" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+                        <a href="https://www.linkedin.com/in/guilhermemury" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -91,106 +90,78 @@ import MainLayout from '../layouts/MainLayout.astro';
 </script>
 
 <style>
-    .contact-hero { padding: 4rem 0 3rem; }
-    .contact-hero h1 { margin-top: 1rem; margin-bottom: 1rem; }
-    .contact-sub { color: var(--fg-dim); font-size: 1rem; max-width: 480px; }
+    .s {
+        display: flex; align-items: center;
+        padding-block: clamp(4rem, 10vh, 8rem);
+        position: relative; z-index: 2;
+    }
+    .s--hero { min-height: 40vh; align-items: flex-end; }
+    .s--form { align-items: flex-start; }
 
-    .contact-grid {
-        display: grid;
-        grid-template-columns: 1.5fr 1fr;
-        gap: 3rem;
-        align-items: start;
+    .wrap { width: var(--col); margin-inline: auto; }
+
+    .page-display {
+        font-family: var(--font-body);
+        font-variation-settings: 'wdth' 125, 'wght' 800;
+        font-size: clamp(2rem, 5vw, 4rem);
+        line-height: 1.08; letter-spacing: -0.02em;
+        margin-bottom: 0.5rem;
+    }
+    .sub { color: var(--fog); font-size: 0.9rem; }
+
+    .wrap--split {
+        display: grid; grid-template-columns: 1.4fr 1fr;
+        gap: clamp(2rem, 5vw, 5rem); align-items: start;
     }
 
+    /* Form */
     .field { margin-bottom: 1.5rem; }
     .field label {
         display: block;
-        font-size: 0.75rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--fg-dim);
-        margin-bottom: 0.5rem;
+        font-family: var(--font-mono); font-size: 0.6rem;
+        letter-spacing: 0.18em; text-transform: uppercase;
+        color: var(--fog); margin-bottom: 0.5rem;
     }
-
     input, textarea {
-        width: 100%;
-        padding: 0.9rem 1rem;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        color: var(--fg);
-        font-family: var(--font-body);
-        font-size: 0.95rem;
-        border-radius: var(--radius-sm);
-        outline: none;
-        transition: border-color 0.2s, box-shadow 0.2s;
+        width: 100%; padding: 0.9rem 1rem;
+        background: transparent;
+        border: 1px solid var(--hair);
+        color: var(--bone);
+        font-family: var(--font-body); font-size: 0.9rem;
+        outline: none; transition: border-color 0.25s;
     }
-    input:focus, textarea:focus {
-        border-color: var(--accent);
-        box-shadow: 0 0 0 2px var(--accent-dim);
-    }
-    input::placeholder, textarea::placeholder {
-        color: var(--fg-muted);
-    }
+    input:focus, textarea:focus { border-color: var(--tint); }
+    input::placeholder, textarea::placeholder { color: var(--fog); opacity: 0.4; }
     textarea { resize: vertical; min-height: 120px; }
 
-    .submit-btn {
-        width: 100%;
-        padding: 1rem;
-        background: var(--accent);
-        color: white;
-        border: 1px solid var(--accent);
-        font-family: var(--font-body);
-        font-size: 0.9rem;
-        font-weight: 600;
-        cursor: pointer;
-        border-radius: var(--radius-sm);
-        transition: all 0.3s;
-    }
-    .submit-btn:hover:not(:disabled) {
-        background: #E0203A;
-        border-color: #E0203A;
-        box-shadow: 0 0 20px var(--accent-glow);
-    }
-    .submit-btn:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
-    }
+    button[type="submit"] { width: 100%; cursor: pointer; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    .form-status { margin-top: 1rem; font-size: 0.85rem; }
-    .status-ok { color: var(--green); }
-    .status-err { color: var(--accent); }
+    .form-status { margin-top: 1rem; font-size: 0.78rem; font-family: var(--font-mono); }
+    .status-ok { color: #4ade80; }
+    .status-err { color: var(--tint); }
 
-    .contact-info {
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
+    /* Sidebar */
+    .sidebar { border-top: 1px solid var(--hair); }
+    .sidebar__row {
+        padding: 1.2rem 0; border-bottom: 1px solid var(--hair);
     }
-    .info-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 1.25rem;
+    .sidebar__label {
+        display: block;
+        font-family: var(--font-mono); font-size: 0.6rem;
+        letter-spacing: 0.18em; text-transform: uppercase;
+        color: var(--fog); margin-bottom: 0.4rem;
     }
-    .info-card p {
-        font-size: 0.85rem;
-        color: var(--fg-dim);
-        margin-top: 0.5rem;
+    .sidebar__val { font-size: 0.82rem; color: var(--bone); line-height: 1.5; }
+    .sidebar__links {
+        display: flex; flex-direction: column; gap: 0.3rem;
     }
-    .info-links {
-        display: flex;
-        flex-direction: column;
-        gap: 0.4rem;
-        margin-top: 0.5rem;
+    .sidebar__links a {
+        font-size: 0.82rem; color: var(--fog); transition: color 0.25s;
     }
-    .info-links a {
-        font-size: 0.85rem;
-        color: var(--fg-dim);
-        width: fit-content;
-    }
-    .info-links a:hover { color: var(--accent); }
+    .sidebar__links a:hover { color: var(--bone); }
 
-    @media (max-width: 768px) {
-        .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    @media (max-width: 760px) {
+        .wrap--split { grid-template-columns: 1fr; }
     }
 </style>
