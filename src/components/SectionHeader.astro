@@ -7,7 +7,7 @@ const { title, label } = Astro.props;
 ---
 
 <div class="section-header">
-  {label && <span class="section-label">{label}</span>}
+  {label && <span class="label">{label}</span>}
   <h2>{title}</h2>
 </div>
 
@@ -15,16 +15,6 @@ const { title, label } = Astro.props;
   .section-header {
     margin-top: 4rem;
     margin-bottom: 2rem;
-  }
-  .section-label {
-    display: block;
-    font-family: var(--font-body);
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--fg-dim);
-    margin-bottom: 0.75rem;
   }
   h2 {
     font-family: var(--font-display);

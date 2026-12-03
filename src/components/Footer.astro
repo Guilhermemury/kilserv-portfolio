@@ -1,21 +1,24 @@
-<footer>
-    <div class="footer-top">
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+    <div class="footer-inner">
         <div class="footer-brand">
-            <span class="footer-logo">Kilserv</span>
-            <p class="footer-tagline">Security Research &<br/>Offensive Engineering</p>
+            <span class="footer-logo"><span class="mark">//</span> Kilserv</span>
+            <p>Security Researcher &amp; Red Team Operator</p>
         </div>
 
-        <div class="footer-col">
-            <span class="footer-heading">Navigate</span>
-            <a href="/">Home</a>
+        <div class="footer-links">
+            <span class="footer-label">Navigate</span>
             <a href="/about">About</a>
             <a href="/research">Research</a>
             <a href="/achievements">Work</a>
             <a href="/contact">Contact</a>
         </div>
 
-        <div class="footer-col">
-            <span class="footer-heading">Connect</span>
+        <div class="footer-links">
+            <span class="footer-label">Connect</span>
             <a href="https://github.com/Guilhermemury" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href="https://x.com/kilserv" target="_blank" rel="noopener noreferrer">X / Twitter</a>
             <a href="https://www.linkedin.com/in/guilhermemury" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -24,85 +27,67 @@
     </div>
 
     <div class="footer-bottom">
-        <span>&copy; {new Date().getFullYear()} Guilherme Mury</span>
-        <span class="footer-sep">&middot;</span>
-        <span>Based in Brazil, operating globally</span>
+        <span>&copy; {year} Kilserv. All rights reserved.</span>
     </div>
 </footer>
 
 <style>
-    footer {
-        margin-top: 6rem;
-        padding-top: 3rem;
+    .footer {
         border-top: 1px solid var(--border);
+        margin-top: 5rem;
+        padding: 3rem 0 2rem;
     }
 
-    .footer-top {
+    .footer-inner {
         display: grid;
-        grid-template-columns: 2fr 1fr 1fr;
+        grid-template-columns: 1.5fr 1fr 1fr;
         gap: 3rem;
-        margin-bottom: 3rem;
+    }
+
+    .footer-brand p {
+        font-size: 0.8rem;
+        color: var(--fg-muted);
+        margin-top: 0.5rem;
     }
 
     .footer-logo {
         font-family: var(--font-display);
-        font-size: 1.3rem;
+        font-size: 1rem;
         font-weight: 700;
-        color: var(--fg);
+    }
+    .footer-logo .mark { color: var(--accent); }
+
+    .footer-label {
+        font-size: 0.65rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--fg-muted);
         display: block;
         margin-bottom: 0.75rem;
     }
 
-    .footer-tagline {
-        font-size: 0.85rem;
-        color: var(--fg-dim);
-        line-height: 1.5;
-    }
-
-    .footer-heading {
-        display: block;
-        font-size: 0.75rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: var(--fg);
-        margin-bottom: 1rem;
-    }
-
-    .footer-col {
+    .footer-links {
         display: flex;
         flex-direction: column;
-        gap: 0.5rem;
+        gap: 0.4rem;
     }
-
-    .footer-col a {
+    .footer-links a {
         font-size: 0.85rem;
         color: var(--fg-dim);
-        transition: color 0.2s;
+        width: fit-content;
     }
-
-    .footer-col a:hover {
-        color: var(--fg);
-    }
+    .footer-links a:hover { color: var(--fg); }
 
     .footer-bottom {
-        padding: 1.5rem 0;
-        border-top: 1px solid var(--border-light);
-        font-size: 0.8rem;
+        margin-top: 3rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.75rem;
         color: var(--fg-muted);
-        display: flex;
-        gap: 0.5rem;
-        flex-wrap: wrap;
     }
 
-    .footer-sep {
-        color: var(--border);
-    }
-
-    @media (max-width: 600px) {
-        .footer-top {
-            grid-template-columns: 1fr;
-            gap: 2rem;
-        }
+    @media (max-width: 768px) {
+        .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
     }
 </style>

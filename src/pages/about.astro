@@ -27,17 +27,17 @@ import MainLayout from '../layouts/MainLayout.astro';
         </div>
 
         <div class="intro-meta">
-            <div class="meta-item">
+            <div class="meta-card">
                 <span class="label">Location</span>
-                <span>Brazil</span>
+                <span class="meta-val">Brazil</span>
             </div>
-            <div class="meta-item">
+            <div class="meta-card">
                 <span class="label">Focus</span>
-                <span>Offensive Security</span>
+                <span class="meta-val">Offensive Security</span>
             </div>
-            <div class="meta-item">
+            <div class="meta-card">
                 <span class="label">Experience</span>
-                <span>Web, API, Cloud, Legacy</span>
+                <span class="meta-val">Web, API, Cloud, Legacy</span>
             </div>
         </div>
     </section>
@@ -136,58 +136,66 @@ import MainLayout from '../layouts/MainLayout.astro';
     .about-intro {
         display: grid;
         grid-template-columns: 2fr 1fr;
-        gap: 4rem;
+        gap: 3rem;
         align-items: start;
     }
     .lead {
         font-size: 1.15rem;
         line-height: 1.7;
         margin-bottom: 1.5rem;
+        color: var(--fg);
     }
     .lead strong {
-        color: var(--fg);
+        color: var(--accent);
     }
     .intro-text p {
         color: var(--fg-dim);
         margin-bottom: 1rem;
     }
+
     .intro-meta {
         display: flex;
         flex-direction: column;
-        gap: 1.5rem;
-        padding-top: 0.5rem;
+        gap: 1rem;
     }
-    .meta-item {
+    .meta-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 1rem 1.25rem;
         display: flex;
         flex-direction: column;
-        gap: 0.3rem;
+        gap: 0.35rem;
     }
-    .meta-item span:last-child {
+    .meta-val {
         font-size: 0.95rem;
-        font-weight: 500;
+        font-weight: 600;
+        color: var(--fg);
     }
 
     /* Methodology */
-    .methodology h2 {
-        margin-top: 0.5rem;
-    }
+    .methodology h2 { margin-top: 0.5rem; }
     .method-grid {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        gap: 2rem;
+        gap: 1rem;
         margin-top: 2rem;
     }
     .method-card {
-        padding: 1.5rem 0;
-        border-top: 2px solid var(--border);
-        transition: border-color 0.3s;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        transition: all 0.3s;
     }
     .method-card:hover {
-        border-top-color: var(--fg);
+        border-color: var(--border-light);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 32px rgba(0,0,0,0.3);
     }
     .method-num {
-        font-family: var(--font-display);
-        font-size: 2rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
         font-weight: 700;
         color: var(--fg-muted);
         display: block;
@@ -195,13 +203,13 @@ import MainLayout from '../layouts/MainLayout.astro';
     }
     .method-card h3 {
         font-family: var(--font-display);
-        font-size: 1.1rem;
-        margin-bottom: 0.75rem;
+        font-size: 1.05rem;
+        margin-bottom: 0.6rem;
     }
     .method-card p {
-        font-size: 0.85rem;
+        font-size: 0.82rem;
         color: var(--fg-dim);
-        line-height: 1.5;
+        line-height: 1.55;
     }
 
     /* Skills */
@@ -209,51 +217,62 @@ import MainLayout from '../layouts/MainLayout.astro';
     .skills-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 2.5rem;
+        gap: 1.5rem;
         margin-top: 2rem;
     }
+    .skill-group {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+    }
     .skill-group h3 {
-        font-size: 0.95rem;
+        font-size: 0.9rem;
         margin-bottom: 0.75rem;
+        color: var(--fg);
     }
     .skill-tags {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.5rem;
+        gap: 0.4rem;
     }
     .skill-tags span {
-        font-size: 0.8rem;
-        padding: 0.35rem 0.8rem;
+        font-size: 0.75rem;
+        padding: 0.3rem 0.7rem;
         background: var(--bg-alt);
+        border: 1px solid var(--border);
         border-radius: 100px;
         color: var(--fg-dim);
         font-weight: 500;
-        transition: all 0.2s;
+        transition: all 0.25s;
     }
     .skill-tags span:hover {
-        background: var(--fg);
-        color: var(--bg);
+        background: var(--accent-dim);
+        border-color: var(--accent);
+        color: var(--accent);
     }
 
     /* Connect */
     .connect { margin-bottom: 2rem; }
     .social-links {
         display: flex;
-        gap: 2rem;
+        gap: 1rem;
         margin-top: 1rem;
         flex-wrap: wrap;
     }
     .social-links a {
-        font-size: 0.95rem;
+        font-size: 0.85rem;
         font-weight: 500;
-        color: var(--fg);
-        padding-bottom: 2px;
-        border-bottom: 1px solid var(--border);
-        transition: all 0.2s;
+        color: var(--fg-dim);
+        padding: 0.5rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        transition: all 0.25s;
     }
     .social-links a:hover {
-        color: var(--accent);
-        border-color: var(--accent);
+        color: var(--fg);
+        border-color: var(--border-light);
+        background: var(--surface-hover);
     }
 
     @media (max-width: 768px) {

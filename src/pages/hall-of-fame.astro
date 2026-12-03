@@ -85,9 +85,18 @@ const stats = {
     </section>
 
     <section class="stats-bar reveal reveal-delay-1">
-        <div class="stat"><span class="stat-num">{stats.cves}</span><span class="stat-lbl">CVEs</span></div>
-        <div class="stat"><span class="stat-num">{stats.products}</span><span class="stat-lbl">Products</span></div>
-        <div class="stat"><span class="stat-num">{stats.recognitions > 0 ? stats.recognitions : '—'}</span><span class="stat-lbl">Recognitions</span></div>
+        <div class="stat-card">
+            <span class="stat-num">{stats.cves}</span>
+            <span class="stat-lbl">CVEs</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-num">{stats.products}</span>
+            <span class="stat-lbl">Products</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-num">{stats.recognitions > 0 ? stats.recognitions : '—'}</span>
+            <span class="stat-lbl">Recognitions</span>
+        </div>
     </section>
 
     <div class="divider"></div>
@@ -142,23 +151,31 @@ const stats = {
     .page-sub { color: var(--fg-dim); font-size: 1rem; }
 
     .stats-bar {
-        display: flex;
-        gap: 3rem;
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
     }
-    .stats-bar .stat { display: flex; flex-direction: column; gap: 0.2rem; }
+    .stat-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+    }
     .stat-num {
         font-family: var(--font-display);
-        font-size: 2.5rem;
+        font-size: 2.2rem;
         font-weight: 700;
         line-height: 1;
     }
     .stat-lbl {
-        font-size: 0.75rem;
+        font-size: 0.7rem;
         font-weight: 600;
         text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--fg-dim);
+        letter-spacing: 0.1em;
+        color: var(--fg-muted);
     }
 
     h2 { margin-top: 0.5rem; }
@@ -168,22 +185,20 @@ const stats = {
     .cve-row, .rec-row {
         display: flex;
         gap: 2rem;
-        padding: 1rem 0;
-        border-bottom: 1px solid var(--border-light);
+        padding: 1rem;
+        border-bottom: 1px solid var(--border);
         align-items: baseline;
         transition: background 0.2s;
+        border-radius: var(--radius-sm);
     }
     .cve-row:hover, .rec-row:hover {
         background: var(--surface-hover);
-        margin: 0 -1rem;
-        padding-left: 1rem;
-        padding-right: 1rem;
     }
 
     .cve-year, .rec-year {
-        font-family: var(--font-display);
-        font-weight: 700;
-        font-size: 0.9rem;
+        font-family: var(--font-mono);
+        font-weight: 500;
+        font-size: 0.8rem;
         color: var(--fg-muted);
         min-width: 3.5rem;
     }
@@ -195,7 +210,7 @@ const stats = {
     }
 
     .cve-id { font-weight: 700; font-size: 0.95rem; }
-    .cve-id a { border-bottom: 1px solid var(--border); }
+    .cve-id a { border-bottom: 1px solid var(--border-light); }
     .cve-id a:hover { color: var(--accent); border-color: var(--accent); }
     .cve-detail { font-size: 0.8rem; color: var(--fg-dim); }
 
@@ -203,6 +218,7 @@ const stats = {
     .rec-detail { font-size: 0.8rem; color: var(--fg-dim); }
 
     @media (max-width: 768px) {
+        .stats-bar { grid-template-columns: 1fr; }
         .cve-row, .rec-row { flex-direction: column; gap: 0.3rem; }
     }
 </style>

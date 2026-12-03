@@ -56,11 +56,23 @@ const stats = {
     </section>
 
     <!-- Stats -->
-    <section class="stats-bar reveal reveal-delay-1">
-        <div class="stat"><span class="stat-num">{stats.cves}</span><span class="stat-lbl">CVEs</span></div>
-        <div class="stat"><span class="stat-num">{stats.bounties}</span><span class="stat-lbl">Bounties</span></div>
-        <div class="stat"><span class="stat-num">{stats.certs}</span><span class="stat-lbl">Certs</span></div>
-        <div class="stat"><span class="stat-num">{stats.products}</span><span class="stat-lbl">Products</span></div>
+    <section class="stats-grid reveal reveal-delay-1">
+        <div class="stat-card">
+            <span class="stat-num">{stats.cves}</span>
+            <span class="stat-lbl">CVEs Published</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-num">{stats.bounties}</span>
+            <span class="stat-lbl">Bug Bounties</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-num">{stats.certs}</span>
+            <span class="stat-lbl">Certifications</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-num">{stats.products}</span>
+            <span class="stat-lbl">Products Affected</span>
+        </div>
     </section>
 
     <div class="divider"></div>
@@ -134,7 +146,7 @@ const stats = {
                     <span class="cert-year">{cert.year}</span>
                     <div class="cert-info">
                         <span class="cert-name">{cert.name}</span>
-                        <span class="cert-org">{cert.org} &middot; {cert.id}</span>
+                        <span class="cert-org">{cert.org} &middot; <span class="cert-id-mono">{cert.id}</span></span>
                     </div>
                 </div>
             ))}
@@ -147,21 +159,34 @@ const stats = {
     .page-hero { padding: 4rem 0 3rem; }
     .page-hero h1 { margin-top: 1rem; }
 
-    /* Stats bar */
-    .stats-bar {
-        display: flex;
-        gap: 3rem;
-        flex-wrap: wrap;
+    /* Stats grid */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
     }
-    .stats-bar .stat { display: flex; flex-direction: column; gap: 0.2rem; }
+    .stat-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        transition: all 0.3s;
+    }
+    .stat-card:hover {
+        border-color: var(--border-light);
+        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
     .stat-num {
         font-family: var(--font-display);
-        font-size: 2.5rem;
+        font-size: 2.2rem;
         font-weight: 700;
         line-height: 1;
     }
     .stat-lbl {
-        font-size: 0.75rem;
+        font-size: 0.7rem;
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.08em;
@@ -174,51 +199,49 @@ const stats = {
         display: grid;
         grid-template-columns: 1.5fr 2fr 0.8fr;
         gap: 2rem;
-        padding: 1.25rem 0;
-        border-bottom: 1px solid var(--border-light);
+        padding: 1.25rem;
+        border-bottom: 1px solid var(--border);
         align-items: start;
+        border-radius: var(--radius-sm);
         transition: background 0.2s;
     }
     .cve-item:hover {
-        background: var(--surface-hover);
-        margin: 0 -1rem;
-        padding-left: 1rem;
-        padding-right: 1rem;
+        background: var(--surface);
     }
     .cve-id-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.25rem; }
     .cve-id { font-weight: 700; font-size: 0.95rem; }
-    .cve-id a { border-bottom: 1px solid var(--border); }
+    .cve-id a { border-bottom: 1px solid var(--border-light); }
     .cve-id a:hover { color: var(--accent); border-color: var(--accent); }
     .severity-badge {
-        font-size: 0.65rem;
-        font-weight: 600;
+        font-size: 0.6rem;
+        font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.05em;
+        letter-spacing: 0.06em;
         padding: 0.15rem 0.5rem;
-        border-radius: 2px;
+        border-radius: 6px;
     }
-    .severity-badge.critical { background: var(--accent); color: white; }
-    .severity-badge.high { background: var(--fg); color: var(--bg); }
-    .severity-badge.medium { background: var(--fg-dim); color: white; }
+    .severity-badge.critical { background: var(--accent-dim); color: var(--accent); }
+    .severity-badge.high { background: var(--surface-hover); color: var(--fg-dim); }
+    .severity-badge.medium { background: var(--surface-hover); color: var(--fg-muted); }
     .cve-product { font-size: 0.8rem; color: var(--fg-dim); }
     .cve-product.blur { filter: blur(4px); user-select: none; }
     .cve-type { font-size: 0.85rem; color: var(--fg); display: block; margin-bottom: 0.2rem; }
-    .cve-cwe { font-size: 0.75rem; color: var(--fg-muted); font-family: var(--font-mono); }
+    .cve-cwe { font-size: 0.72rem; color: var(--fg-muted); font-family: var(--font-mono); }
     .cve-right { text-align: right; }
     .cve-cvss { font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 0.2rem; }
-    .cve-status { font-size: 0.75rem; color: var(--fg-dim); }
+    .cve-status { font-size: 0.72rem; color: var(--fg-dim); }
 
     /* Bounty */
     .bounty-grid {
         display: grid;
         grid-template-columns: 1fr 0.6fr 1.4fr;
-        gap: 1.5rem;
+        gap: 1rem;
         margin-top: 1.5rem;
     }
     .bounty-card {
         padding: 1.5rem;
-        border: 1px solid var(--border-light);
-        border-radius: 2px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
         background: var(--surface);
     }
     .bounty-num {
@@ -230,15 +253,17 @@ const stats = {
     }
     .tag-group { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
     .tag {
-        font-size: 0.75rem;
-        padding: 0.3rem 0.7rem;
+        font-size: 0.72rem;
+        padding: 0.25rem 0.65rem;
         background: var(--bg-alt);
+        border: 1px solid var(--border);
         border-radius: 100px;
         font-weight: 500;
+        color: var(--fg-dim);
     }
-    .tag.muted { color: var(--fg-dim); }
+    .tag.muted { color: var(--fg-muted); }
     .bounty-note {
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         color: var(--fg-muted);
         font-style: italic;
         margin-top: 1rem;
@@ -249,25 +274,35 @@ const stats = {
     .cert-item {
         display: flex;
         gap: 2rem;
-        padding: 1rem 0;
-        border-bottom: 1px solid var(--border-light);
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid var(--border);
         align-items: baseline;
+        border-radius: var(--radius-sm);
+        transition: background 0.2s;
+    }
+    .cert-item:hover {
+        background: var(--surface);
     }
     .cert-year {
-        font-family: var(--font-display);
+        font-family: var(--font-mono);
         font-weight: 700;
-        font-size: 0.9rem;
+        font-size: 0.8rem;
         color: var(--fg-muted);
         min-width: 3.5rem;
     }
     .cert-info { display: flex; flex-direction: column; gap: 0.2rem; }
     .cert-name { font-weight: 600; font-size: 0.9rem; }
-    .cert-org { font-size: 0.8rem; color: var(--fg-dim); }
+    .cert-org { font-size: 0.78rem; color: var(--fg-dim); }
+    .cert-id-mono { font-family: var(--font-mono); font-size: 0.72rem; }
 
     @media (max-width: 768px) {
+        .stats-grid { grid-template-columns: 1fr 1fr; }
         .cve-item { grid-template-columns: 1fr; gap: 0.5rem; }
         .cve-right { text-align: left; }
         .bounty-grid { grid-template-columns: 1fr; }
         .cert-item { flex-direction: column; gap: 0.3rem; }
+    }
+    @media (max-width: 480px) {
+        .stats-grid { grid-template-columns: 1fr; }
     }
 </style>

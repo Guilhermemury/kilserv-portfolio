@@ -55,15 +55,16 @@ const certifications = [
         <p class="page-sub">{certifications.length} professional security certifications.</p>
     </section>
 
-    <section class="cert-list reveal reveal-delay-1">
+    <section class="cert-grid reveal reveal-delay-1">
         {certifications.map(cert => (
-            <div class="cert-item">
-                <span class="cert-year">{cert.year}</span>
-                <div class="cert-info">
-                    <span class="cert-name">{cert.name}</span>
-                    <span class="cert-meta">{cert.org} &middot; <span class="cert-id">{cert.id}</span></span>
-                    <span class="cert-note">{cert.note}</span>
+            <div class="cert-card">
+                <div class="cert-top">
+                    <span class="cert-year">{cert.year}</span>
+                    <span class="cert-org">{cert.org}</span>
                 </div>
+                <span class="cert-name">{cert.name}</span>
+                <span class="cert-note">{cert.note}</span>
+                <span class="cert-id">{cert.id}</span>
             </div>
         ))}
     </section>
@@ -75,54 +76,63 @@ const certifications = [
     .page-hero h1 { margin-top: 1rem; margin-bottom: 0.75rem; }
     .page-sub { color: var(--fg-dim); font-size: 1rem; }
 
-    .cert-list { margin-top: 1rem; }
-
-    .cert-item {
-        display: flex;
-        gap: 2rem;
-        padding: 1.25rem 0;
-        border-bottom: 1px solid var(--border-light);
-        align-items: baseline;
-        transition: background 0.2s;
-    }
-    .cert-item:hover {
-        background: var(--surface-hover);
-        margin: 0 -1rem;
-        padding-left: 1rem;
-        padding-right: 1rem;
+    .cert-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
     }
 
-    .cert-year {
-        font-family: var(--font-display);
-        font-weight: 700;
-        font-size: 0.9rem;
-        color: var(--fg-muted);
-        min-width: 3.5rem;
-    }
-
-    .cert-info {
+    .cert-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
         display: flex;
         flex-direction: column;
-        gap: 0.25rem;
+        gap: 0.4rem;
+        transition: all 0.3s;
     }
+    .cert-card:hover {
+        border-color: var(--border-light);
+        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    .cert-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.25rem;
+    }
+    .cert-year {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--accent);
+        font-weight: 600;
+    }
+    .cert-org {
+        font-size: 0.7rem;
+        color: var(--fg-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-weight: 600;
+    }
+
     .cert-name {
         font-weight: 600;
         font-size: 0.95rem;
     }
-    .cert-meta {
+    .cert-note {
         font-size: 0.8rem;
         color: var(--fg-dim);
     }
     .cert-id {
         font-family: var(--font-mono);
-        font-size: 0.75rem;
-    }
-    .cert-note {
-        font-size: 0.8rem;
+        font-size: 0.7rem;
         color: var(--fg-muted);
+        margin-top: 0.25rem;
     }
 
     @media (max-width: 768px) {
-        .cert-item { flex-direction: column; gap: 0.3rem; }
+        .cert-grid { grid-template-columns: 1fr; }
     }
 </style>

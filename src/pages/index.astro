@@ -4,68 +4,120 @@ import MainLayout from '../layouts/MainLayout.astro';
 
 <MainLayout title="Home">
 
-    <!-- Hero -->
+    <!-- Hero Split -->
     <section class="hero reveal">
-        <div class="hero-label">Security Researcher & Red Team Operator</div>
-        <h1 class="hero-title">
-            Finding the<br/>
-            <em>unreachable</em><br/>
-            vulnerabilities.
-        </h1>
-        <p class="hero-sub">
-            Manual code review, offensive engineering, and high-impact vulnerability
-            disclosure across enterprise software. Multiple CVEs. Multiple bounties.
-        </p>
-        <div class="hero-actions">
-            <a href="/research" class="pill accent">View Research &rarr;</a>
-            <a href="/achievements" class="pill">See Achievements</a>
+        <div class="hero-left">
+            <div class="hero-badge">
+                <span class="dot"></span> Available for engagements
+            </div>
+            <h1 class="hero-title">
+                Offensive Security<br/>
+                <span class="accent">Researcher</span> &<br/>
+                Red Team Operator.
+            </h1>
+            <p class="hero-sub">
+                Manual code review, exploit development, and high-impact vulnerability
+                disclosure across enterprise software.
+            </p>
+            <div class="hero-actions">
+                <a href="/research" class="pill accent">View Research &rarr;</a>
+                <a href="/achievements" class="pill">See Achievements</a>
+            </div>
+        </div>
+
+        <div class="hero-right reveal-delay-2">
+            <div class="terminal-visual">
+                <div class="terminal-chrome">
+                    <div class="terminal-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <span class="terminal-title">kilserv@kali ~ /pentest</span>
+                </div>
+                <div class="terminal-body" id="terminal-body">
+                    <pre><code><span class="t-prompt">$</span> <span class="t-cmd">nmap</span> -sV -sC 10.10.14.x
+<span class="t-dim">Starting Nmap 7.94 ( https://nmap.org )</span>
+
+<span class="t-green">PORT     STATE SERVICE  VERSION</span>
+22/tcp   open  ssh      OpenSSH 8.9
+80/tcp   open  http     Apache 2.4.52
+443/tcp  open  https    nginx 1.18
+8080/tcp open  http     Jetty 9.4.x
+
+<span class="t-prompt">$</span> <span class="t-cmd">sqlmap</span> -u "https://target/api/v1/users?id=1"
+<span class="t-dim">[*] testing connection to the target URL</span>
+<span class="t-green">[+] parameter 'id' is vulnerable</span>
+<span class="t-green">[+] back-end DBMS: PostgreSQL</span>
+
+<span class="t-prompt">$</span> <span class="t-cmd">curl</span> -s https://target/admin/config
+<span class="t-accent">{</span>
+  <span class="t-green">"db_password"</span>: <span class="t-accent">"[REDACTED]"</span>,
+  <span class="t-green">"api_key"</span>:     <span class="t-accent">"[REDACTED]"</span>,
+  <span class="t-green">"jwt_secret"</span>:  <span class="t-accent">"[REDACTED]"</span>
+<span class="t-accent">}</span>
+
+<span class="t-prompt">$</span> <span class="t-cursor">_</span></code></pre>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- Stats ribbon -->
-    <section class="stats reveal reveal-delay-2">
-        <div class="stat">
-            <span class="stat-number">7</span>
-            <span class="stat-label">CVEs Published</span>
+    <!-- Bento Stats -->
+    <section class="bento reveal reveal-delay-1">
+        <div class="bento-card stat-card">
+            <span class="bento-num">7</span>
+            <span class="bento-label">CVEs Published</span>
+            <span class="bento-sub">SuiteCRM, ChurchCRM, Senior WMS</span>
         </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-            <span class="stat-number">$2,600+</span>
-            <span class="stat-label">Bug Bounties</span>
+        <div class="bento-card stat-card">
+            <span class="bento-num">$2.6k<span class="plus">+</span></span>
+            <span class="bento-label">Bug Bounties</span>
+            <span class="bento-sub">HackerOne, Intigriti, YesWeHack</span>
         </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-            <span class="stat-number">6</span>
-            <span class="stat-label">Certifications</span>
+        <div class="bento-card stat-card">
+            <span class="bento-num">6</span>
+            <span class="bento-label">Certifications</span>
+            <span class="bento-sub">CPENT, eWPTX, DCPT, CAPen, CRTA</span>
         </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-            <span class="stat-number">3</span>
-            <span class="stat-label">Platforms</span>
+        <div class="bento-card stat-card">
+            <span class="bento-num">3</span>
+            <span class="bento-label">Products Affected</span>
+            <span class="bento-sub">Enterprise & open-source</span>
         </div>
     </section>
 
     <!-- Featured Advisory -->
-    <section class="featured reveal reveal-delay-3">
-        <span class="label">Latest Advisory</span>
+    <section class="featured reveal reveal-delay-2">
+        <div class="section-header">
+            <span class="label">Latest Advisory</span>
+            <a href="/cves" class="see-all">View all CVEs &rarr;</a>
+        </div>
 
         <div class="advisory-grid">
             <a href="/cves" class="advisory-card primary">
-                <div class="advisory-badge">Critical &middot; 9.8</div>
+                <div class="advisory-top">
+                    <span class="sev-badge critical">Critical</span>
+                    <span class="sev-score">9.8</span>
+                </div>
                 <h3>4 Vulnerabilities in Senior WMS</h3>
                 <p>Pre-auth RCE chain via hardcoded credentials + arbitrary SQL to OS command execution. Vendor confirmed & patched.</p>
                 <span class="advisory-meta">CVE Pending &middot; Oct 2026</span>
             </a>
 
             <a href="/research/breaking-suitecrm-authentication-layer-double-cve" class="advisory-card">
-                <div class="advisory-badge high">High &middot; 8.8</div>
+                <div class="advisory-top">
+                    <span class="sev-badge high">High</span>
+                    <span class="sev-score">8.8</span>
+                </div>
                 <h3>Double Kill in SuiteCRM</h3>
-                <p>Authentication bypass via LDAP injection chained with SQL injection resulting in unauthenticated RCE.</p>
+                <p>Auth bypass via LDAP injection chained with SQL injection for unauthenticated RCE.</p>
                 <span class="advisory-meta">CVE-2026-33288 & CVE-2026-33289</span>
             </a>
 
             <a href="/research/churchcrm-sqli-cve-2025-67877" class="advisory-card">
-                <div class="advisory-badge high">High &middot; 7.4</div>
+                <div class="advisory-top">
+                    <span class="sev-badge high">High</span>
+                    <span class="sev-score">7.4</span>
+                </div>
                 <h3>Unauthenticated SQLi in ChurchCRM</h3>
                 <p>Discovered via manual code review. Full database compromise.</p>
                 <span class="advisory-meta">CVE-2025-67877</span>
@@ -74,227 +126,349 @@ import MainLayout from '../layouts/MainLayout.astro';
     </section>
 
     <!-- Quick nav -->
-    <section class="quicknav reveal reveal-delay-4">
-        <a href="/about" class="quicknav-item">
-            <span class="quicknav-num">01</span>
-            <div>
-                <h3>About</h3>
-                <p>Profile, methodology & certifications</p>
-            </div>
-            <span class="quicknav-arrow">&rarr;</span>
+    <section class="quicknav reveal reveal-delay-3">
+        <a href="/about" class="qn-card">
+            <span class="qn-num">01</span>
+            <h3>About</h3>
+            <p>Profile, methodology & certifications</p>
+            <span class="qn-arrow">&rarr;</span>
         </a>
-        <a href="/research" class="quicknav-item">
-            <span class="quicknav-num">02</span>
-            <div>
-                <h3>Research</h3>
-                <p>Technical write-ups and PoCs</p>
-            </div>
-            <span class="quicknav-arrow">&rarr;</span>
+        <a href="/research" class="qn-card">
+            <span class="qn-num">02</span>
+            <h3>Research</h3>
+            <p>Technical write-ups and PoCs</p>
+            <span class="qn-arrow">&rarr;</span>
         </a>
-        <a href="/achievements" class="quicknav-item">
-            <span class="quicknav-num">03</span>
-            <div>
-                <h3>Work</h3>
-                <p>CVEs, bounties & recognitions</p>
-            </div>
-            <span class="quicknav-arrow">&rarr;</span>
+        <a href="/achievements" class="qn-card">
+            <span class="qn-num">03</span>
+            <h3>Work</h3>
+            <p>CVEs, bounties & recognitions</p>
+            <span class="qn-arrow">&rarr;</span>
         </a>
     </section>
 
 </MainLayout>
 
+<script>
+    function initTerminal() {
+        const cursor = document.querySelector('.t-cursor');
+        if (!cursor) return;
+        setInterval(() => {
+            (cursor as HTMLElement).style.opacity =
+                (cursor as HTMLElement).style.opacity === '0' ? '1' : '0';
+        }, 530);
+    }
+    initTerminal();
+    document.addEventListener('astro:page-load', initTerminal);
+</script>
+
 <style>
-    /* Hero */
+    /* ═══ HERO ═══ */
     .hero {
-        padding: 6rem 0 4rem;
-    }
-    .hero-label {
-        font-size: 0.75rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: var(--fg-dim);
-        margin-bottom: 1.5rem;
-    }
-    .hero-title {
-        font-family: var(--font-display);
-        font-size: clamp(3rem, 7vw, 5.5rem);
-        font-weight: 900;
-        line-height: 1.05;
-        color: var(--fg);
-        margin-bottom: 2rem;
-    }
-    .hero-title em {
-        font-style: italic;
-        color: var(--accent);
-    }
-    .hero-sub {
-        font-size: 1.1rem;
-        color: var(--fg-dim);
-        max-width: 540px;
-        line-height: 1.6;
-        margin-bottom: 2.5rem;
-    }
-    .hero-actions {
-        display: flex;
-        gap: 1rem;
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+        min-height: calc(100vh - 80px);
+        padding: 4rem 0;
     }
 
-    /* Stats */
-    .stats {
-        display: flex;
+    .hero-badge {
+        display: inline-flex;
         align-items: center;
-        gap: 2.5rem;
-        padding: 2.5rem 0;
-        border-top: 1px solid var(--border);
-        border-bottom: 1px solid var(--border);
-        margin-bottom: 5rem;
-        flex-wrap: wrap;
-    }
-    .stat {
-        display: flex;
-        flex-direction: column;
-        gap: 0.3rem;
-    }
-    .stat-number {
-        font-family: var(--font-display);
-        font-size: 2rem;
-        font-weight: 700;
-        color: var(--fg);
-        line-height: 1;
-    }
-    .stat-label {
+        gap: 0.5rem;
         font-size: 0.75rem;
         font-weight: 500;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--fg-dim);
+        color: var(--green);
+        background: var(--green-dim);
+        padding: 0.35rem 0.9rem;
+        border-radius: 100px;
+        margin-bottom: 2rem;
     }
-    .stat-divider {
-        width: 1px;
-        height: 2.5rem;
-        background: var(--border);
+    .hero-badge .dot {
+        width: 6px;
+        height: 6px;
+        background: var(--green);
+        border-radius: 50%;
+        animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.4; }
     }
 
-    /* Featured */
-    .featured {
+    .hero-title {
+        font-size: clamp(2.4rem, 5vw, 3.8rem);
+        line-height: 1.08;
+        margin-bottom: 1.5rem;
+        letter-spacing: -0.04em;
+    }
+    .hero-title .accent { color: var(--accent); }
+
+    .hero-sub {
+        font-size: 1rem;
+        color: var(--fg-dim);
+        line-height: 1.65;
+        max-width: 460px;
+        margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+    }
+
+    /* Terminal */
+    .terminal-visual {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px var(--accent-glow);
+    }
+
+    .terminal-chrome {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        background: var(--bg-alt);
+        border-bottom: 1px solid var(--border);
+    }
+    .terminal-dots {
+        display: flex;
+        gap: 5px;
+    }
+    .terminal-dots span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--border-light);
+    }
+    .terminal-dots span:first-child { background: #FF5F57; }
+    .terminal-dots span:nth-child(2) { background: #FEBC2E; }
+    .terminal-dots span:last-child { background: #28C840; }
+    .terminal-title {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--fg-muted);
+    }
+
+    .terminal-body {
+        padding: 1.25rem;
+        max-height: 440px;
+        overflow: hidden;
+    }
+    .terminal-body pre {
+        background: transparent;
+        border: none;
+        padding: 0;
+        margin: 0;
+        font-size: 0.75rem;
+        line-height: 1.65;
+        border-radius: 0;
+    }
+    .terminal-body code {
+        background: transparent;
+        padding: 0;
+        color: var(--fg-dim);
+        font-size: 0.75rem;
+    }
+
+    :global(.t-prompt) { color: var(--accent); font-weight: 700; }
+    :global(.t-cmd) { color: var(--fg); font-weight: 600; }
+    :global(.t-green) { color: var(--green); }
+    :global(.t-accent) { color: var(--accent); }
+    :global(.t-dim) { color: var(--fg-muted); }
+    :global(.t-cursor) { color: var(--accent); font-weight: 700; }
+
+    /* ═══ BENTO GRID ═══ */
+    .bento {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
         margin-bottom: 5rem;
     }
-    .featured .label {
+
+    .bento-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        transition: all 0.3s;
+    }
+    .bento-card:hover {
+        border-color: var(--border-light);
+        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    .bento-num {
+        font-family: var(--font-display);
+        font-size: 2.2rem;
+        font-weight: 700;
         display: block;
+        margin-bottom: 0.4rem;
+        line-height: 1;
+    }
+    .bento-num .plus {
+        color: var(--accent);
+        font-size: 1.4rem;
+    }
+    .bento-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--fg-dim);
+        display: block;
+        margin-bottom: 0.3rem;
+    }
+    .bento-sub {
+        font-size: 0.7rem;
+        color: var(--fg-muted);
+        display: block;
+    }
+
+    /* ═══ FEATURED ═══ */
+    .featured { margin-bottom: 5rem; }
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
         margin-bottom: 1.5rem;
     }
+    .see-all {
+        font-size: 0.8rem;
+        color: var(--fg-muted);
+        font-weight: 500;
+    }
+    .see-all:hover { color: var(--accent); }
+
     .advisory-grid {
         display: grid;
         grid-template-columns: 1.2fr 1fr 1fr;
-        gap: 1.5rem;
+        gap: 1rem;
     }
     .advisory-card {
         display: flex;
         flex-direction: column;
-        padding: 2rem;
-        border: 1px solid var(--border);
-        border-radius: 2px;
+        padding: 1.5rem;
         background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
         transition: all 0.3s;
     }
     .advisory-card:hover {
-        border-color: var(--fg-dim);
-        transform: translateY(-3px);
-        box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        border-color: var(--border-light);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 32px rgba(0,0,0,0.3);
     }
     .advisory-card.primary {
-        border-color: var(--accent);
-        border-width: 2px;
+        border-color: rgba(255, 45, 70, 0.3);
     }
     .advisory-card.primary:hover {
-        border-color: var(--accent);
+        box-shadow: 0 8px 32px rgba(255, 45, 70, 0.1);
     }
-    .advisory-badge {
-        font-size: 0.7rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--accent);
+
+    .advisory-top {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
         margin-bottom: 1rem;
     }
-    .advisory-badge.high {
+    .sev-badge {
+        font-size: 0.65rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 0.2rem 0.6rem;
+        border-radius: 6px;
+    }
+    .sev-badge.critical { background: var(--accent-dim); color: var(--accent); }
+    .sev-badge.high { background: var(--surface-hover); color: var(--fg-dim); }
+    .sev-score {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 700;
         color: var(--fg-dim);
     }
+
     .advisory-card h3 {
-        font-family: var(--font-display);
-        font-size: 1.2rem;
-        margin-bottom: 0.75rem;
+        font-size: 1.05rem;
+        margin-bottom: 0.5rem;
         line-height: 1.3;
     }
     .advisory-card p {
-        font-size: 0.85rem;
+        font-size: 0.82rem;
         color: var(--fg-dim);
         line-height: 1.5;
         flex: 1;
     }
     .advisory-meta {
-        font-size: 0.75rem;
+        font-size: 0.7rem;
         color: var(--fg-muted);
-        margin-top: 1.5rem;
+        margin-top: 1rem;
         font-family: var(--font-mono);
     }
 
-    /* Quicknav */
+    /* ═══ QUICKNAV ═══ */
     .quicknav {
-        display: flex;
-        flex-direction: column;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin-bottom: 2rem;
     }
-    .quicknav-item {
-        display: flex;
-        align-items: center;
-        gap: 2rem;
-        padding: 2rem 0;
-        border-bottom: 1px solid var(--border);
+    .qn-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
         transition: all 0.3s;
+        position: relative;
     }
-    .quicknav-item:first-child {
-        border-top: 1px solid var(--border);
+    .qn-card:hover {
+        border-color: var(--border-light);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
     }
-    .quicknav-item:hover {
-        padding-left: 1rem;
-    }
-    .quicknav-item:hover .quicknav-arrow {
+    .qn-card:hover .qn-arrow {
         transform: translateX(4px);
         color: var(--accent);
     }
-    .quicknav-num {
-        font-family: var(--font-display);
-        font-size: 1.5rem;
-        font-weight: 700;
+    .qn-num {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
         color: var(--fg-muted);
-        min-width: 2.5rem;
+        display: block;
+        margin-bottom: 0.75rem;
     }
-    .quicknav-item h3 {
-        font-family: var(--font-display);
-        font-size: 1.3rem;
-        margin-bottom: 0.25rem;
+    .qn-card h3 {
+        font-size: 1.1rem;
+        margin-bottom: 0.3rem;
     }
-    .quicknav-item p {
-        font-size: 0.85rem;
+    .qn-card p {
+        font-size: 0.8rem;
         color: var(--fg-dim);
     }
-    .quicknav-arrow {
-        margin-left: auto;
-        font-size: 1.2rem;
-        color: var(--fg-dim);
+    .qn-arrow {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        font-size: 1.1rem;
+        color: var(--fg-muted);
         transition: all 0.3s;
     }
 
+    @media (max-width: 1024px) {
+        .hero { grid-template-columns: 1fr; min-height: auto; padding: 3rem 0; }
+        .hero-right { order: -1; }
+    }
     @media (max-width: 768px) {
-        .hero { padding: 3rem 0 2rem; }
-        .stats { gap: 1.5rem; }
-        .stat-divider { display: none; }
-        .advisory-grid {
-            grid-template-columns: 1fr;
-        }
-        .quicknav-item { gap: 1rem; }
-        .quicknav-num { font-size: 1rem; min-width: 2rem; }
+        .bento { grid-template-columns: 1fr 1fr; }
+        .advisory-grid { grid-template-columns: 1fr; }
+        .quicknav { grid-template-columns: 1fr; }
+        .terminal-body { max-height: 320px; }
+    }
+    @media (max-width: 480px) {
+        .bento { grid-template-columns: 1fr; }
     }
 </style>

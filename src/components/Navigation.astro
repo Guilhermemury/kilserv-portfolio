@@ -4,7 +4,9 @@ const currentPath = pathname.slice(1);
 ---
 
 <nav class="nav">
-    <a href="/" class="logo">Kilserv</a>
+    <a href="/" class="logo">
+        <span class="logo-mark">//</span> Kilserv
+    </a>
 
     <ul class="nav-links">
         <li><a href="/about" class={currentPath.startsWith("about") ? "active" : ""}>About</a></li>
@@ -58,58 +60,49 @@ const currentPath = pathname.slice(1);
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 2rem 0;
+        padding: 1.5rem 0;
     }
 
     .logo {
         font-family: var(--font-display);
-        font-size: 1.3rem;
+        font-size: 1.1rem;
         font-weight: 700;
         letter-spacing: -0.02em;
         color: var(--fg);
+        display: flex;
+        align-items: center;
+        gap: 0.1rem;
     }
-    .logo:hover {
+    .logo-mark {
         color: var(--accent);
+        font-weight: 700;
     }
+    .logo:hover { color: var(--fg); }
+    .logo:hover .logo-mark { color: var(--green); }
 
     .nav-links {
         list-style: none;
         display: flex;
-        gap: 2.5rem;
+        gap: 0.5rem;
     }
 
     .nav-links a {
-        font-size: 0.9rem;
+        font-size: 0.82rem;
         font-weight: 500;
-        color: var(--fg-dim);
-        position: relative;
-        padding-bottom: 2px;
-    }
-
-    .nav-links a::after {
-        content: '';
-        position: absolute;
-        bottom: -2px;
-        left: 0;
-        width: 0;
-        height: 1px;
-        background: var(--fg);
-        transition: width 0.3s ease;
+        color: var(--fg-muted);
+        padding: 0.4rem 0.9rem;
+        border-radius: 8px;
+        transition: all 0.25s;
     }
 
     .nav-links a:hover {
         color: var(--fg);
-    }
-
-    .nav-links a:hover::after {
-        width: 100%;
+        background: var(--surface-hover);
     }
 
     .nav-links a.active {
         color: var(--fg);
-    }
-    .nav-links a.active::after {
-        width: 100%;
+        background: var(--surface);
     }
 
     .menu-toggle {
@@ -124,7 +117,7 @@ const currentPath = pathname.slice(1);
     }
     .menu-toggle span {
         display: block;
-        width: 24px;
+        width: 22px;
         height: 1.5px;
         background: var(--fg);
         transition: all 0.3s;
@@ -136,9 +129,7 @@ const currentPath = pathname.slice(1);
         transform: rotate(-45deg) translate(2px, -2px);
     }
 
-    .mobile-overlay {
-        display: none;
-    }
+    .mobile-overlay { display: none; }
 
     @media (max-width: 768px) {
         .nav-links { display: none; }
@@ -164,17 +155,13 @@ const currentPath = pathname.slice(1);
             list-style: none;
             text-align: center;
         }
-        .mobile-links li {
-            margin-bottom: 2rem;
-        }
+        .mobile-links li { margin-bottom: 2rem; }
         .mobile-links a {
             font-family: var(--font-display);
-            font-size: 2rem;
+            font-size: 1.8rem;
             font-weight: 700;
             color: var(--fg);
         }
-        .mobile-links a:hover {
-            color: var(--accent);
-        }
+        .mobile-links a:hover { color: var(--accent); }
     }
 </style>
