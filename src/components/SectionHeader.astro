@@ -29,5 +29,11 @@ const { command, path = "~" } = Astro.props;
     font-size: 1.2rem;
     color: var(--fg);
     font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 600px) {
+    .cli-header { margin-top: 2.5rem; }
+    .command { font-size: 1rem; }
+    .prompt { font-size: 0.75rem; }
   }
 </style>

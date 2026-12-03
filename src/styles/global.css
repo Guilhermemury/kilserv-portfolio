@@ -27,6 +27,7 @@ html {
   font-size: 16px;
   line-height: 1.6;
   overflow-y: scroll;
+  overflow-x: hidden;
 }
 
 body {
@@ -36,6 +37,18 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-wrap: break-word;
+}
+
+/* Responsive safety: media and long tokens never force horizontal scroll */
+img, svg, video, canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 600px) {
+  html { font-size: 15px; }
+  body { padding: 1rem; }
 }
 
 a {
@@ -55,7 +68,13 @@ h1, h2, h3 {
   text-transform: uppercase;
   letter-spacing: -0.02em;
   margin-bottom: 1rem;
+  overflow-wrap: anywhere;
 }
+h1 { font-size: clamp(1.4rem, 4.5vw, 2rem); }
+h2 { font-size: clamp(1.15rem, 3.6vw, 1.5rem); }
+
+/* Flex items must be able to shrink below their content width on mobile */
+.layout-wrapper, main, article { min-width: 0; }
 
 /* Terminal Utilities */
 .cli-prompt::before {

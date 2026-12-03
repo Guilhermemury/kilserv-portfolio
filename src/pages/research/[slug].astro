@@ -247,7 +247,10 @@ const jsonLd = {
         margin-bottom: 0.5rem;
     }
     .markdown-content :global(table) {
+        display: block;
         width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
         border-collapse: collapse;
         margin: 2rem 0;
         font-size: 0.9rem;
@@ -275,7 +278,7 @@ const jsonLd = {
     /* Article Navigation */
     .article-nav {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 1.5rem;
         margin-top: 4rem;
         padding-top: 2rem;
@@ -283,6 +286,7 @@ const jsonLd = {
     }
     .nav-prev, .nav-next {
         display: flex;
+        min-width: 0;
     }
     .nav-next {
         justify-content: flex-end;
@@ -297,6 +301,7 @@ const jsonLd = {
         border-bottom: 1px dashed var(--border);
         transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
         max-width: 100%;
+        min-width: 0;
         background: var(--surface);
     }
     .article-nav a:hover {
@@ -333,7 +338,7 @@ const jsonLd = {
 
     @media (max-width: 768px) {
         .article-nav {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
         }
         .nav-next {
             justify-content: flex-start;
