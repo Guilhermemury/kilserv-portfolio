@@ -15,9 +15,10 @@ export async function GET(context: APIContext) {
       title: post.data.title,
       pubDate: post.data.pubDate,
       description: post.data.description,
-      link: `/research/${post.slug}/`,
+      link: `/research/${post.slug}`,
       categories: post.data.tags,
     })),
+    trailingSlash: false,
     customData: '<language>en</language>',
   });
 }

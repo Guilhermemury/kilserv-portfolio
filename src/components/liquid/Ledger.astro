@@ -1,0 +1,40 @@
+---
+import { cves } from '../../data/record';
+import { type Locale, t, status, localize } from '../../data/i18n';
+interface Props { full?: boolean; lang?: Locale }
+const { full = false, lang = 'en' } = Astro.props;
+const s = t(lang);
+const rows = [...cves].sort((a, b) => Number(b.cvss) - Number(a.cvss));
+// Vulnerabilities without their own link share the article of their product.
+const article = Object.fromEntries(cves.filter((c) => c.link).map((c) => [c.product, c.link]));
+---
+<ol class:list={{ full }}>
+    {rows.map((c) => (
+        <li>
+            <b class:list={{ crit: c.severity === 'Critical' }}><span class="sr">CVSS </span>{Number(c.cvss).toFixed(1)}</b>
+            <div class="what"><a href={localize(c.link ?? article[c.product], lang)}>{c.type}</a>{full && <small>{c.cwe}</small>}</div>
+            <div>{c.product}</div>
+            {full && <div>{status[lang][c.status] ?? c.status}<small><time datetime={c.date}>{s.date(new Date(c.date))}</time></small></div>}
+            <code>{full && c.id.startsWith('CVE-') ? <a href={`https://nvd.nist.gov/vuln/detail/${c.id}`} target="_blank" rel="noopener noreferrer" aria-label={`${c.id} on NVD`}>{c.id}</a> : c.id}</code>
+        </li>
+    ))}
+</ol>
+
+<style>
+    ol { border-bottom: 1px solid var(--rule); }
+    li { position: relative; display: grid; grid-template-columns: 1fr 6fr 2fr 2.2fr; gap: 20px; align-items: baseline; padding-block: 17px; border-top: 1px solid var(--rule); color: var(--mute); transition: color .2s; }
+    .full li { grid-template-columns: 1fr 5fr 1.7fr 1.7fr 2.2fr; }
+    b, .what { font-size: clamp(19px, 1.45vw, 25px); color: var(--ink); letter-spacing: -.02em; } b { font-weight: 600; font-variant-numeric: tabular-nums; } b.crit { color: var(--red); }
+    /* The whole row opens the article; the NVD link sits above it. */
+    .what a::after { content: ''; position: absolute; inset: 0; }
+    li:hover { color: var(--ink); } li:hover .what a { text-decoration: underline; text-underline-offset: 5px; }
+    small { display: block; font-size: 15px; letter-spacing: 0; color: var(--mute); margin-top: 2px; }
+    code { font: 400 15px var(--mono); text-align: right; }
+    code a { position: relative; z-index: 1; display: inline-block; padding-block: 10px; margin-block: -10px; text-decoration: underline; text-underline-offset: 4px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 760px) {
+        li, .full li { grid-template-columns: 56px minmax(0, 1fr); gap: 2px 12px; }
+        li > * { grid-column: 2; } li > b { grid-column: 1; grid-row: 1; } .what { grid-row: 1; } code { text-align: left; }
+        .full li { row-gap: 6px; } .full li > div:not(.what) small { display: inline; margin-left: 10px; }
+    }
+</style>

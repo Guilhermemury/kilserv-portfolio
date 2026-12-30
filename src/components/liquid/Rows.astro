@@ -1,0 +1,13 @@
+---
+interface Props { rows: [string, string][] }
+const { rows } = Astro.props;
+---
+<dl>{rows.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+
+<style>
+    dl { border-bottom: 1px solid var(--rule); }
+    div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 4px 28px; align-items: baseline; padding-block: 18px; border-top: 1px solid var(--rule); }
+    dt { font-size: clamp(19px, 1.45vw, 25px); letter-spacing: -.02em; }
+    dd { color: var(--mute); font-size: clamp(17px, 1.2vw, 21px); line-height: 1.45; text-wrap: pretty; }
+    @media (max-width: 640px) { div { grid-template-columns: minmax(0, 1fr); } }
+</style>

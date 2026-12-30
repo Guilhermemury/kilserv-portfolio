@@ -1,6 +1,8 @@
 ---
 title: "Breaking SuiteCRM's Authentication Layer: SQL Injection and LDAP Injection in the Directory Auth Flow"
 description: "Technical walkthrough of identifying, exploiting, and responsibly disclosing a SQL Injection and LDAP Injection vulnerability in SuiteCRM (CVE-2026-33288 and CVE-2026-33289)."
+seoTitle: "SuiteCRM SQL and LDAP Injection: CVE-2026-33288, CVE-2026-33289"
+seoDescription: "How one unescaped field in SuiteCRM's directory login led to an authentication bypass (CVE-2026-33289) and a SQL injection up to admin (CVE-2026-33288)."
 pubDate: 2026-04-20
 severity: "High"
 tags: ["CVE", "SQL Injection", "LDAP Injection", "Web Security", "SuiteCRM"]

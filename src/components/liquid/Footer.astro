@@ -1,0 +1,23 @@
+---
+import { social } from '../../data/seo';
+import { type Locale, t, localize, stripLocale } from '../../data/i18n';
+interface Props { lang: Locale; narrow?: boolean }
+const { lang, narrow } = Astro.props;
+const s = t(lang);
+const links = [...social, [s.footer.rss, '/rss.xml']];
+const asking = stripLocale(Astro.url.pathname) === '/contact';
+---
+<footer class={narrow ? 'col' : 'wrap'}>
+    {!asking && <a href={localize('/contact', lang)} class="big">{s.footer.getInTouch}</a>}
+    <div>
+        <ul>{links.map(([label, h]) => <li><a href={h} rel={h.startsWith('http') ? 'me noopener noreferrer' : undefined} target={h.startsWith('http') ? '_blank' : undefined}>{label}</a></li>)}</ul>
+        <p>&copy; {new Date().getFullYear()} Guilherme Mury</p>
+    </div>
+</footer>
+
+<style>
+    footer { padding-block: clamp(56px, 7vw, 120px) clamp(24px, 2.6vw, 40px); }
+    .big { display: inline-block; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--rule); text-underline-offset: .14em; transition: text-decoration-color .25s; } .big:hover { text-decoration-color: currentColor; }
+    div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; margin-top: clamp(56px, 7vw, 120px); padding-top: 14px; border-top: 1px solid var(--rule); color: var(--mute); }
+    ul { display: flex; gap: 24px; } li a { display: inline-flex; align-items: center; min-height: 44px; } li a:hover { color: var(--ink); }
+</style>
