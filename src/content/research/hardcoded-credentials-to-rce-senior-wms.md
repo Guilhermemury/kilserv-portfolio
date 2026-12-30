@@ -1,6 +1,8 @@
 ---
 title: "Hardcoded Credentials to Pre-Auth RCE in Senior WMS"
 description: "Four vulnerabilities in Senior Logística WMS — from hardcoded authentication bypass tokens to a full pre-authentication remote code execution chain — found through static and dynamic analysis of a public Docker image."
+seoTitle: "Senior WMS: Hardcoded Credentials to Pre-Auth RCE (CVSS 10.0)"
+seoDescription: "Four vulnerabilities in Senior Logística WMS, from hardcoded authentication tokens to unauthenticated RCE, found by decompiling a public Docker image."
 pubDate: 2026-12-03
 severity: "Critical"
 tags: ["CVE", "Hardcoded Credentials", "RCE", "Java", "Oracle", "Responsible Disclosure"]

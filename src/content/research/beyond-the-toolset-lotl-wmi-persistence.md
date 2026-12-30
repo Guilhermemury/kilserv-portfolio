@@ -1,6 +1,8 @@
 ---
 title: "Beyond the Toolset: Advanced Red Teaming via LOTL and WMI Persistence"
 description: "Technical walkthrough of advanced red team tradecraft leveraging Living-off-the-Land techniques and WMI-based persistence mechanisms to evade modern defensive controls."
+seoTitle: "LOTL and WMI Persistence for Red Teams"
+seoDescription: "How native Windows tools and WMI event subscriptions keep stealthy persistence on hosts monitored by EDR, with sample code and how to detect it."
 pubDate: 2026-01-15
 severity: "High"
 tags: ["Red Team", "LOTL", "WMI", "Persistence", "EDR Evasion"]

@@ -1,0 +1,63 @@
+---
+import { type Locale, t, localize, stripLocale, otherLocale, localeName } from '../../data/i18n';
+interface Props { lang: Locale; translated?: boolean }
+const { lang, translated = true } = Astro.props;
+const s = t(lang);
+const here = stripLocale(Astro.url.pathname);
+const links = (['Research', 'Achievements', 'About', 'Contact'] as const).map((key) => {
+    const base = `/${key.toLowerCase()}`;
+    return { label: s.nav[key], href: localize(base, lang), current: here === base || here.startsWith(`${base}/`) };
+});
+const other = otherLocale(lang);
+const toggle = { href: localize(here, other), code: other.toUpperCase(), label: s.toLangLabel(localeName[other]) };
+---
+<header>
+    <nav class="glass" data-lens="56" id="nav" aria-label="Main">
+        <a href={localize('/', lang)} class="name" aria-current={here === '/' ? 'page' : undefined}>Kilserv</a>
+        <ul id="menu">{links.map((l) => <li><a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a></li>)}</ul>
+        {translated && <a id="lang" class="lang" href={toggle.href} hreflang={other} aria-label={toggle.label}>{toggle.code}</a>}
+        <button id="theme" aria-label="Switch to dark theme">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.7" /><path d="M10 2.8a7.2 7.2 0 0 1 0 14.4z" fill="currentColor" /></svg>
+        </button>
+        <button id="burger" aria-expanded="false" aria-controls="menu" aria-label={s.menu}><i></i><i></i></button>
+    </nav>
+</header>
+
+<style>
+    header { position: fixed; inset: 16px 0 auto; z-index: 20; display: grid; justify-items: center; padding-inline: 16px; pointer-events: none; }
+    nav { pointer-events: auto; display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 28px; font-weight: 500; font-size: 16px; }
+    nav a { display: grid; place-items: center; height: 44px; padding-inline: 16px; border-radius: 22px; transition: background-color .2s; }
+    .name { font-weight: 700; font-size: 19px; letter-spacing: -.045em; margin-right: 12px; }
+    ul { display: flex; }
+    li a:hover, li a[aria-current], button:hover, .lang:hover { background: var(--hover); }
+    .lang { min-width: 44px; padding-inline: 12px; font-weight: 600; font-size: 14px; letter-spacing: .02em; }
+    button { display: grid; place-content: center; width: 44px; height: 44px; border-radius: 22px; }
+    #theme svg { width: 20px; transition: rotate .7s var(--spring); } :global([data-theme='dark']) #theme svg { rotate: 180deg; }
+    #burger { display: none; gap: 7px; } #burger i { width: 20px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .5s var(--spring); }
+    @media (max-width: 680px) {
+        nav { flex-wrap: wrap; width: 100%; } .name { margin-right: auto; } #burger { display: grid; } .lang { order: 1; }
+        ul { display: none; order: 9; width: 100%; flex-direction: column; } .open ul { display: flex; }
+        ul a { place-items: center start; font-size: 22px; height: 52px; letter-spacing: -.02em; }
+        .open #burger i:first-child { transform: translateY(4.5px) rotate(45deg); } .open #burger i:last-child { transform: translateY(-4.5px) rotate(-45deg); }
+    }
+</style>
+
+<script>
+    import { refract } from '../../liquid/glass';
+    refract();
+    const nav = document.getElementById('nav')!, burger = document.getElementById('burger')!, btn = document.getElementById('theme')!;
+    const open = (v: boolean) => { nav.classList.toggle('open', v); burger.setAttribute('aria-expanded', String(v)); };
+    burger.addEventListener('click', () => open(!nav.classList.contains('open')));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { open(false); burger.focus(); } });
+
+    // Choosing a language by hand settles the question, so the suggestion banner stays quiet afterwards.
+    document.getElementById('lang')?.addEventListener('click', () => { try { localStorage.setItem('langChosen', '1'); } catch { /* private mode */ } });
+
+    // The first paint is themed by the inline script in the layout. This follows the system until the visitor chooses.
+    const root = document.documentElement, system = matchMedia('(prefers-color-scheme: dark)');
+    const label = () => btn.setAttribute('aria-label', `Switch to ${root.dataset.theme === 'dark' ? 'light' : 'dark'} theme`);
+    const set = (th: string) => { root.dataset.theme = th; label(); dispatchEvent(new Event('themechange')); };
+    btn.addEventListener('click', () => { const th = root.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('theme', th); } catch { /* private mode */ } set(th); });
+    system.addEventListener('change', () => { let saved = null; try { saved = localStorage.getItem('theme'); } catch { /* private mode */ } if (!saved) set(system.matches ? 'dark' : 'light'); });
+    label();
+</script>

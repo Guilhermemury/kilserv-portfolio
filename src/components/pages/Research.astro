@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Liquid from '../../layouts/Liquid.astro';
+import PageHead from '../liquid/PageHead.astro';
+import PostRow from '../liquid/PostRow.astro';
+import { type Locale, t, localize } from '../../data/i18n';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const s = t(lang);
+
+const translated = await getCollection(lang === 'pt' ? 'researchPt' : 'research');
+const source = translated.length ? translated : await getCollection('research');
+const posts = [...source].sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<Liquid lang={lang} title={s.meta.researchTitle} description={s.meta.researchDesc}>
+    <PageHead title={s.home.research}>
+        <nav aria-label={s.home.research}><a class="link" href={localize('/tags', lang)}>{s.research.topics}</a><a class="link" href="/rss.xml">{s.research.rss}</a></nav>
+    </PageHead>
+    <section class="wrap band">{posts.map((p) => <PostRow post={p} lang={lang} />)}</section>
+</Liquid>
+
+<style>
+    nav { display: flex; gap: 24px; margin-top: 14px; }
+    section { display: grid; gap: clamp(44px, 4.4vw, 80px); padding-top: clamp(36px, 4vw, 64px); }
+</style>

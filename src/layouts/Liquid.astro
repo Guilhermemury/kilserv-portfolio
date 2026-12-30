@@ -1,0 +1,93 @@
+---
+import '../styles/liquid.css';
+import mono from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
+import sans from '@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2?url';
+import Analytics from '@vercel/analytics/astro';
+import Nav from '../components/liquid/Nav.astro';
+import Footer from '../components/liquid/Footer.astro';
+import LangBanner from '../components/liquid/LangBanner.astro';
+import { site } from '../data/seo';
+import { type Locale, htmlLang, localize, stripLocale, otherLocale, t } from '../data/i18n';
+
+interface Props {
+    title?: string; description?: string; image?: string; type?: 'website' | 'article';
+    /** page that search engines should list instead of this one */ canonical?: string;
+    noindex?: boolean;
+    /** schema.org nodes for this page */ schema?: object[];
+    published?: Date; updated?: Date; tags?: string[];
+    /** reading pages: the footer lines up with .col */ narrow?: boolean;
+    lang?: Locale;
+    /** false on English-only pages: no hreflang pair, no language toggle */ translated?: boolean;
+}
+const {
+    title, description, image = '/og/home.jpg', type = 'website', canonical, noindex = false,
+    schema = [], published, updated, tags = [], narrow = false, lang = 'en', translated = true,
+} = Astro.props;
+const s = t(lang);
+const desc = description ?? s.meta.home;
+
+// Results cut titles at about 60 characters, so the name only goes on the ones with room for it.
+const full = !title ? s.defaultTitle
+    : /Kilserv/.test(title) || title.length > 52 ? title : `${title} | Kilserv`;
+
+const selfPath = canonical ?? (Astro.url.pathname.replace(/\/$/, '') || '/');
+const url = new URL(selfPath, site).href;
+const img = new URL(image, site).href;
+// Both language versions of this same page. hreflang needs absolute URLs; the banner link stays
+// relative so a visitor on localhost or a preview is not thrown to the production domain.
+const enPath = stripLocale(selfPath);
+const rel = { en: localize(enPath, 'en'), pt: localize(enPath, 'pt') };
+const alt = { en: new URL(rel.en, site).href, pt: new URL(rel.pt, site).href };
+const other = otherLocale(lang);
+---
+<!DOCTYPE html>
+<html lang={htmlLang[lang]}>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline>{let t=null;try{t=localStorage.getItem('theme')}catch{}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}</script>
+    <title>{full}</title>
+    <meta name="description" content={desc} />
+    {noindex ? <meta name="robots" content="noindex" /> : <Fragment><link rel="canonical" href={url} /><meta name="robots" content="max-image-preview:large" /></Fragment>}
+    {!noindex && translated && (
+        <Fragment>
+            <link rel="alternate" hreflang="en" href={alt.en} />
+            <link rel="alternate" hreflang="pt-BR" href={alt.pt} />
+            <link rel="alternate" hreflang="x-default" href={alt.en} />
+        </Fragment>
+    )}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={mono} as="font" type="font/woff2" crossorigin />
+    <meta property="og:site_name" content="Kilserv" />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title ?? full} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:image" content={img} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title ?? full} />
+    <meta property="og:locale" content={lang === 'pt' ? 'pt_BR' : 'en_US'} />
+    {translated && <meta property="og:locale:alternate" content={other === 'pt' ? 'pt_BR' : 'en_US'} />}
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {updated && <meta property="article:modified_time" content={updated.toISOString()} />}
+    {tags.map((tag) => <meta property="article:tag" content={tag} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@kilserv" />
+    <meta name="twitter:creator" content="@kilserv" />
+    <link rel="alternate" type="application/rss+xml" title="Kilserv security research" href={new URL('/rss.xml', site).href} />
+    {schema.length > 0 && <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }).replace(/</g, '\\u003c')} />}
+</head>
+<body>
+    <a class="skip" href="#main">{s.skip}</a>
+    <Nav lang={lang} translated={translated} />
+    <main id="main"><slot /></main>
+    <Footer lang={lang} narrow={narrow} />
+    {translated && other === 'pt' && <LangBanner offer="pt" href={rel.pt} />}
+    {translated && other === 'en' && <LangBanner offer="en" href={rel.en} />}
+    <Analytics />
+</body>
+</html>

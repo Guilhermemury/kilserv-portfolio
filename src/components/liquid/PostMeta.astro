@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { scoreFor } from '../../data/record';
+import { readingTime, topics } from '../../data/covers';
+import { type Locale, t, severity } from '../../data/i18n';
+interface Props { post: CollectionEntry<'research' | 'researchPt'>; lang?: Locale }
+const { post: { slug, body, data }, lang = 'en' } = Astro.props;
+const s = t(lang);
+const cvss = scoreFor(slug);
+---
+<ul>
+    <li><time datetime={data.pubDate.toISOString().slice(0, 10)}>{s.date(data.pubDate)}</time></li>
+    {cvss !== null && <li>{severity[lang][data.severity ?? ''] ?? data.severity}, <b class:list={{ crit: cvss >= 9 }}>{cvss.toFixed(1)}</b></li>}
+    <li>{topics(data.tags).join(', ')}</li>
+    <li>{s.minRead(readingTime(body))}</li>
+</ul>
+
+<style>
+    ul { display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 16px; } b { font-weight: 600; }
+</style>

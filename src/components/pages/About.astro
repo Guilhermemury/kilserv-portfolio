@@ -1,0 +1,30 @@
+---
+import Liquid from '../../layouts/Liquid.astro';
+import PageHead from '../liquid/PageHead.astro';
+import Rows from '../liquid/Rows.astro';
+import { certCodes } from '../../data/record';
+import { person, site } from '../../data/seo';
+import { type Locale, t, localize } from '../../data/i18n';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const s = t(lang);
+const a = s.about;
+// The last toolkit row lists the certification codes.
+const toolkit: [string, string][] = a.tools.map((row) => row[1] ? row : [row[0], certCodes.join(', ')]);
+const url = `${site}${localize('/about', lang)}`;
+---
+<Liquid lang={lang} narrow title={s.meta.aboutTitle} description={s.meta.aboutDesc} schema={[{ '@type': 'ProfilePage', url, mainEntity: person }]}>
+    <PageHead title={a.title} class="col" />
+    <div class="col say">
+        {a.intro.map((p) => <p>{p}</p>)}
+    </div>
+    <section class="col"><h2 class="big">{a.howIWork}</h2><Rows rows={a.method} /></section>
+    <section class="col"><h2 class="big">{a.toolkit}</h2><Rows rows={toolkit} /></section>
+</Liquid>
+
+<style>
+    .say { margin-top: clamp(28px, 3vw, 48px); font-size: clamp(18px, var(--col) * .025, 28px); line-height: 1.5; }
+    .say p + p { margin-top: 1em; } .say p { text-wrap: pretty; }
+    section { padding-top: clamp(64px, 7vw, 120px); } h2 { margin-bottom: clamp(24px, 2.6vw, 40px); }
+</style>

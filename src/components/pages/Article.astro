@@ -1,0 +1,159 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Liquid from '../../layouts/Liquid.astro';
+import Title from '../liquid/Title.astro';
+import Cover from '../liquid/Cover.astro';
+import PostMeta from '../liquid/PostMeta.astro';
+import { readingTime as minutes, shareImage } from '../../data/covers';
+import { cves } from '../../data/record';
+import { author, breadcrumb, site, website } from '../../data/seo';
+import { type Locale, t, localize } from '../../data/i18n';
+
+type Entry = CollectionEntry<'research' | 'researchPt'>;
+interface Props { lang: Locale; entry: Entry; prev: Entry | null; next: Entry | null }
+const { lang, entry, prev, next } = Astro.props;
+const s = t(lang);
+const { Content, headings } = await entry.render();
+
+const words = entry.body?.split(/\s+/).length ?? 0;
+const readingTime = minutes(entry.body);
+const toc = headings.filter((h) => h.depth === 2);
+const more = prev ?? next;
+
+const { data } = entry;
+const title = data.seoTitle ?? data.title, description = data.seoDescription ?? data.description;
+const image = shareImage(entry.slug);
+const articlePath = localize(`/research/${entry.slug}`, lang);
+const url = `${site}${articlePath}`;
+const covered = cves.filter((c) => c.link === `/research/${entry.slug}` && c.id.startsWith('CVE-'));
+
+const schema = [
+    {
+        '@type': 'TechArticle', '@id': `${url}#article`, mainEntityOfPage: url, url,
+        headline: data.title, description, image: site + image, inLanguage: lang === 'pt' ? 'pt-BR' : 'en',
+        datePublished: data.pubDate.toISOString(), dateModified: (data.updatedDate ?? data.pubDate).toISOString(),
+        author, publisher: author, isPartOf: { '@id': website['@id'] },
+        keywords: data.tags?.join(', '), wordCount: words, timeRequired: `PT${readingTime}M`,
+        ...(covered.length && { about: covered.map((c) => ({ '@type': 'Thing', name: c.id, description: `${c.type} in ${c.product}`, sameAs: `https://nvd.nist.gov/vuln/detail/${c.id}` })) }),
+    },
+    breadcrumb([s.home.research, localize('/research', lang)], [data.title]),
+];
+---
+<Liquid lang={lang} narrow type="article" title={title} description={description} image={image} schema={schema} published={data.pubDate} updated={data.updatedDate} tags={data.tags}>
+    <article>
+        <header class="col">
+            <h1><Title text={entry.data.title} /></h1>
+            <p><Title text={entry.data.description} /></p>
+            <PostMeta post={entry} lang={lang} />
+        </header>
+        <div class="pic col"><Cover slug={entry.slug} eager /></div>
+
+        <div class="prose col" id="prose" data-copy={s.copy} data-copied={s.copied} data-copyfail={s.copyFail}><Content /></div>
+    </article>
+
+    <div class="dock glass" data-lens="56" id="dock">
+        <nav aria-label={s.contents} id="toc" hidden><ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></nav>
+        <button id="dockbtn" aria-expanded="false" aria-controls="toc">
+            <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" /><circle cx="18" cy="18" r="14" pathLength="1" id="ring" /></svg>
+            <span id="where">{s.contents}</span>
+        </button>
+    </div>
+
+    {more && (
+        <a class="more" href={localize(`/research/${more.slug}`, lang)}>
+            <div class="col"><div><p>{s.readNext}</p><h2><Title text={more.data.title} /></h2></div><div class="pic"><Cover slug={more.slug} /></div></div>
+        </a>
+    )}
+</Liquid>
+
+<style>
+    header { padding-top: clamp(124px, 12vw, 190px); display: grid; gap: 24px; }
+    h1 { font-size: clamp(34px, 3.9vw, 72px); letter-spacing: -.05em; line-height: .96; }
+    header p { font-size: clamp(18px, 1.5vw, 25px); line-height: 1.45; color: var(--mute); }
+    .pic { overflow: hidden; border-radius: var(--round); aspect-ratio: 16 / 9; }
+    header + .pic { margin-top: clamp(28px, 3vw, 48px); }
+
+    .prose { margin-block: clamp(56px, 6vw, 100px); font-size: clamp(18px, var(--col) * .025, 28px); line-height: 1.6; overflow-wrap: anywhere; }
+    .prose :global(> * + *) { margin-top: 1.15em; }
+    .prose :global(hr) { display: none; }
+    .prose :global(h2) { font-size: 1.55em; margin-top: 2.1em; letter-spacing: -.042em; }
+    .prose :global(h2:first-child) { margin-top: 0; }
+    .prose :global(h3) { font-size: 1.2em; margin-top: 1.9em; line-height: 1.15; }
+    .prose :global(h2 + *), .prose :global(h3 + *) { margin-top: .75em; }
+    .prose :global(a) { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .prose :global(ul), .prose :global(ol) { padding-left: 1.2em; list-style: disc; } .prose :global(ol) { list-style: decimal; }
+    .prose :global(li + li) { margin-top: .4em; } .prose :global(li::marker) { color: var(--mute); }
+    .prose :global(strong) { font-weight: 650; }
+    .prose :global(:not(pre) > code) { font: 500 .84em var(--mono); background: var(--card); padding: .14em .38em; border-radius: 6px; overflow-wrap: anywhere; }
+    .prose :global(blockquote) { padding: 22px 26px; background: var(--card); border-radius: 22px; }
+    .prose :global(.code) { position: relative; margin-block: 1.7em; }
+    .prose :global(pre) { background: var(--code) !important; border-radius: 24px; padding: 26px 28px; overflow-x: auto; font: 400 clamp(14px, 1.04vw, 19px)/1.7 var(--mono); }
+    .prose :global(pre code) { font: inherit; }
+    .prose :global(pre span[style*='#6A737D']) { color: #8d96a0 !important; } /* comments: the theme's grey is under 4.5:1 here */
+    .prose :global(.code button) { position: absolute; top: 12px; right: 12px; min-height: 36px; padding: 0 14px; border-radius: 18px; font-size: 14px; font-weight: 500; color: #fff; background: #2b2b2e; opacity: 0; transition: opacity .2s; }
+    .prose :global(.code:hover button), .prose :global(.code button:focus-visible) { opacity: 1; }
+    @media (hover: none) { .prose :global(.code button) { opacity: 1; } .prose :global(pre) { padding-top: 58px !important; } }
+    .prose :global(.table) { overflow-x: auto; margin-block: 1.7em; }
+    .prose :global(table) { width: 100%; border-collapse: collapse; font-size: .9em; line-height: 1.4; }
+    .prose :global(th) { text-align: left; font-weight: 500; color: var(--mute); padding: 10px 18px 10px 0; }
+    .prose :global(td) { border-top: 1px solid var(--rule); padding: 14px 18px 14px 0; vertical-align: top; }
+
+    .dock { position: fixed; bottom: max(16px, env(safe-area-inset-bottom)); left: 50%; translate: -50% 0; z-index: 15; width: min(400px, 100% - 32px); border-radius: 30px; opacity: 0; visibility: hidden; transform: translateY(24px); transition: transform .6s var(--spring), opacity .25s, visibility .25s; }
+    .dock.on { opacity: 1; visibility: visible; transform: none; }
+    .dock button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 20px 8px 12px; font-weight: 600; text-align: left; }
+    .dock span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .dock svg { flex: none; width: 36px; rotate: -90deg; fill: none; stroke: color-mix(in srgb, currentColor 22%, transparent); stroke-width: 4; }
+    #ring { stroke: var(--ink); stroke-dasharray: var(--p, 0) 1; stroke-linecap: round; }
+    #toc { padding: 14px 10px 0; max-height: 56svh; overflow-y: auto; }
+    #toc a { display: block; padding: 10px 12px; border-radius: 16px; line-height: 1.25; font-weight: 500; } #toc a:hover, #toc a[aria-current] { background: var(--hover); }
+
+    .more { display: block; border-top: 1px solid var(--rule); }
+    .more .col { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 3.4vw, 64px); align-items: center; padding-block: clamp(48px, 6vw, 96px); }
+    .more p { color: var(--mute); margin-bottom: 14px; } .more h2 { font-size: clamp(25px, 2vw, 36px); letter-spacing: -.045em; }
+
+    @media (max-width: 860px) {
+        .more .col { grid-template-columns: minmax(0, 1fr); }
+        .prose :global(pre) { font-size: 14px; padding: 20px; border-radius: 20px; }
+    }
+</style>
+
+<script>
+    const prose = document.getElementById('prose')!, dock = document.getElementById('dock')!;
+    const btn = document.getElementById('dockbtn')!, toc = document.getElementById('toc')!;
+    const ring = document.getElementById('ring')!, where = document.getElementById('where')!;
+    const contents = where.textContent ?? 'Contents';
+
+    const box = (el: Element, cls: string) => { const d = document.createElement('div'); d.className = cls; el.replaceWith(d); d.append(el); return d; };
+    prose.querySelectorAll('table').forEach((tb) => { const d = box(tb, 'table'); d.tabIndex = 0; });
+    const copy = prose.dataset.copy ?? 'Copy', copied = prose.dataset.copied ?? 'Copied', failed = prose.dataset.copyfail ?? 'Copy failed';
+    prose.querySelectorAll('pre').forEach((pre) => {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = copy;
+        b.addEventListener('click', async () => {
+            try { await navigator.clipboard.writeText(pre.textContent ?? ''); b.textContent = copied; } catch { b.textContent = failed; }
+            setTimeout(() => { b.textContent = copy; }, 1600);
+        });
+        box(pre, 'code').append(b);
+    });
+
+    const heads = [...prose.querySelectorAll<HTMLElement>('h2')], links = [...toc.querySelectorAll('a')];
+    const toggle = (v: boolean) => { toc.hidden = !v; btn.setAttribute('aria-expanded', String(v)); };
+    btn.addEventListener('click', () => toggle(toc.hidden));
+    toc.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) toggle(false); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !toc.hidden) { toggle(false); btn.focus(); } });
+    document.addEventListener('pointerdown', (e) => { if (!dock.contains(e.target as Node)) toggle(false); });
+
+    let queued = false;
+    const update = () => {
+        queued = false;
+        const r = prose.getBoundingClientRect(), h = innerHeight;
+        const pr = Math.min(Math.max((h * 0.5 - r.top) / r.height, 0), 1);
+        const on = r.top < h * 0.6 && r.bottom > h * 0.7;
+        dock.classList.toggle('on', on); if (!on) toggle(false);
+        ring.style.setProperty('--p', pr.toFixed(3));
+        const i = heads.findLastIndex((x) => x.getBoundingClientRect().top < h * 0.4);
+        where.textContent = heads[Math.max(i, 0)]?.textContent ?? contents;
+        links.forEach((a, j) => j === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+</script>

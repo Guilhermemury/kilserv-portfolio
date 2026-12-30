@@ -1,0 +1,12 @@
+---
+// Both themes ship; the hidden one is lazy, so only the visible file is downloaded.
+import { coverStyle, coverFor } from '../../data/covers';
+interface Props { slug: string; eager?: boolean }
+const { slug, eager } = Astro.props;
+---
+{(['light', 'dark'] as const).map((t) => <img class={`only-${t}`} src={coverFor(slug, t)} alt="" width="1600" height="1000" loading="lazy" fetchpriority={eager ? 'high' : undefined} style={coverStyle(slug)} />)}
+
+<style>
+    /* The frame around it sets the shape; the image always fills it by cropping, never by stretching. */
+    img { width: 100%; height: 100%; object-fit: cover; }
+</style>

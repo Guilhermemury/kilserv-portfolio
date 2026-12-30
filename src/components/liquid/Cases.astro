@@ -1,0 +1,46 @@
+---
+import Title from './Title.astro';
+import { type Locale, t, localize } from '../../data/i18n';
+import { cases, caseText } from '../../data/cases';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const s = t(lang);
+---
+<div class="cases">
+    {cases.map((c) => {
+        const b = caseText(c, lang);
+        return (
+            <a class="case glass" href={localize(`/research/${c.slug}`, lang)}>
+                <div class="top">
+                    <span class="badge">{c.tag}</span>
+                    <span class="read">{s.cases.read}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                </div>
+                <h3><Title text={b.title} /></h3>
+                <dl>
+                    <div><dt>{s.cases.challenge}</dt><dd>{b.challenge}</dd></div>
+                    <div><dt>{s.cases.did}</dt><dd>{b.did}</dd></div>
+                    <div class="win"><dt>{s.cases.result}</dt><dd>{b.result}</dd></div>
+                </dl>
+            </a>
+        );
+    })}
+</div>
+
+<style>
+    .cases { display: grid; gap: clamp(20px, 2vw, 28px); padding-top: clamp(28px, 3vw, 44px); }
+    .case { display: grid; gap: clamp(18px, 2vw, 26px); padding: clamp(22px, 2.6vw, 38px); border-radius: var(--round); }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .badge { font: 500 14px var(--mono); letter-spacing: -.01em; color: var(--mute); background: var(--card); padding: 6px 12px; border-radius: 999px; }
+    .read { display: inline-flex; align-items: center; gap: 6px; color: var(--mute); font-size: 15px; font-weight: 500; transition: color .2s; }
+    .read svg { width: 15px; transition: translate .3s var(--spring); }
+    .case:hover .read { color: var(--ink); } .case:hover .read svg { translate: 2px -2px; }
+    h3 { font-size: clamp(22px, 2vw, 32px); font-weight: 560; letter-spacing: -.035em; line-height: 1.12; max-width: 24ch; }
+    .case:hover h3 { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+    dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 40px); }
+    dt { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--mute); margin-bottom: 8px; }
+    dd { font-size: clamp(15px, 1.05vw, 17px); line-height: 1.5; text-wrap: pretty; }
+    /* The result is the point of the case, so it reads a touch louder. */
+    .win dt { color: var(--red); }
+    .win dd { font-weight: 500; }
+    @media (max-width: 820px) { dl { grid-template-columns: minmax(0, 1fr); gap: 16px; } .win { padding-top: 16px; border-top: 1px solid var(--rule); } }
+</style>

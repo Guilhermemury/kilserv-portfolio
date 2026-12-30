@@ -1,0 +1,58 @@
+---
+import Liquid from '../../layouts/Liquid.astro';
+import PageHead from '../liquid/PageHead.astro';
+import { type Locale, t } from '../../data/i18n';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const s = t(lang);
+const c = s.contact;
+---
+<Liquid lang={lang} narrow title={s.meta.contactTitle} description={s.meta.contactDesc}>
+    <PageHead title={c.title} class="col">
+        <p>{c.subtitle}</p>
+    </PageHead>
+    <form class="col" id="contact-form" action="/api/send" method="post"
+        data-send={c.send} data-sending={c.sending} data-sent={c.sent} data-rate={c.rate} data-failed={c.failed} data-failedlink={c.failedLink}>
+        <label for="email">{c.email}</label>
+        <input type="email" id="email" name="email" autocomplete="email" required />
+        <label for="message">{c.message}</label>
+        <textarea id="message" name="message" rows="7" required></textarea>
+        <button type="submit" id="submit-btn">{c.send}</button>
+        <p id="form-status" role="status"></p>
+    </form>
+</Liquid>
+
+<style>
+    form { display: grid; justify-items: start; padding-block: clamp(32px, 3.4vw, 56px) clamp(24px, 3vw, 48px); }
+    label { font-weight: 550; margin-bottom: 8px; }
+    input, textarea { width: 100%; font: inherit; font-size: 18px; color: inherit; background: var(--card); border: 1px solid var(--field); border-radius: 18px; padding: 15px 18px; margin-bottom: 26px; }
+    textarea { resize: vertical; min-height: 160px; line-height: 1.5; }
+    input:focus-visible, textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; border-radius: 18px; }
+    button { min-height: 54px; padding-inline: 28px; border-radius: 27px; font-weight: 600; background: var(--ink); color: var(--paper); transition: opacity .2s; }
+    button:hover { opacity: .86; } button:disabled { opacity: .55; cursor: progress; }
+    #form-status { min-height: 1.55em; margin-top: 18px; } #form-status :global(a) { text-decoration: underline; text-underline-offset: 4px; }
+</style>
+
+<script>
+    const form = document.getElementById('contact-form') as HTMLFormElement;
+    const status = document.getElementById('form-status')!, btn = document.getElementById('submit-btn') as HTMLButtonElement;
+    const d = form.dataset;
+
+    const failed = () => {
+        const a = document.createElement('a');
+        a.href = 'https://www.linkedin.com/in/guilhermemury'; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = d.failedlink ?? 'LinkedIn';
+        status.replaceChildren(d.failed ?? '', a, '.');
+    };
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        btn.disabled = true; btn.textContent = d.sending ?? 'Sending'; status.textContent = '';
+        try {
+            const r = await fetch('/api/send', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+            if (r.ok) { form.reset(); status.textContent = d.sent ?? ''; }
+            else if (r.status === 429) status.textContent = d.rate ?? '';
+            else failed();
+        } catch { failed(); }
+        btn.disabled = false; btn.textContent = d.send ?? 'Send';
+    });
+</script>

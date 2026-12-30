@@ -1,0 +1,52 @@
+---
+import Liquid from '../../layouts/Liquid.astro';
+import PageHead from '../liquid/PageHead.astro';
+import Ledger from '../liquid/Ledger.astro';
+import Certs from '../liquid/Certs.astro';
+import Rows from '../liquid/Rows.astro';
+import { cves, certifications, bountyStats } from '../../data/record';
+import { type Locale, t } from '../../data/i18n';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const s = t(lang);
+const ac = s.achievements;
+
+const names = [...new Set(cves.map((c) => c.product))];
+const products = new Intl.ListFormat(lang).format(names);
+const bounty: [string, string][] = [
+    [ac.platforms, bountyStats.platforms.join(', ')],
+    [ac.acceptedReports, String(bountyStats.reportsAccepted)],
+    [ac.vulnClasses, bountyStats.classes.join(', ')],
+];
+---
+<Liquid lang={lang} title={s.meta.achievementsTitle} description={s.meta.achievementsDesc(cves.length, products, certifications.length)}>
+    <PageHead title={s.nav.Achievements}>
+        <p>{ac.intro(cves.length, names.length, bountyStats.totalEarned, certifications.length)}</p>
+    </PageHead>
+
+    <section class="wrap band" id="vulnerabilities">
+        <header class="head">
+            <h2 class="big">{ac.vulnerabilities}</h2>
+            <p>{ac.vulnNote}</p>
+        </header>
+        <Ledger full lang={lang} />
+    </section>
+
+    <section class="wrap band" id="bug-bounty">
+        <header class="head">
+            <h2 class="big">{ac.bugBounty}</h2>
+            <p>{ac.bountyNote}</p>
+        </header>
+        <Rows rows={bounty} />
+    </section>
+
+    <section class="wrap band" id="certifications">
+        <header class="head"><h2 class="big">{ac.certifications}</h2><p>{ac.certNote}</p></header>
+        <Certs lang={lang} />
+    </section>
+</Liquid>
+
+<style>
+    .band { padding-block: clamp(44px, 4.6vw, 80px); }
+</style>

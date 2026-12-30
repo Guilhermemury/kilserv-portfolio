@@ -1,0 +1,5 @@
+---
+// Keeps hyphenated terms such as Pre-Auth and CVE IDs on one line.
+const { text } = Astro.props as { text: string };
+---
+{text.split(/(\S+-\S+)/).map((s) => /\S-\S/.test(s) ? <span class="nb">{s}</span> : s)}

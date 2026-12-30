@@ -1,0 +1,41 @@
+---
+import { type Locale, t } from '../../data/i18n';
+interface Props { offer: Locale; href: string }
+const { offer, href } = Astro.props;
+const b = t(offer).banner;
+// Written in the language being offered, so the reader it's meant for understands it.
+const htmlLangOf = offer === 'pt' ? 'pt-BR' : 'en';
+---
+<aside id="langbar" class="glass" data-offer={offer} lang={htmlLangOf} aria-label={b.text} hidden>
+    <span>{b.text}</span>
+    <a href={href} hreflang={offer} class="cta">{b.cta}</a>
+    <button type="button" id="langbar-x" aria-label={b.dismiss}>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+    </button>
+</aside>
+
+<style>
+    #langbar { position: fixed; z-index: 18; left: 16px; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); margin-inline: auto; width: max-content; max-width: calc(100% - 32px); display: flex; align-items: center; gap: 6px 16px; padding: 10px 10px 10px 20px; border-radius: 26px; font-size: 15px; opacity: 0; translate: 0 20px; transition: opacity .4s, translate .5s var(--spring); }
+    #langbar.on { opacity: 1; translate: 0 0; }
+    #langbar span { font-weight: 500; }
+    .cta { display: inline-grid; place-items: center; min-height: 40px; padding-inline: 18px; border-radius: 20px; font-weight: 600; background: var(--ink); color: var(--paper); white-space: nowrap; }
+    .cta:hover { opacity: .9; }
+    #langbar-x { display: grid; place-content: center; width: 40px; height: 40px; border-radius: 20px; flex: none; } #langbar-x:hover { background: var(--hover); } #langbar-x svg { width: 20px; }
+    @media (max-width: 460px) { #langbar { padding-left: 16px; gap: 6px 10px; font-size: 14px; } .cta { padding-inline: 14px; } }
+</style>
+
+<script>
+    const bar = document.getElementById('langbar');
+    if (bar) {
+        const offer = bar.dataset.offer; // the language being suggested
+        let done = false;
+        try { done = localStorage.getItem('langBannerDismissed') === '1' || localStorage.getItem('langChosen') === '1'; } catch { /* private mode */ }
+        const prefersPt = navigator.languages.some((l) => l.toLowerCase().startsWith('pt'));
+        // Suggest Portuguese to someone whose browser asks for it; suggest English to someone who doesn't.
+        const fits = offer === 'pt' ? prefersPt : !prefersPt;
+        if (!done && fits) requestAnimationFrame(() => bar.classList.add('on'));
+        const close = () => { bar.classList.remove('on'); try { localStorage.setItem('langBannerDismissed', '1'); } catch { /* private mode */ } };
+        document.getElementById('langbar-x')!.addEventListener('click', close);
+        bar.querySelector('.cta')!.addEventListener('click', () => { try { localStorage.setItem('langChosen', '1'); } catch { /* private mode */ } });
+    }
+</script>
